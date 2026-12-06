@@ -1,3 +1,20 @@
+Version 1.1.0 (2026-12-06)
+- Every category now has its own point budget: negative rules pay only for positive rules of the same category. The budget is always on.
+- The Rule Book has a tab for each category: Combat, Exploration, Economy, Colonies, Fleet and Misc. Experience, story point, reputation and random-rule rules are in the new Misc category; Celebrity moved to Exploration.
+- Cheat mode: a key icon in the top corner unlocks all rules and adds or takes away points in each category. It replaces the LunaLib settings "Every rule unlocked" and "Point budget".
+- Rule levels rebalanced: each level now adds more than the one before, for example 5/12.5/25% instead of 10/15/25%. Top levels keep their values unless listed below, and points follow the levels.
+- Remote Colonies now lowers accessibility by 20/45/80% and gives 2/5/8 points.
+- Gentle Worlds now lowers hazard by 10/25/50% and costs 2/4/8 points.
+- Hollow Foes and Thick-Hulled Foes now change enemy hull by 5/12.5/25%.
+- Technological Revolution now costs 4/8/12 points.
+- Rich Wrecks and Picked Clean now change only resources from salvage, not rare items such as blueprints.
+- New rule Treasure Hunters: more rare items such as blueprints and AI cores from derelicts and debris fields.
+- Lucky Streak now adds 20% to the credits you win in every Gambling Den game. It needs Gambling Den 1.7.1 or newer.
+- Danger Zone, Monotonous Teller and Endurance scale the same way by their rate: Danger Zone lays a mine every 60/24/12 seconds per enemy frigate, Monotonous Teller takes a story point every 240/96/48 days, Endurance works every 25/10/5 days.
+- Fraudulent and Work Harder! now go up to 40%.
+- Wish Upon a Star, Dazing Pilotage, Collector, Danger Zone and Deathless show their numbers for each hull size (frigate/destroyer/cruiser/capital).
+- Every rule tile uses the same font for its name, and every icon is the same, larger size.
+
 Version 1.0.3 (2026-11-18)
 - Festering Damage, Patchwork Pride and Scarred Veterans now change how strong D-mods are. Before, the D-mod strength part did nothing.
 - Hungry Guns and Efficient Guns now change beam weapons by the stated amount. Before, beams got the change twice.

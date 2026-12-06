@@ -1,14 +1,28 @@
 package rulebookrenewed;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import com.fs.starfarer.api.Global;
 
 /**
- * The balance meter. Every active rule level adds its points: hard rules are negative, helpful rules
- * positive. The meter only informs; it never blocks a pick.
+ * Points. Every category (the rules.csv section) keeps its own budget, the way Unofficial New Game Plus
+ * does it for the whole book: the points its negative rules give pay for its positive rules, and a set
+ * whose positive rules in one category cost more than that category's negative rules give cannot be
+ * confirmed (author, 2026-12-06: "a player can't pick -economy on colonies to get +++combat strength").
+ * Cheat mode adds or takes away points per category.
+ *
+ * The meter text and the New Game Plus - Renewed multiplier use the rules' own points over all categories;
+ * cheat points never count there.
  */
 public final class Balance {
+
+    /** The picker's category tabs, in this order (author, 2026-12-06). */
+    public static final List<String> CATEGORIES = Collections.unmodifiableList(
+            Arrays.asList("Combat", "Exploration", "Economy", "Colonies", "Fleet", "Misc"));
 
     /** Career multiplier percent per point under or over budget. */
     public static final float PERCENT_PER_POINT = 3f;
@@ -20,6 +34,30 @@ public final class Balance {
         int sum = 0;
         for (RuleSpec rule : RuleCatalog.all()) sum += rule.points(RuleState.level(rule));
         return sum;
+    }
+
+    /** Points the category's negative rules give at these levels. */
+    public static int given(String category, Challenges.Levels levels) {
+        int sum = 0;
+        for (RuleSpec rule : RuleCatalog.all()) {
+            if (rule.hard && rule.section.equals(category)) sum -= rule.points(levels.level(rule));
+        }
+        return sum;
+    }
+
+    /** Points the category's positive rules cost at these levels. */
+    public static int cost(String category, Challenges.Levels levels) {
+        int sum = 0;
+        for (RuleSpec rule : RuleCatalog.all()) {
+            if (!rule.hard && rule.section.equals(category)) sum += rule.points(levels.level(rule));
+        }
+        return sum;
+    }
+
+    /** Points left in a category: given plus cheat points minus cost. Below zero is over budget. */
+    public static int left(String category, Challenges.Levels levels, Map<String, Integer> cheatPoints) {
+        Integer bonus = cheatPoints == null ? null : cheatPoints.get(category);
+        return given(category, levels) + (bonus == null ? 0 : bonus) - cost(category, levels);
     }
 
     /** "You're 7 points over budget - Slightly overpowered", in Andrzej's wording. */

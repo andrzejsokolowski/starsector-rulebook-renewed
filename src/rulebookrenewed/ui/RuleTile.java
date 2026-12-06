@@ -22,15 +22,20 @@ import com.fs.starfarer.api.util.Misc;
 
 import rulebookrenewed.RuleSpec;
 
-/** One rule tile: an area checkbox with the rule's name, icon, level pips and cost. */
+/**
+ * One rule tile: an area checkbox with the rule's name, icon, level pips and cost. Every tile looks the
+ * same: the name in the default (small) font, wrapped at word breaks into a two-line area at the top, the
+ * icon at a fixed size under it, pips and cost at the bottom (author, 2026-12-06: one font on every tile,
+ * bigger icons; before 1.1.0 long names took a larger font and pushed the icon smaller).
+ */
 public final class RuleTile extends BaseCustomUIPanelPlugin {
 
-    public static final float SIZE = 112f;
-    private static final float ICON = 64f;
+    public static final float WIDTH = 112f, HEIGHT = 140f;
+    private static final float ICON = 72f, MIN_ICON = 48f;
     /** Space above the name. */
-    private static final float NAME_TOP = SIZE * 0.08f;
-    /** Lowest edge of the icon: just above the cost. */
-    private static final float ICON_BOTTOM = SIZE * 0.5f - ICON * 0.5f;
+    private static final float NAME_TOP = 6f;
+    /** Distance from the tile's bottom to the top of the level pips. */
+    private static final float PIPS_TOP = 27f;
 
     public interface Listener {
         void tilePressed(RuleTile tile);
@@ -60,30 +65,27 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
 
     public void init(CustomPanelAPI panel) {
         Color color = color(rule);
-        TooltipMakerAPI element = panel.createUIElement(SIZE, SIZE, false);
+        TooltipMakerAPI element = panel.createUIElement(WIDTH, HEIGHT, false);
         button = element.addAreaCheckbox("", rule.id, color, Misc.scaleColorOnly(color, 0.2f),
-                Misc.getBrightPlayerColor(), SIZE, SIZE, 0f);
+                Misc.getBrightPlayerColor(), WIDTH, HEIGHT, 0f);
         button.getPosition().setXAlignOffset(-0.5f); // an area checkbox sits one pixel off
         button.setCustomData(rule);
         button.setButtonPressedSound(null);
         panel.addUIElement(element);
 
-        // The default font when the name fits on one line, else the small one; a name that still wraps
-        // makes the icon smaller (render) so the two never overlap.
-        TooltipMakerAPI nameElement = null;
-        for (int pass = 0; pass < 2; pass++) {
-            nameElement = panel.createUIElement(SIZE, SIZE, false);
-            if (pass == 1) nameElement.setParaSmallInsignia();
-            nameElement.addSpacer(NAME_TOP);
-            name = nameElement.addPara(rule.name, color, 0f);
-            if (name.computeTextWidth(rule.name) <= SIZE - 8f) break;
-        }
+        // One font for every name: the default one. Its words always fit the width, so it wraps at word
+        // breaks only. The icon sits below a two-line name area, or below the name if it takes three.
+        TooltipMakerAPI nameElement = panel.createUIElement(WIDTH - 8f, HEIGHT, false);
+        nameElement.setParaFontDefault();
+        nameElement.addSpacer(NAME_TOP);
+        name = nameElement.addPara(rule.name, color, 0f);
         name.setAlignment(Alignment.MID);
-        panel.addUIElement(nameElement);
+        panel.addUIElement(nameElement).inTL(4f, 0f);
         float lineHeight = name.computeTextHeight("Ag");
-        nameBottom = NAME_TOP + Math.max(name.getPosition().getHeight(), lines(name, rule.name, SIZE - 8f) * lineHeight);
+        int lines = Math.max(2, lines(name, rule.name, WIDTH - 8f));
+        nameBottom = NAME_TOP + lines * lineHeight + 2f;
 
-        TooltipMakerAPI costElement = panel.createUIElement(SIZE, 22f, false);
+        TooltipMakerAPI costElement = panel.createUIElement(WIDTH, 22f, false);
         costElement.setParaOrbitronLarge();
         cost = costElement.addPara("", color, 0f);
         cost.setAlignment(Alignment.MID);
@@ -149,22 +151,22 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         if (p == null) return;
         float cx = p.getX() + p.getWidth() * 0.5f;
         if (!locked) {
-            // The icon sits between the name and the cost, at most ICON square.
+            // The icon is centred between the name area and the pips: ICON square on every tile, smaller
+            // only when a name needs three lines.
             float top = p.getY() + p.getHeight() - nameBottom;
-            float bottom = p.getY() + ICON_BOTTOM;
-            float size = Math.max(16f, Math.min(ICON, top - bottom));
-            float iconY = Math.min(p.getY() + p.getHeight() * 0.5f, top - size * 0.5f);
+            float bottom = p.getY() + PIPS_TOP + 2f;
+            float size = Math.max(MIN_ICON, Math.min(ICON, top - bottom));
             sprite.setColor(button.isEnabled() ? Color.white : Color.gray);
             sprite.setAlphaMult(alphaMult * (level > 0 || !button.isEnabled() ? 1f : 0.75f));
             sprite.setSize(size, size);
-            sprite.renderAtCenter(cx, iconY);
+            sprite.renderAtCenter(cx, (top + bottom) * 0.5f);
         }
         if (locked || rule.levels <= 1) return;
 
         // Level pips between the icon and the cost.
         float w = 12f, h = 4f, gap = 3f;
         float total = rule.levels * w + (rule.levels - 1) * gap;
-        float x = cx - total / 2f, y = p.getY() + 23f;
+        float x = cx - total / 2f, y = p.getY() + PIPS_TOP - h;
         Color on = button.isEnabled() ? color(rule) : Color.gray;
         Color off = new Color(60, 66, 76);
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_CURRENT_BIT);

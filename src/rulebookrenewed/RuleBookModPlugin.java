@@ -12,6 +12,7 @@ public final class RuleBookModPlugin extends BaseModPlugin {
         RuleCatalog.load();
         Challenges.load();
         loadIcon(Ids.BOOK_ICON);
+        loadIcon(Ids.CHEAT_ICON);
         for (RuleSpec rule : RuleCatalog.all()) loadIcon(rule.icon);
     }
 

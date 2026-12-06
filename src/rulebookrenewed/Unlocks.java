@@ -29,11 +29,20 @@ public final class Unlocks {
         return spec.howTo.isEmpty() ? spec.name : spec.howTo;
     }
 
-    /** Whether the player may pick this rule. Rules already active stay usable regardless. */
+    /**
+     * Whether the player may pick this rule. Rules already active stay usable regardless. Cheat mode's
+     * "Unlock all rules" opens every rule in this save without completing any achievement.
+     */
     public static boolean isUnlocked(RuleSpec rule) {
         String id = rule.achievementId();
         if (id == null) return true;
-        return Settings.unlockAll() || Achievements.isDone(id);
+        return RuleState.everythingUnlocked() || Achievements.isDone(id);
+    }
+
+    /** isUnlocked without the cheat: what the player has really earned. */
+    public static boolean isEarned(RuleSpec rule) {
+        String id = rule.achievementId();
+        return id == null || Achievements.isDone(id);
     }
 
     /** Carries feats from the pre-0.7.0 file over to Achievements - Renewed, then removes the file. */

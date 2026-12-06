@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Treasure Hunters (rbr_treasure_hunters): Rare items found when salvaging derelicts and debris fields increased by {value}%. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<path d="M18 60 L36 36 L76 36 L94 60 L56 110 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 60 L94 60" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 36 L46 60 L56 110 M76 36 L66 60 L56 110 M46 60 L56 36 L66 60" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+</svg>

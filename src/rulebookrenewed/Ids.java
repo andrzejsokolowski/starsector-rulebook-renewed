@@ -14,6 +14,9 @@ public final class Ids {
     /** Placeholder art until Andrzej's icons arrive. A vanilla path. */
     public static final String BOOK_ICON = "graphics/icons/intel/fleet_log.png";
 
+    /** The picker's cheat mode switch. */
+    public static final String CHEAT_ICON = "graphics/rulebook/icons/cheat.png";
+
     public static final String RULES_CSV = "data/config/rulebook/rules.csv";
 
     private Ids() {}

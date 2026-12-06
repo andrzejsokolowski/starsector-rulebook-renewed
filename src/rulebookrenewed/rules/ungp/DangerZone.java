@@ -19,9 +19,9 @@ import rulebookrenewed.rules.RuleEffect;
 
 /**
  * Hard: every enemy ship (not fighters, drones or stations) keeps laying mines next to the player's
- * ships: the Doom's heavy mine, in a clear spot 400 to 600 units from a ship picked by size. A frigate
- * lays one every 30 seconds, a destroyer every 20, a cruiser every 14, a capital ship every 10, at
- * level I; the rule's value is the frigate's interval and the others shrink with it. No more than 10 mines come in a burst. Adapted from Danger Zone in Unofficial
+ * ships: the Doom's heavy mine, in a clear spot 400 to 600 units from a ship picked by size. The rule's value
+ * is a frigate's interval in seconds; a destroyer lays one in 2/3 of that, a cruiser in 1/2, a capital ship
+ * in 1/3 (60/40/30/20 at level I since 1.1.0; the cruiser's share was 14/30 before). No more than 10 mines come in a burst. Adapted from Danger Zone in Unofficial
  * New Game Plus by Originem.
  */
 public final class DangerZone implements RuleEffect {
@@ -68,7 +68,7 @@ public final class DangerZone implements RuleEffect {
         if (ship.getHullSize() == null) return 30f;
         switch (ship.getHullSize()) {
             case CAPITAL_SHIP: return 10f;
-            case CRUISER: return 14f;
+            case CRUISER: return 15f;
             case DESTROYER: return 20f;
             default: return 30f;
         }

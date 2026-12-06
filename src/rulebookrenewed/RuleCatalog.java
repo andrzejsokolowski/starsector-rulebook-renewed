@@ -98,7 +98,8 @@ public final class RuleCatalog {
         String pair = str(row, "pair");
         return new RuleSpec(id, str(row, "name"), hard, points, valueTexts, requiredMod, str(row, "unlock"), icon,
                 str(row, "description"), order, pair.isEmpty() ? id : pair,
-                str(row, "section").isEmpty() ? "Other" : str(row, "section"),
+                // A rule from another mod with a category the picker has no tab for goes to Misc.
+                Balance.CATEGORIES.contains(str(row, "section")) ? str(row, "section") : "Misc",
                 str(row, "golden").equalsIgnoreCase("true"), (RuleEffect) effect);
     }
 

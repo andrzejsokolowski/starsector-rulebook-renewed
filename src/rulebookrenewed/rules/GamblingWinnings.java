@@ -9,28 +9,35 @@ import com.fs.starfarer.api.util.Misc;
 import rulebookrenewed.RuleSpec;
 
 /**
- * Positive, only with Gambling Den: every slot machine win pays extra credits. Reads only the win counter
- * Gambling Den keeps in the save (persistent data "gd_wins"), never its classes.
+ * Positive, only with Gambling Den: credits won in any of its games are raised by a percent. Gambling Den
+ * (1.7.1 on) counts every credit it pays out as a prize in the save's persistent data ("gd_creditsWon");
+ * this rule pays the percent of what that counter grew by since the last look, a few times a day. It reads
+ * only that number, never Gambling Den's classes. Before 1.1.0 it paid a fixed sum per slot machine win.
  */
 public final class GamblingWinnings implements RuleEffect {
 
-    private static final String WINS_KEY = "gd_wins";
-    private static final String SEEN_KEY = "rbr_gamblingWinsSeen";
+    private static final String WON_KEY = "gd_creditsWon";
+    private static final String SEEN_KEY = "rbr_gamblingCreditsSeen";
+    /** The pre-1.1.0 key (slot machine wins seen); dropped on the first look. */
+    private static final String OLD_SEEN_KEY = "rbr_gamblingWinsSeen";
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
         Map<String, Object> data = Global.getSector().getPersistentData();
-        Object stored = data.get(WINS_KEY);
-        int wins = stored instanceof Number ? ((Number) stored).intValue() : 0;
+        data.remove(OLD_SEEN_KEY);
+        Object stored = data.get(WON_KEY);
+        long won = stored instanceof Number ? ((Number) stored).longValue() : 0L;
         Object seen = data.get(SEEN_KEY);
-        data.put(SEEN_KEY, wins);
-        if (!(seen instanceof Integer) || wins <= (Integer) seen) return;
+        data.put(SEEN_KEY, won);
+        // The first look only sets the mark: credits won before the rule was on earn nothing.
+        if (!(seen instanceof Number) || won <= ((Number) seen).longValue()) return;
         CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
         if (fleet == null) return;
-        int amount = Math.round((wins - (Integer) seen) * value);
+        long amount = Math.round((won - ((Number) seen).longValue()) * value / 100.0);
+        if (amount <= 0) return;
         fleet.getCargo().getCredits().add(amount);
         try {
-            Global.getSector().getCampaignUI().addMessage("Lucky Streak: " + Misc.getDGSCredits(amount) + " on top of your winnings.",
+            Global.getSector().getCampaignUI().addMessage(rule.name + ": " + Misc.getDGSCredits(amount) + " on top of your winnings.",
                     Misc.getPositiveHighlightColor());
         } catch (Throwable ignored) {
             // No campaign UI yet.
@@ -39,6 +46,8 @@ public final class GamblingWinnings implements RuleEffect {
 
     @Override
     public void unapplyCampaign(RuleSpec rule) {
-        Global.getSector().getPersistentData().remove(SEEN_KEY);
+        Map<String, Object> data = Global.getSector().getPersistentData();
+        data.remove(SEEN_KEY);
+        data.remove(OLD_SEEN_KEY);
     }
 }

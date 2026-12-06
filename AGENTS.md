@@ -32,12 +32,18 @@ lines, no explaining paragraphs (Andrzej, 2026-11-10).
 
 ## Balance rules (Andrzej, 2026-11-10)
 
-- At most three levels. Values go 1x, 1.5x, 2.5x of the level 1 number (20/30/50, 10/15/25). Count rules
-  (burn level, officers, stability) go 1/2/3. Points grow by steps that never shrink: from the top points P,
-  level 2 is 0.6 P and level 1 is 0.27 P, each at least 1 (1/3/5, 2/5/8, 3/6/10); a two-level rule has 0.4 P
-  at level 1. "Instead of +2, +1, +2, do +1, +2, +2" (Andrzej, 2026-11-10). The build checks the steps.
+- At most three levels. Since 1.1.0 values go 0.2, 0.5 and 1.0 of the top value (10/25/50, 5/12.5/25):
+  counted from the vanilla baseline 0, each step is at least as big as the one before. 10/15/25 is
+  +10 +5 +10 and is wrong; "+5/+7.5/+12.5% instead so it goes 1-2-3, scaling harder with levels" (author,
+  2026-12-06). Interval rules (seconds, days: smaller is stronger) do the same on the rate (Danger Zone
+  60/24/12 s). Count rules (burn level, officers, stability) go 1/2/3. Points follow the same 0.2 / 0.5 / 1.0
+  of the top points, rounded half up, at least 1, steps never shrink (1/3/5, 2/4/8, 2/5/10); a two-level
+  rule has 0.4 of the top at level 1. The build checks the steps of both values and points.
 - Points of one level go from 1 to 10: "10 per level is super strong, 1 is super weak" (Andrzej,
   2026-11-12, "Slightly closer to UNGP scale, but not fully"). Before 0.13.0 they were three times larger.
+  One exception: Technological Revolution costs 4/8/12 ("4 per level instead of 2", author, 2026-12-06).
+- Every category has its own budget (1.1.0): its negative rules pay for its positive rules, so negative
+  Economy rules cannot buy positive Combat rules (author, 2026-12-06). Mirrors always share a category.
 - Numbers are measured against Unofficial New Game Plus (Andrzej finds it well balanced): about 2.5 of our
   level III points per UNGP cost point, its Gamma/Beta/Omega values as our levels I/II/III.
 - A minor effect is not worth three small levels: make it one strong single-level rule (Calm Currents: no
@@ -62,15 +68,20 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   a positive rule worth 0 points), levels, points and values per level (`|` separated), required mod, unlock
   (`achievement:<id>` of Achievements - Renewed, or `challenge:<id>`), effect class, icon, description with
   `{value}`, order, pair, section.
-  `section` is the picker's heading: Combat, Fleet, Colonies, Economy or Exploration, by what the effect
-  touches. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
+  `section` is the rule's category, one tab of the picker: Combat, Exploration, Economy, Colonies, Fleet or
+  Misc (`Balance.CATEGORIES`), by what the effect touches; Misc holds the character (experience, story
+  points, levels), reputation, random-rule and no-effect rules. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
   Icons are vector art: `art/rules/<name>.svg` rendered by `art/render_icons.py` to
   `graphics/rulebook/rules/<name>.png` (transparent, green / red / gold by type); edit the SVG, not the PNG.
   Loaded merged over all mods by `RuleCatalog` at startup; rows whose required mod is off are dropped before
   their effect class is loaded. A negative rule and its positive mirror share a `pair`; only one can be on.
   Points: negative rules are below zero and give the player points, positive rules cost them; the picker
-  shows the cost (`-points`). With the LunaLib setting "Point budget" on, a set that costs more than it
-  gives cannot be confirmed.
+  shows the cost (`-points`). Per category (`Balance.given/cost/left`), a set whose positive rules cost more
+  than its negative rules give cannot be confirmed; there is no setting to turn that off (the LunaLib
+  settings "Point budget" and "Every rule unlocked" were removed in 1.1.0). Cheat mode, the key icon in the
+  picker's top corner (`ui/CheatToggle`), replaces them: "Unlock all rules" and -5/-1/+1/+5 cheat points per
+  category, kept in the save (`RuleState` keys `rbr_cheatMode`, `rbr_cheatUnlockAll`, `rbr_cheatPoints`)
+  and counted only while cheat mode is on. Cheat points never count for the meter or New Game Plus.
 - `data/config/rulebook/challenges.csv` - one row per challenge, the way UNGP runs them (Andrzej,
   2026-11-10): required negative rules (`rule_id|...`, always at full level; the build refuses a level),
   optional goal (`achievement:<id>[:<count>]`, its count in this save from `Achievements.progress`, must
@@ -123,8 +134,8 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   `achievement:` id.
 - `Balance` - meter text and the New Game Plus - Renewed multiplier, written to sector memory
   `$rbr_ngpMultiplier` (1 + 3% per net point under budget, at least 0.1).
-- `ui/RulePickerPanel` - UNGP's picker layout with native UI: positive grid over negative grid (or the
-  challenge list) on the left; on the right the hovered rule (only the effect that applies, large), the
+- `ui/RulePickerPanel` - UNGP's picker layout with native UI: one tab per category, each a positive grid over
+  a negative grid, with the category's points under the tabs (or the challenge list) on the left; on the right the hovered rule (only the effect that applies, large), the
   picked rules, challenges whose rules are met, points, problems, Confirm / Cancel. Picks go to a working
   copy and are applied on Confirm. `RuleTile` is one tile (area checkbox, icon, level pips, cost): left
   click picks then raises the level, right click lowers it (mouse polled in `advance`); the mirror of a

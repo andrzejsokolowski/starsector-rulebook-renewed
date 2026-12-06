@@ -8,6 +8,7 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,27 +32,30 @@ import com.fs.starfarer.api.util.Misc;
 
 import rulebookrenewed.Balance;
 import rulebookrenewed.ChallengeSpec;
-import rulebookrenewed.Presets;
 import rulebookrenewed.Challenges;
+import rulebookrenewed.Presets;
 import rulebookrenewed.RuleCatalog;
 import rulebookrenewed.RuleManager;
 import rulebookrenewed.RuleSpec;
 import rulebookrenewed.RuleState;
-import rulebookrenewed.Settings;
 import rulebookrenewed.Unlocks;
 
 /**
- * The rule picker. Left: a grid of positive rules over a grid of negative rules, or the challenge list.
- * Right: the rule under the mouse, the picked rules, challenges whose rules are met, the point total,
- * and Confirm / Cancel.
+ * The rule picker. Left: the category tabs (Combat, Exploration, Economy, Colonies, Fleet, Misc), each a page
+ * with a grid of positive rules over a grid of negative rules, or the challenge list. Right: the rule under
+ * the mouse, the picked rules, challenges whose rules are met, the totals, and Confirm / Cancel.
  *
- * Picks are made on a working copy and applied on Confirm. A left click picks a rule and then raises
- * its level (past the top it is dropped); a right click lowers it. Four preset slots, kept across saves,
- * save and load whole rule sets. A rule and its mirror are never on
- * together: picking one disables the other tile. With the point budget on (LunaLib), a rule set that
- * costs more than it gives cannot be confirmed.
+ * Every category keeps its own budget: its negative rules pay for its positive rules, and Confirm stays off
+ * while any category costs more than it gives (as in Unofficial New Game Plus, per category since 1.1.0).
+ * Cheat mode, the key icon in the top corner, unlocks every rule and adds or takes away points per category.
+ *
+ * Picks are made on a working copy and applied on Confirm, cheat mode with them. A left click picks a rule
+ * and then raises its level (past the top it is dropped); a right click lowers it. Four preset slots, kept
+ * across saves, save and load whole rule sets. A rule and its mirror are never on together: picking one
+ * disables the other tile.
  */
-public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements RuleTile.Listener, ChallengeRow.Listener {
+public final class RulePickerPanel extends BaseCustomUIPanelPlugin
+        implements RuleTile.Listener, ChallengeRow.Listener, CheatToggle.Listener {
 
     public static final Color POSITIVE = new Color(60, 235, 140);
     public static final Color NEGATIVE = new Color(255, 80, 100);
@@ -59,8 +63,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
 
     private static final String POSITIVE_ICON = "graphics/rulebook/icons/positive_icon.png";
     private static final String NEGATIVE_ICON = "graphics/rulebook/icons/negative_icon.png";
-    private static final float HEADING_H = 25f, HIDDEN_X = -30000f;
+    private static final float HEADING_H = 25f, HIDDEN_X = -30000f, TAB_ROW_H = 34f, BUDGET_ROW_H = 30f;
     private static final int TAB_RULES = 0, TAB_CHALLENGES = 1;
+    private static final int[] CHEAT_STEPS = {-5, -1, 1, 5};
 
     /** Forwards button presses from a page to the picker. */
     private final class PagePlugin extends BaseCustomUIPanelPlugin {
@@ -100,8 +105,6 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
     private final Map<RuleSpec, Integer> working = new HashMap<>();
     private final Challenges.Levels levels = this::level;
     private final List<RuleTile> tiles = new ArrayList<>();
-    /** The scrolling box each tile lives in. Tiles scrolled out of one box still sit, unseen, over the other. */
-    private final Map<RuleTile, UIRect> tileGrid = new HashMap<>();
     private final List<ChallengeRow> rows = new ArrayList<>();
     private final Set<String> warned = new HashSet<>();
     private final float width, height;
@@ -109,17 +112,27 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
     private CustomPanelAPI panel;
     private DialogCallbacks callbacks;
     private PositionAPI pos;
-    private final CustomPanelAPI[] pages = new CustomPanelAPI[2];
-    private UIRect pageRect, positiveGrid, negativeGrid, challengeList;
+    /** One page per category, then the challenge page. */
+    private final Map<String, CustomPanelAPI> rulePages = new LinkedHashMap<>();
+    private CustomPanelAPI challengePage, rulesHead, cheatBar;
+    private UIRect pageRect, headRect, cheatBarRect, positiveGrid, negativeGrid, challengeList;
     private UIRect detailRect, positiveSummary, negativeSummary, challengeSummary, reasonRect, warningRect;
-    private LabelAPI positiveCount, negativeCount, pointsLabel, countLabel, careerLabel;
-    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad;
+    private final Map<String, LabelAPI> positiveCounts = new HashMap<>(), negativeCounts = new HashMap<>();
+    private final Map<String, ButtonAPI> categoryTabs = new HashMap<>();
+    private LabelAPI budgetLabel, pointsLabel, countLabel, careerLabel;
+    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn;
     private final ButtonAPI[] presetButtons = new ButtonAPI[Presets.SLOTS];
+    private CheatToggle cheatToggle;
     private int presetSlot;
     private ChallengeSpec tracked;
     private RuleSpec hovered;
     private int hoveredLevel = -1, tab = TAB_RULES;
+    private String category = Balance.CATEGORIES.get(0);
     private boolean wasRightDown, closed;
+
+    // Cheat mode, as it will be saved on Confirm.
+    private boolean cheatOn, cheatUnlockAll;
+    private final Map<String, Integer> cheatPoints = new HashMap<>();
 
     public RulePickerPanel() {
         width = Global.getSettings().getScreenWidth();
@@ -142,6 +155,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
             int level = RuleState.level(rule);
             if (level > 0) working.put(rule, level);
         }
+        cheatOn = RuleState.cheatMode();
+        cheatUnlockAll = RuleState.cheatUnlockAllStored();
+        cheatPoints.putAll(RuleState.cheatPointsStored());
         createContent();
         panel.addComponent(panel.createCustomPanel(width, height, new BackgroundUI(0.8f)));
     }
@@ -151,8 +167,22 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         return level == null ? 0 : level;
     }
 
+    /** Unlocked as the working cheat mode says: earned, or every rule while "Unlock all rules" is on. */
+    private boolean unlocked(RuleSpec rule) {
+        return Unlocks.isEarned(rule) || (cheatOn && cheatUnlockAll);
+    }
+
     private boolean usable(RuleSpec rule) {
-        return Unlocks.isUnlocked(rule) || level(rule) > 0;
+        return unlocked(rule) || level(rule) > 0;
+    }
+
+    /** Cheat points that count: none while cheat mode is off. */
+    private Map<String, Integer> activeCheatPoints() {
+        return cheatOn ? cheatPoints : null;
+    }
+
+    private int left(String cat) {
+        return Balance.left(cat, levels, activeCheatPoints());
     }
 
     /** The golden rule that is picked, when this is a different golden rule; otherwise null. */
@@ -179,23 +209,28 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         UIRect left = temp[0];
         UIRect right = temp[1];
 
-        // Left: the pages; under them the tab buttons and, as in UNGP, the presets.
+        // Left: the category header, the pages; under them the tab buttons and, as in UNGP, the presets.
         temp = left.splitVertically(0.92f, 0.08f);
-        pageRect = temp[0];
+        UIRect upper = temp[0];
         UIRect tabRect = temp[1].shrink(5f);
+        temp = upper.splitVertically(TAB_ROW_H + BUDGET_ROW_H + 6f);
+        headRect = temp[0].shrink(0f, 0f, 5f, 5f);
+        pageRect = temp[1];
+        buildHeader();
+
         tabRect.addBoarder(panel, border, 2f);
         temp = tabRect.shrink(10f).splitHorizontally(1.2f, 1.2f, 0.4f, 1f, 1f, 1f, 1f, 1f, 1f);
-        rulesTab = tabButton(temp[0], "Rules", "tab_rules");
-        challengesTab = tabButton(temp[1], "Challenges", "tab_challenges");
+        rulesTab = tabButton(panel, temp[0], "Rules", "tab_rules");
+        challengesTab = tabButton(panel, temp[1], "Challenges", "tab_challenges");
         for (int i = 0; i < Presets.SLOTS; i++) {
-            presetButtons[i] = tabButton(temp[3 + i], "Preset " + (i + 1), "preset_" + i);
+            presetButtons[i] = tabButton(panel, temp[3 + i], "Preset " + (i + 1), "preset_" + i);
         }
         presetButtons[0].setChecked(true);
-        presetLoad = plainButton(temp[8], "Load", "preset_load");
-        plainButton(temp[7], "Save", "preset_save");
+        presetLoad = plainButton(panel, temp[8], "Load", "preset_load");
+        plainButton(panel, temp[7], "Save", "preset_save");
         presetLoad.setEnabled(Presets.exists(presetSlot));
 
-        buildRulesPage();
+        for (String cat : Balance.CATEGORIES) buildRulesPage(cat);
         buildChallengesPage();
 
         // Right: detail, picked rules and challenges, totals, confirm.
@@ -254,18 +289,77 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         refresh();
     }
 
-    private ButtonAPI tabButton(UIRect rect, String text, String id) {
+    /**
+     * The row of category tabs with the cheat mode key at its right end, and under it the budget line of
+     * the shown category with the cheat controls on its right while cheat mode is on.
+     */
+    private void buildHeader() {
+        UIRect[] temp = headRect.splitVertically(TAB_ROW_H);
+        UIRect tabRow = temp[0];
+        UIRect budgetRow = temp[1].shrink(6f, 0f, 0f, 0f);
+
+        temp = tabRow.splitHorizontallyReverse(CheatToggle.SIZE + 8f);
+        UIRect tabsRect = temp[0];
+        UIRect keyRect = temp[1];
+
+        // The tabs and the budget line hide with the Challenges tab.
+        rulesHead = panel.createCustomPanel(headRect.getWidth(), headRect.getHeight(), new PagePlugin());
+        panel.addComponent(rulesHead).inTL(headRect.getX(), headRect.getY());
+        float[] weights = new float[Balance.CATEGORIES.size()];
+        java.util.Arrays.fill(weights, 1f);
+        UIRect localTabs = new UIRect(0f, 0f, tabsRect.getWidth(), tabsRect.getHeight());
+        UIRect[] cells = localTabs.splitHorizontally(weights);
+        for (int i = 0; i < cells.length; i++) {
+            String cat = Balance.CATEGORIES.get(i);
+            categoryTabs.put(cat, tabButton(rulesHead, cells[i], cat, "cat_" + cat));
+        }
+        UIRect localBudget = new UIRect(0f, budgetRow.getY() - headRect.getY(), budgetRow.getWidth(), budgetRow.getHeight());
+        temp = localBudget.splitHorizontally(0.55f, 0.45f);
+        TooltipMakerAPI budgetTip = temp[0].beginTooltip(rulesHead, false);
+        budgetLabel = budgetTip.addPara("", Misc.getTextColor(), 6f);
+        temp[0].addTooltip();
+
+        // Cheat controls: "Unlock all rules" and -5 -1 +1 +5 points for the shown category.
+        cheatBarRect = new UIRect(budgetRow.getX() + temp[1].getX(), budgetRow.getY(), temp[1].getWidth(), budgetRow.getHeight());
+        cheatBar = panel.createCustomPanel(cheatBarRect.getWidth(), cheatBarRect.getHeight(), new PagePlugin());
+        panel.addComponent(cheatBar).inTL(cheatBarRect.getX(), cheatBarRect.getY());
+        UIRect[] cheatCells = new UIRect(0f, 0f, cheatBarRect.getWidth(), cheatBarRect.getHeight())
+                .splitHorizontally(2.4f, 0.8f, 0.8f, 0.8f, 0.8f);
+        UIRect unlockCell = cheatCells[0].shrink(3f, 0f);
+        TooltipMakerAPI unlockTip = unlockCell.beginTooltip(cheatBar, false);
+        unlockAllBtn = unlockTip.addAreaCheckbox("Unlock all rules", "cheat_unlock", GOLD, Misc.scaleColorOnly(GOLD, 0.25f),
+                Misc.getBrightPlayerColor(), unlockCell.getWidth(), cheatBarRect.getHeight(), 0f);
+        unlockAllBtn.setChecked(cheatUnlockAll);
+        unlockCell.addTooltip();
+        for (int i = 0; i < CHEAT_STEPS.length; i++) {
+            int step = CHEAT_STEPS[i];
+            UIRect cell = cheatCells[i + 1].shrink(3f, 0f);
+            TooltipMakerAPI tip = cell.beginTooltip(cheatBar, false);
+            tip.addButton((step > 0 ? "+" : "") + step, "cheat_points_" + step, GOLD, Misc.scaleColorOnly(GOLD, 0.25f),
+                    Alignment.MID, CutStyle.ALL, cell.getWidth(), cheatBarRect.getHeight(), 0f);
+            cell.addTooltip();
+        }
+
+        // The key sits in the corner and stays on every tab; added last so no other panel lies over it.
+        cheatToggle = new CheatToggle(this);
+        CustomPanelAPI key = panel.createCustomPanel(CheatToggle.SIZE, CheatToggle.SIZE, cheatToggle);
+        cheatToggle.init(key);
+        panel.addComponent(key).inTL(keyRect.getX() + 8f, keyRect.getY() + (TAB_ROW_H - CheatToggle.SIZE) / 2f);
+        cheatToggle.setOn(cheatOn);
+    }
+
+    private ButtonAPI tabButton(CustomPanelAPI root, UIRect rect, String text, String id) {
         rect = rect.shrink(4f, 0f);
-        TooltipMakerAPI tip = rect.beginTooltip(panel, false);
+        TooltipMakerAPI tip = rect.beginTooltip(root, false);
         ButtonAPI button = tip.addAreaCheckbox(text, id, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(),
                 Misc.getBrightPlayerColor(), rect.getWidth(), rect.getHeight(), 0f);
         rect.addTooltip();
         return button;
     }
 
-    private ButtonAPI plainButton(UIRect rect, String text, String id) {
+    private ButtonAPI plainButton(CustomPanelAPI root, UIRect rect, String text, String id) {
         rect = rect.shrink(4f, 0f);
-        TooltipMakerAPI tip = rect.beginTooltip(panel, false);
+        TooltipMakerAPI tip = rect.beginTooltip(root, false);
         ButtonAPI button = tip.addButton(text, id, rect.getWidth(), rect.getHeight(), 0f);
         rect.addTooltip();
         return button;
@@ -291,7 +385,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         working.clear();
         for (RuleSpec rule : RuleCatalog.all()) {
             Integer level = preset.get(rule.id);
-            if (level == null || level <= 0 || !Unlocks.isUnlocked(rule)) continue;
+            if (level == null || level <= 0 || !unlocked(rule)) continue;
             RuleSpec mirror = mirror(rule);
             if (mirror != null && working.containsKey(mirror)) continue;
             if (otherGolden(rule) != null) continue;
@@ -310,30 +404,35 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         return temp[1];
     }
 
-    private CustomPanelAPI page(int index) {
+    private CustomPanelAPI newPage() {
         CustomPanelAPI page = panel.createCustomPanel(pageRect.getWidth(), pageRect.getHeight(), new PagePlugin());
         panel.addComponent(page).inTL(pageRect.getX(), pageRect.getY());
-        pages[index] = page;
         return page;
     }
 
-    private void buildRulesPage() {
-        CustomPanelAPI page = page(TAB_RULES);
+    private void buildRulesPage(String cat) {
+        CustomPanelAPI page = newPage();
+        rulePages.put(cat, page);
         List<RuleSpec> positive = new ArrayList<>(), negative = new ArrayList<>();
-        for (RuleSpec rule : RuleCatalog.all()) (rule.hard ? negative : positive).add(rule);
-        // Dearest first: the highest cost among positive rules, the most points given among negative ones.
+        for (RuleSpec rule : RuleCatalog.all()) {
+            if (rule.section.equals(cat)) (rule.hard ? negative : positive).add(rule);
+        }
+        // Golden rules first, then the dearest: the highest cost among positive rules, the most points given among negative ones.
         java.util.Comparator<RuleSpec> byCost = (a, b) -> a.golden != b.golden ? (a.golden ? -1 : 1)
                 : Integer.compare(Math.abs(b.points(1)), Math.abs(a.points(1)));
         positive.sort(byCost);
         negative.sort(byCost);
 
         UIRect[] temp = new UIRect(0, 0, pageRect.getWidth(), pageRect.getHeight()).splitVertically(0.5f, 0.5f);
-        positiveGrid = grid(page, temp[0].shrink(5f), "Positive rules", POSITIVE_ICON, POSITIVE, "clear_positive", positive, true);
-        negativeGrid = grid(page, temp[1].shrink(5f), "Negative rules", NEGATIVE_ICON, NEGATIVE, "clear_negative", negative, false);
+        UIRect pos = grid(page, temp[0].shrink(5f), cat, "Positive rules", POSITIVE_ICON, POSITIVE, "clear_positive", positive, true);
+        UIRect neg = grid(page, temp[1].shrink(5f), cat, "Negative rules", NEGATIVE_ICON, NEGATIVE, "clear_negative", negative, false);
+        // Every page has the same layout, so one pair of rects serves the mouse test on all of them.
+        positiveGrid = pos;
+        negativeGrid = neg;
     }
 
     /** One titled grid of rule tiles; returns the rect of its scrolling part, in page coordinates. */
-    private UIRect grid(CustomPanelAPI page, UIRect rect, String title, String icon, Color color, String clearId,
+    private UIRect grid(CustomPanelAPI page, UIRect rect, String cat, String title, String icon, Color color, String clearId,
                         List<RuleSpec> rules, boolean positive) {
         UIRect[] temp = rect.splitVertically(32f);
         UIRect titleRect = temp[0];
@@ -351,58 +450,33 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         titleTip.addButton("Clear all", clearId, Misc.getBasePlayerColor(), Misc.getDarkPlayerColor(), Alignment.MID,
                 CutStyle.BL_TR, 100f, titleRect.getHeight() * 0.8f, 0f).getPosition().inTL(titleRect.getWidth() - 100f, 0f);
         titleRect.addTooltip();
-        if (positive) positiveCount = count;
-        else negativeCount = count;
+        (positive ? positiveCounts : negativeCounts).put(cat, count);
 
-        float pad = 10f, rowPad = pad * 2.5f, headingH = 26f;
-        int perRow = Math.max(1, (int) (content.getWidth() / (RuleTile.SIZE + pad)));
+        float pad = 10f, rowPad = 12f;
+        int perRow = Math.max(1, (int) ((content.getWidth() - 16f) / (RuleTile.WIDTH + pad)));
         TooltipMakerAPI tip = content.beginTooltip(page, true);
-        float y = 0f;
-        for (Map.Entry<String, List<RuleSpec>> group : groups(rules).entrySet()) {
-            tip.setParaOrbitronLarge();
-            LabelAPI heading = tip.createLabel(group.getKey(), color);
-            tip.setParaFontDefault();
-            tip.addCustomDoNotSetPosition((UIComponentAPI) heading).getPosition()
-                    .inTL(0f, y).setSize(content.getWidth() - 20f, headingH - 4f);
-            y += headingH;
-            List<RuleSpec> members = group.getValue();
-            for (int i = 0; i < members.size(); i++) {
-                RuleTile tile = new RuleTile(members.get(i), this);
-                CustomPanelAPI custom = Global.getSettings().createCustom(RuleTile.SIZE, RuleTile.SIZE, tile);
-                tile.init(custom);
-                float x = (i % perRow) * (RuleTile.SIZE + pad);
-                tip.addCustomDoNotSetPosition(custom).getPosition().inTL(x, y + (i / perRow) * (RuleTile.SIZE + rowPad));
-                tiles.add(tile);
-                tileGrid.put(tile, content);
-            }
-            y += ((members.size() + perRow - 1) / perRow) * (RuleTile.SIZE + rowPad);
+        for (int i = 0; i < rules.size(); i++) {
+            RuleTile tile = new RuleTile(rules.get(i), this);
+            CustomPanelAPI custom = Global.getSettings().createCustom(RuleTile.WIDTH, RuleTile.HEIGHT, tile);
+            tile.init(custom);
+            float x = (i % perRow) * (RuleTile.WIDTH + pad);
+            tip.addCustomDoNotSetPosition(custom).getPosition().inTL(x, (i / perRow) * (RuleTile.HEIGHT + rowPad));
+            tiles.add(tile);
         }
-        // Tiles and headings take no room in the tooltip, so one spacer gives the scroller its height.
+        float y = ((rules.size() + perRow - 1) / perRow) * (RuleTile.HEIGHT + rowPad);
+        if (rules.isEmpty()) {
+            tip.addPara("None in this category.", Misc.getGrayColor(), 6f);
+            y = 0f;
+        }
+        // Tiles take no room in the tooltip, so one spacer gives the scroller its height.
         tip.addSpacer(y + 10f);
         content.addTooltip();
         return content;
     }
 
-    /** The section order of the picker; a section not named here comes after these, by name. */
-    private static final List<String> GROUP_ORDER = java.util.Arrays.asList("Combat", "Fleet", "Colonies", "Economy", "Exploration");
-
-    /** Rules by their section column, in GROUP_ORDER, keeping the order they were given in. */
-    private static Map<String, List<RuleSpec>> groups(List<RuleSpec> rules) {
-        Map<String, List<RuleSpec>> bySection = new java.util.TreeMap<>((a, b) -> {
-            int ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
-            if (ia < 0) ia = GROUP_ORDER.size();
-            if (ib < 0) ib = GROUP_ORDER.size();
-            return ia != ib ? Integer.compare(ia, ib) : a.compareTo(b);
-        });
-        for (RuleSpec rule : rules) {
-            String section = rule.section == null || rule.section.isEmpty() ? "Other" : rule.section;
-            bySection.computeIfAbsent(section, k -> new ArrayList<>()).add(rule);
-        }
-        return bySection;
-    }
-
     private void buildChallengesPage() {
-        CustomPanelAPI page = page(TAB_CHALLENGES);
+        CustomPanelAPI page = newPage();
+        challengePage = page;
         challengeList = new UIRect(0, 0, pageRect.getWidth(), pageRect.getHeight()).shrink(5f);
         float rowWidth = challengeList.getWidth() - 16f;
         TooltipMakerAPI tip = challengeList.beginTooltip(page, true);
@@ -420,53 +494,78 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         challengeList.addTooltip();
     }
 
+    private static void place(CustomPanelAPI component, UIRect where, boolean shown) {
+        component.getPosition().inTL(shown ? where.getX() : HIDDEN_X, where.getY());
+    }
+
     private void showTab(int next) {
         tab = next;
-        for (int i = 0; i < pages.length; i++) {
-            pages[i].getPosition().inTL(i == tab ? pageRect.getX() : HIDDEN_X, pageRect.getY());
+        for (Map.Entry<String, CustomPanelAPI> e : rulePages.entrySet()) {
+            place(e.getValue(), pageRect, tab == TAB_RULES && e.getKey().equals(category));
         }
+        place(challengePage, pageRect, tab == TAB_CHALLENGES);
+        place(rulesHead, headRect, tab == TAB_RULES);
+        place(cheatBar, cheatBarRect, tab == TAB_RULES && cheatOn);
         rulesTab.setChecked(tab == TAB_RULES);
         challengesTab.setChecked(tab == TAB_CHALLENGES);
+        for (Map.Entry<String, ButtonAPI> e : categoryTabs.entrySet()) e.getValue().setChecked(e.getKey().equals(category));
         setHovered(null, -1);
+    }
+
+    private void showCategory(String cat) {
+        category = cat;
+        showTab(TAB_RULES);
+        refresh();
     }
 
     // ---- state ----
 
-    private int points() {
-        int sum = 0;
-        for (Map.Entry<RuleSpec, Integer> e : working.entrySet()) sum -= e.getKey().points(e.getValue());
-        return sum;
-    }
-
     private void refresh() {
-        int positive = 0, negative = 0;
+        int total = 0;
         for (RuleTile tile : tiles) {
             RuleSpec rule = tile.rule;
             RuleSpec mirror = mirror(rule);
             tile.sync(level(rule), !usable(rule), (mirror != null && level(mirror) > 0) || otherGolden(rule) != null);
-            if (level(rule) > 0) {
-                if (rule.hard) negative++;
-                else positive++;
-            }
         }
         for (ChallengeRow row : rows) {
             boolean unlocked = true;
             for (ChallengeSpec.Requirement r : row.spec.requirements) unlocked &= usable(r.rule);
             row.sync(levels, unlocked);
         }
-        setCount(positiveCount, positive);
-        setCount(negativeCount, negative);
+        for (String cat : Balance.CATEGORIES) {
+            int positive = 0, negative = 0;
+            for (Map.Entry<RuleSpec, Integer> e : working.entrySet()) {
+                if (!e.getKey().section.equals(cat)) continue;
+                if (e.getKey().hard) negative++;
+                else positive++;
+            }
+            total += positive + negative;
+            setCount(positiveCounts.get(cat), positive);
+            setCount(negativeCounts.get(cat), negative);
+            categoryTabs.get(cat).setText(cat + ": " + left(cat));
+        }
 
-        int points = points();
-        pointsLabel.setText("Points: " + points);
-        pointsLabel.setHighlight(String.valueOf(points));
-        pointsLabel.setHighlightColor(points >= 0 ? Misc.getPositiveHighlightColor() : Misc.getNegativeHighlightColor());
-        String total = String.valueOf(positive + negative);
-        countLabel.setText("Rules: " + total);
-        countLabel.setHighlight(total);
+        int given = Balance.given(category, levels), cost = Balance.cost(category, levels), left = left(category);
+        Integer bonus = cheatOn ? cheatPoints.get(category) : null;
+        String bonusText = bonus == null || bonus == 0 ? "" : (bonus > 0 ? "+" : "") + bonus;
+        budgetLabel.setText("Negative rules give " + given + ", positive rules cost " + cost
+                + (bonusText.isEmpty() ? "" : ", cheat " + bonusText) + ". Left: " + left);
+        if (bonusText.isEmpty()) budgetLabel.setHighlight(String.valueOf(given), String.valueOf(cost), String.valueOf(left));
+        else budgetLabel.setHighlight(String.valueOf(given), String.valueOf(cost), bonusText, String.valueOf(left));
+        Color leftColor = left < 0 ? Misc.getNegativeHighlightColor() : Misc.getPositiveHighlightColor();
+        if (bonusText.isEmpty()) budgetLabel.setHighlightColors(Misc.getHighlightColor(), Misc.getHighlightColor(), leftColor);
+        else budgetLabel.setHighlightColors(Misc.getHighlightColor(), Misc.getHighlightColor(), GOLD, leftColor);
+
+        pointsLabel.setText(category + ": " + left + " left");
+        pointsLabel.setHighlight(String.valueOf(left));
+        pointsLabel.setHighlightColor(leftColor);
+        String count = String.valueOf(total);
+        countLabel.setText("Rules: " + count);
+        countLabel.setHighlight(count);
         countLabel.setHighlightColor(Misc.getHighlightColor());
-        careerLabel.setText(Balance.ngpInstalled()
-                ? "Career points " + Balance.formatMultiplier(Balance.ngpMultiplier(-points)) : "");
+        int net = 0;
+        for (Map.Entry<RuleSpec, Integer> e : working.entrySet()) net += e.getKey().points(e.getValue());
+        careerLabel.setText(Balance.ngpInstalled() ? "Career points " + Balance.formatMultiplier(Balance.ngpMultiplier(net)) : "");
 
         fillSummary(positiveSummary, false);
         fillSummary(negativeSummary, true);
@@ -476,10 +575,12 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         reasonRect.removeLatestSubPanel();
         CustomPanelAPI reasonPanel = reasonRect.createSubPanel(panel, null).getPanel();
         TooltipMakerAPI reasons = reasonPanel.createUIElement(reasonRect.getWidth(), reasonRect.getHeight(), true);
-        if (Settings.enforceBudget() && points < 0) {
+        for (String cat : Balance.CATEGORIES) {
+            int over = -left(cat);
+            if (over <= 0) continue;
             ok = false;
-            reasons.addPara("Over budget by %s. Add negative rules or drop positive ones.", 3f,
-                    Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), String.valueOf(-points));
+            reasons.addPara("%s: over budget by %s. Add negative " + cat + " rules or drop positive ones.", 3f,
+                    Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), cat, String.valueOf(over));
         }
         if (ok) reasons.addPara("None", Misc.getPositiveHighlightColor(), 3f);
         reasonPanel.addUIElement(reasons);
@@ -489,6 +590,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
     }
 
     private void setCount(LabelAPI label, int count) {
+        if (label == null) return;
         label.setText(count + " picked");
         label.setHighlight(String.valueOf(count));
         label.setHighlightColor(Misc.getHighlightColor());
@@ -558,6 +660,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         if (rule == null) {
             tip.addPara("Left click - Increase rule intensity", Misc.getGrayColor(), 0f);
             tip.addPara("Right click - Diminish rule intensity", Misc.getGrayColor(), 3f);
+            if (cheatOn) tip.addPara("Cheat mode is on.", GOLD, 10f);
             sub.addUIElement(tip);
             return;
         }
@@ -584,7 +687,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         image.addPara(state, Misc.getGrayColor(), 4f);
         int cost = -rule.points(shown);
         if (cost != 0) {
-            image.addPara((cost < 0 ? "Costs %s" : "Gives %s") + (cost == 1 || cost == -1 ? " point" : " points"), 2f,
+            image.addPara((cost < 0 ? "Costs %s" : "Gives %s") + (cost == 1 || cost == -1 ? " point" : " points")
+                            + " in " + rule.section, 2f,
                     Misc.getGrayColor(), cost < 0 ? Misc.getNegativeHighlightColor() : Misc.getPositiveHighlightColor(),
                     String.valueOf(Math.abs(cost)));
         }
@@ -677,8 +781,27 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
         for (ChallengeSpec.Requirement r : spec.requirements) working.put(r.rule, r.level);
         tracked = spec;
         warned.remove(spec.id);
+        if (!spec.requirements.isEmpty() && rulePages.containsKey(spec.requirements.get(0).rule.section)) {
+            category = spec.requirements.get(0).rule.section;
+        }
         showTab(TAB_RULES);
         refresh();
+    }
+
+    @Override
+    public void cheatToggled() {
+        cheatOn = !cheatOn;
+        cheatToggle.setOn(cheatOn);
+        if (!cheatOn) dropUnearned();
+        showTab(tab);
+        refresh();
+    }
+
+    /** Takes out picks that only cheat mode allowed: locked rules that were not on before the picker opened. */
+    private void dropUnearned() {
+        for (RuleSpec rule : new ArrayList<>(working.keySet())) {
+            if (!unlocked(rule) && RuleState.level(rule) == 0) working.remove(rule);
+        }
     }
 
     @Override
@@ -689,7 +812,23 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
             selectPreset(id.charAt(7) - '0');
             return;
         }
+        if (id.startsWith("cat_")) {
+            showCategory(id.substring(4));
+            return;
+        }
+        if (id.startsWith("cheat_points_")) {
+            int step = Integer.parseInt(id.substring(13));
+            cheatPoints.merge(category, step, Integer::sum);
+            refresh();
+            return;
+        }
         switch (id) {
+            case "cheat_unlock":
+                cheatUnlockAll = !cheatUnlockAll;
+                unlockAllBtn.setChecked(cheatUnlockAll);
+                if (!cheatUnlockAll) dropUnearned();
+                refresh();
+                break;
             case "preset_save":
                 savePreset();
                 break;
@@ -708,7 +847,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
                 Set<ChallengeSpec> before = holding();
                 RuleSpec last = null;
                 for (RuleSpec rule : new ArrayList<>(working.keySet())) {
-                    if (rule.hard != hard) continue;
+                    if (rule.hard != hard || !rule.section.equals(category)) continue;
                     working.remove(rule);
                     last = rule;
                 }
@@ -732,6 +871,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
     }
 
     private void apply() {
+        // Cheat mode first: RuleManager refuses to switch on a locked rule, and "Unlock all rules" opens them.
+        RuleState.setCheatMode(cheatOn);
+        RuleState.setCheatUnlockAll(cheatUnlockAll);
+        RuleState.setCheatPoints(cheatPoints);
         // One challenge check for the final set, so an in-between state cannot fail a running challenge.
         Challenges.beginBatch();
         try {
@@ -771,10 +914,11 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin implements Ru
 
         if (tab == TAB_RULES) {
             RuleTile over = null;
-            UIRect grid = inside(positiveGrid, x, y) ? positiveGrid : inside(negativeGrid, x, y) ? negativeGrid : null;
-            if (grid != null) {
+            // Tiles scrolled out of one grid still sit, unseen, over the other: test only the grid the mouse is in.
+            Boolean hard = inside(positiveGrid, x, y) ? Boolean.FALSE : inside(negativeGrid, x, y) ? Boolean.TRUE : null;
+            if (hard != null) {
                 for (RuleTile tile : tiles) {
-                    if (tileGrid.get(tile) == grid && tile.contains(x, y)) {
+                    if (tile.rule.hard == hard && tile.rule.section.equals(category) && tile.contains(x, y)) {
                         over = tile;
                         break;
                     }
