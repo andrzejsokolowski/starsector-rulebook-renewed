@@ -119,7 +119,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private UIRect detailRect, positiveSummary, negativeSummary, challengeSummary, reasonRect, warningRect;
     private final Map<String, LabelAPI> positiveCounts = new HashMap<>(), negativeCounts = new HashMap<>();
     private final Map<String, ButtonAPI> categoryTabs = new HashMap<>();
-    private LabelAPI budgetLabel, pointsLabel, countLabel, careerLabel;
+    private LabelAPI pointsLabel, countLabel, careerLabel;
     private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn;
     private final ButtonAPI[] presetButtons = new ButtonAPI[Presets.SLOTS];
     private CheatToggle cheatToggle;
@@ -313,11 +313,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             String cat = Balance.CATEGORIES.get(i);
             categoryTabs.put(cat, tabButton(rulesHead, cells[i], cat, "cat_" + cat));
         }
+        // The points left are in the tabs and the Summary box; this row holds only the cheat controls.
         UIRect localBudget = new UIRect(0f, budgetRow.getY() - headRect.getY(), budgetRow.getWidth(), budgetRow.getHeight());
         temp = localBudget.splitHorizontally(0.55f, 0.45f);
-        TooltipMakerAPI budgetTip = temp[0].beginTooltip(rulesHead, false);
-        budgetLabel = budgetTip.addPara("", Misc.getTextColor(), 6f);
-        temp[0].addTooltip();
 
         // Cheat controls: "Unlock all rules" and -5 -1 +1 +5 points for the shown category.
         cheatBarRect = new UIRect(budgetRow.getX() + temp[1].getX(), budgetRow.getY(), temp[1].getWidth(), budgetRow.getHeight());
@@ -545,16 +543,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             categoryTabs.get(cat).setText(cat + ": " + left(cat));
         }
 
-        int given = Balance.given(category, levels), cost = Balance.cost(category, levels), left = left(category);
+        int left = left(category);
         Integer bonus = cheatOn ? cheatPoints.get(category) : null;
         String bonusText = bonus == null || bonus == 0 ? "" : (bonus > 0 ? "+" : "") + bonus;
-        budgetLabel.setText("Negative rules give " + given + ", positive rules cost " + cost
-                + (bonusText.isEmpty() ? "" : ", cheat " + bonusText) + ". Left: " + left);
-        if (bonusText.isEmpty()) budgetLabel.setHighlight(String.valueOf(given), String.valueOf(cost), String.valueOf(left));
-        else budgetLabel.setHighlight(String.valueOf(given), String.valueOf(cost), bonusText, String.valueOf(left));
         Color leftColor = left < 0 ? Misc.getNegativeHighlightColor() : Misc.getPositiveHighlightColor();
-        if (bonusText.isEmpty()) budgetLabel.setHighlightColors(Misc.getHighlightColor(), Misc.getHighlightColor(), leftColor);
-        else budgetLabel.setHighlightColors(Misc.getHighlightColor(), Misc.getHighlightColor(), GOLD, leftColor);
 
         pointsLabel.setText(category + ": " + left + " left");
         pointsLabel.setHighlight(String.valueOf(left));
@@ -565,7 +557,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         countLabel.setHighlightColor(Misc.getHighlightColor());
         int net = 0;
         for (Map.Entry<RuleSpec, Integer> e : working.entrySet()) net += e.getKey().points(e.getValue());
-        careerLabel.setText(Balance.ngpInstalled() ? "Career points " + Balance.formatMultiplier(Balance.ngpMultiplier(net)) : "");
+        String career = Balance.ngpInstalled() ? "Career points " + Balance.formatMultiplier(Balance.ngpMultiplier(net)) : "";
+        String cheat = bonusText.isEmpty() ? "" : "Cheat points in " + category + ": " + bonusText;
+        careerLabel.setText(career.isEmpty() ? cheat : cheat.isEmpty() ? career : career + "   " + cheat);
 
         fillSummary(positiveSummary, false);
         fillSummary(negativeSummary, true);

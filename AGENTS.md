@@ -40,9 +40,14 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   counted from the vanilla baseline 0, each step is at least as big as the one before. 10/15/25 is
   +10 +5 +10 and is wrong; "+5/+7.5/+12.5% instead so it goes 1-2-3, scaling harder with levels" (author,
   2026-12-06). Interval rules (seconds, days: smaller is stronger) do the same on the rate (Danger Zone
-  60/24/12 s). Count rules (burn level, officers, stability) go 1/2/3. Points follow the same 0.2 / 0.5 / 1.0
-  of the top points, rounded half up, at least 1, steps never shrink (1/3/5, 2/4/8, 2/5/10); a two-level
-  rule has 0.4 of the top at level 1. The build checks the steps of both values and points.
+  60/24/12 s). Count rules (burn level, officers, stability) go 1/2/3. The build checks the steps of both values and
+  points.
+- Points (1.4.0, balance scan): every rule's TOP level is rated T on one scale: 1 barely felt, 3 noticeable,
+  5 clearly matters, 7 strong, 10 changes how you play, golden rules up to 12. A level costs T x f^1.5, f its
+  share of the top effect (0.2 / 0.5 / 1, counts 1/3 / 2/3 / 1, two levels 0.5 / 1, intervals by rate), rounded
+  half up, at least 1, steps never shrink: a weak level I is 1 point (author, 2026-12-06: "deadly foes 1
+  only gives +5% damage to enemies worth 2 points?") and a single strong rule is priced by what it does to a
+  game ("the golden phase ghosts rule give 3 points" was wrong; it is 7). T = 10: 1/4/10, 7: 1/2/7, 5: 1/2/5.
 - Points of one level go from 1 to 10: "10 per level is super strong, 1 is super weak" (Andrzej,
   2026-11-12, "Slightly closer to UNGP scale, but not fully"). Before 0.13.0 they were three times larger.
   One exception: Technological Revolution costs 4/8/12 ("4 per level instead of 2", author, 2026-12-06).
