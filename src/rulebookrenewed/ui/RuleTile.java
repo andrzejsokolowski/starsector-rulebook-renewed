@@ -25,13 +25,14 @@ import rulebookrenewed.RuleSpec;
 /**
  * One rule tile: an area checkbox with the rule's name, icon, level pips and cost. Every tile looks the
  * same: the name in the default (small) font, wrapped at word breaks into a two-line area at the top, the
- * icon at a fixed size under it, pips and cost at the bottom (author, 2026-12-06: one font on every tile,
+ * icon at a fixed size (64 px) under it, pips and cost at the bottom (author, 2026-12-06: one font on every tile,
  * bigger icons; before 1.1.0 long names took a larger font and pushed the icon smaller).
  */
 public final class RuleTile extends BaseCustomUIPanelPlugin {
 
     public static final float WIDTH = 112f, HEIGHT = 140f;
-    private static final float ICON = 72f, MIN_ICON = 48f;
+    /** Half the 128 px icon image, so its scanlines stay sharp (1.3.0). */
+    private static final float ICON = 64f, MIN_ICON = 48f;
     /** Space above the name. */
     private static final float NAME_TOP = 6f;
     /** Distance from the tile's bottom to the top of the level pips. */

@@ -62,7 +62,9 @@ The rule picker's look and layout come from Unofficial New Game Plus by Originem
 "Bootleg" by nnnnnnnnmnmnmnmnmnm), used with permission:
 - Code: the picker's layout and flow, UIRect, UIPanelManager and the animated background.
 - Art: the tile frame, the positive and negative marks and the background, by Originem, Light of Shadow
-  and Helai. Since 0.10.0 the rule icons are Rule Book's own vector art (art/rules, CC0).
+  and Helai. Since 1.3.0 the rule icons of 65 rules are its rule icons (art/ungp), recoloured and given a
+  new finish by art/render_icons.py; the other rule icons are Rule Book's own art (art/rules, CC0) in the same
+  style.
 - Sounds: the four tile pick and drop sounds, and the sounds of Stay Calm, Ghost Reinforcements, Headhunting,
   Fraudulent, Bustling Fungus, Still Growing Up and Birthday Present.
 - The Headhunting target ring.

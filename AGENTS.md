@@ -18,7 +18,7 @@ board during the work, not only at release time.
   2026-11-10 Andrzej also got a yes from the fork's author to continue its work and told this project to use
   its code and art. Taken so far: the picker's layout and flow, `ui/UIRect`, `ui/UIPanelManager`,
   `ui/BackgroundUI`, the tile and background art under `graphics/rulebook` and the four tile sounds (the rule
-  icons were too until 0.10.0; they are now our own vector art). Every copied or adapted file says so in its header and
+  icons were too until 0.10.0; since 1.3.0 65 rule icons come from its `ungp_rules` icons again, in `art/ungp`). Every copied or adapted file says so in its header and
   `CREDITS.txt` lists it. Never copy the mod wholesale; its music was not taken. In 0.9.0 its golden rules and
   the rules with a mechanic of their own were adapted as effect classes in `rules/ungp` (our hooks, not its
   framework); `Tools` there replaces LazyLib. Its plain stat rules were not, since ours cover them.
@@ -82,8 +82,13 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   `section` is the rule's category, one tab of the picker: Combat, Exploration, Economy, Colonies, Fleet or
   Misc (`Balance.CATEGORIES`), by what the effect touches; Misc holds the character (experience, story
   points, levels), reputation, random-rule and no-effect rules. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
-  Icons are vector art: `art/rules/<name>.svg` rendered by `art/render_icons.py` to
-  `graphics/rulebook/rules/<name>.png` (transparent, green / red / gold by type); edit the SVG, not the PNG.
+  Icons (1.3.0) have Unofficial New Game Plus's look: solid shapes, lighter at the top, a 2 px dark scanline every
+  4 px, a glow, gold badges. `art/render_icons.py` makes every PNG (`graphics/rulebook/rules/<name>.png`, 128 px,
+  drawn at 64 px): from an UNGP icon in `art/ungp` when `UNGP_SOURCES` names one, else from
+  `art/rules/<name>.svg`, read by colour: dark-filled shapes are bodies (solid), bright lines inside a body are cut
+  out, bright parts outside stay solid, pale shapes (badge, enemy skull) turn gold. The colour comes from the rule:
+  green / red / gold (golden). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
+  bright detail line inside its body.
   `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
   modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is
   never shown or applied; on every load `RuleManager.cleanRetired` drops its level and undoes its changes. A
