@@ -10,8 +10,8 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import rulebookrenewed.RuleSpec;
 
 /**
- * Helpful: once the player's fleet has not moved for a day, its ships repair faster and use fewer
- * supplies for maintenance, until it moves again. Adapted from Bustling Fungus in Unofficial New Game
+ * Helpful: once the player's fleet has not moved for a day, its ships repair faster (one effect since 1.2.0),
+ * until it moves again. Adapted from Bustling Fungus in Unofficial New Game
  * Plus by Originem.
  */
 public final class BustlingFungus extends ConditionalMemberRule {
@@ -47,7 +47,6 @@ public final class BustlingFungus extends ConditionalMemberRule {
     protected void modify(FleetMemberAPI member, String id, float strength, RuleSpec rule) {
         MutableShipStatsAPI stats = member.getStats();
         stats.getRepairRatePercentPerDay().modifyPercent(id, strength);
-        stats.getSuppliesPerMonth().modifyMult(id, Math.max(0.05f, 1f - strength / 100f), rule.name);
     }
 
     @Override

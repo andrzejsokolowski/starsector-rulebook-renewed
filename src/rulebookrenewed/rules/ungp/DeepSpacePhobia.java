@@ -6,16 +6,15 @@ import com.fs.starfarer.api.fleet.MutableFleetStatsAPI;
 
 import rulebookrenewed.RuleSpec;
 import rulebookrenewed.rules.RuleEffect;
+import rulebookrenewed.rules.Scale;
 
 /**
- * Hard: in hyperspace the player's fleet sees half as far and is seen from farther away. Checked every
- * frame, so it starts and ends with the jump. Adapted from Deep Space Phobia in Unofficial New Game
- * Plus by Originem (which changed each ship's sensor strength and profile; this changes the fleet's
- * two ranges).
+ * In hyperspace the player's fleet is seen from farther away (hard, Deep Space Phobia) or from closer
+ * (helpful, Pilgrim's Blessing). Checked every frame, so it starts and ends with the jump. One effect only
+ * since 1.2.0 (before, the hard side also halved sensor range; cleared here for old saves). Adapted from
+ * Deep Space Phobia in Unofficial New Game Plus by Originem.
  */
 public final class DeepSpacePhobia implements RuleEffect {
-
-    private static final float SENSOR_MULT = 0.5f;
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
@@ -28,11 +27,11 @@ public final class DeepSpacePhobia implements RuleEffect {
         if (fleet == null) return;
         String id = RuleEffect.modId(rule);
         MutableFleetStatsAPI stats = fleet.getStats();
+        stats.getSensorRangeMod().unmodify(id);
         if (fleet.isInHyperspace()) {
-            stats.getSensorRangeMod().modifyMult(id, SENSOR_MULT, rule.name);
-            stats.getDetectedRangeMod().modifyMult(id, 1f + value / 100f, rule.name);
+            // Seen from farther away hurts the player: a helpful rule pushes the range down.
+            Scale.by(stats.getDetectedRangeMod(), id, value, -RuleEffect.playerSign(rule), rule.name);
         } else {
-            stats.getSensorRangeMod().unmodify(id);
             stats.getDetectedRangeMod().unmodify(id);
         }
     }

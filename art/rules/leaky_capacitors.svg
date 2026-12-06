@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Leaky Capacitors (rbr_leaky_capacitors): Flux capacity and dissipation of your ships decreased by {value}%. -->
+<!-- Can't Hold It In (rbr_leaky_capacitors): Flux capacity of your ships decreased by {value}%. -->
 <defs>
 <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
 <rect width="128" height="128" fill="#fff"/>

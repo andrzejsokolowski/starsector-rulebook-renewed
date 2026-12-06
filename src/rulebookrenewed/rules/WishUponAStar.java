@@ -11,14 +11,12 @@ import rulebookrenewed.RuleSpec;
 import rulebookrenewed.rules.ungp.ConditionalMemberRule;
 
 /**
- * Helpful: while the player's fleet is in a star corona or a black hole's event horizon, its ships lose
- * less combat readiness to it and, in battles fought there, are more maneuverable and faster (more for
- * smaller hulls). Adapted from Wish Upon a Star in Unofficial Rule Book by DemonX3 (MIT licence, see
- * CREDITS.txt).
+ * Helpful: while the player's fleet is in a star corona or a black hole's event horizon, its ships are
+ * faster in battles fought there: 60/50/30/20 top speed by hull size. One effect only since 1.2.0 (before:
+ * also less corona combat readiness loss and more maneuverability, cleared here for old saves). Adapted
+ * from Wish Upon a Star in Unofficial Rule Book by DemonX3 (MIT licence, see CREDITS.txt).
  */
 public final class WishUponAStar extends ConditionalMemberRule {
-
-    private static final float CORONA_LOSS_CUT = 40f;
 
     @Override
     protected float fleetFactor(RuleSpec rule, CampaignFleetAPI fleet, int level, float value) {
@@ -27,7 +25,7 @@ public final class WishUponAStar extends ConditionalMemberRule {
         for (CampaignTerrainAPI terrain : where.getTerrainCopy()) {
             String type = terrain.getType();
             if (!"corona".equals(type) && !"event_horizon".equals(type)) continue;
-            if (terrain.getPlugin() != null && terrain.getPlugin().containsEntity(fleet)) return value;
+            if (terrain.getPlugin() != null && terrain.getPlugin().containsEntity(fleet)) return 1f;
         }
         return 0f;
     }
@@ -35,11 +33,11 @@ public final class WishUponAStar extends ConditionalMemberRule {
     @Override
     protected void modify(FleetMemberAPI member, String id, float strength, RuleSpec rule) {
         MutableShipStatsAPI stats = member.getStats();
-        stats.getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(id, 1f - CORONA_LOSS_CUT / 100f);
-        stats.getAcceleration().modifyPercent(id, strength);
-        stats.getDeceleration().modifyPercent(id, strength);
-        stats.getTurnAcceleration().modifyPercent(id, strength);
-        stats.getMaxTurnRate().modifyPercent(id, strength);
+        stats.getDynamic().getStat(Stats.CORONA_EFFECT_MULT).unmodify(id);
+        stats.getAcceleration().unmodify(id);
+        stats.getDeceleration().unmodify(id);
+        stats.getTurnAcceleration().unmodify(id);
+        stats.getMaxTurnRate().unmodify(id);
         stats.getMaxSpeed().modifyFlat(id, speed(member));
     }
 

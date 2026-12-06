@@ -13,7 +13,7 @@ import rulebookrenewed.rules.ungp.ConditionalMemberRule;
 
 /**
  * Helpful: once the player's fleet has moved faster than burn 15 for 2 days without a break, its ships
- * repair faster and use fewer supplies (the rule's value, 25%), until it drops to burn 15 or slower.
+ * use fewer supplies for maintenance (the rule's value, 25%; one effect since 1.2.0), until it drops to burn 15 or slower.
  * Adapted from Weeping Fungus in Unofficial Rule Book by DemonX3 (MIT licence, see CREDITS.txt).
  */
 public final class WeepingFungus extends ConditionalMemberRule {
@@ -57,7 +57,6 @@ public final class WeepingFungus extends ConditionalMemberRule {
     @Override
     protected void modify(FleetMemberAPI member, String id, float strength, RuleSpec rule) {
         MutableShipStatsAPI stats = member.getStats();
-        stats.getRepairRatePercentPerDay().modifyPercent(id, strength);
         stats.getSuppliesPerMonth().modifyMult(id, Math.max(0.05f, 1f - strength / 100f), rule.name);
     }
 }

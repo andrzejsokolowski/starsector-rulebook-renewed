@@ -38,6 +38,7 @@ public final class RuleBookModPlugin extends BaseModPlugin {
         Global.getSector().addTransientListener(new RuleBattleListener());
         // Applies this save's rules and undoes the last save's (Ludd's Song changes a game-wide value).
         Unlocks.migrate();
+        RuleManager.cleanRetired();
         RuleManager.refreshAll();
         achievementsrenewed.api.Achievements.check();
         Challenges.check();

@@ -29,6 +29,30 @@ public final class RuleManager {
     }
 
     /**
+     * Golden rules (1.2.0): one positive and one negative golden rule per category. True when the two
+     * rules compete for the same place.
+     */
+    public static boolean sameGoldenSlot(RuleSpec a, RuleSpec b) {
+        return a.golden && b.golden && a.hard == b.hard && a.section.equals(b.section);
+    }
+
+    /**
+     * Takes retired rules out of this save: their level is dropped and their changes undone. Run once
+     * per game load, before refreshAll.
+     */
+    public static void cleanRetired() {
+        if (Global.getSector() == null) return;
+        for (RuleSpec rule : RuleCatalog.retired()) {
+            try {
+                RuleState.setLevel(rule, 0);
+                rule.effect.unapplyCampaign(rule);
+            } catch (Throwable t) {
+                LOG.error("Rule Book: retired rule " + rule.id + " could not be cleaned up", t);
+            }
+        }
+    }
+
+    /**
      * The picker's one entry point: sets a level (0 = off) and applies it at once. A hard rule and its
      * helpful mirror cannot both be on, so switching one on switches the other off.
      */
@@ -37,7 +61,7 @@ public final class RuleManager {
         if (level > 0 && old == 0 && !Unlocks.isUnlocked(rule)) return;
         if (level > 0 && rule.golden) {
             for (RuleSpec other : RuleCatalog.all()) {
-                if (other != rule && other.golden && RuleState.level(other) > 0) setLevel(other, 0);
+                if (other != rule && sameGoldenSlot(rule, other) && RuleState.level(other) > 0) setLevel(other, 0);
             }
         }
         if (level > 0) {

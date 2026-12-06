@@ -8,8 +8,8 @@ import rulebookrenewed.rules.RuleEffect;
 import rulebookrenewed.rules.Scale;
 
 /**
- * Hard: enemy stations and their modules take less damage and their ballistic and energy weapons reach
- * farther. Adapted from Century War in Unofficial New Game Plus by Originem.
+ * Hard: enemy stations and their modules take less damage (one effect since 1.2.0; the
+ * mirror of Station Breaker). Adapted from Century War in Unofficial New Game Plus by Originem.
  */
 public final class CenturyWar implements RuleEffect {
 
@@ -24,7 +24,5 @@ public final class CenturyWar implements RuleEffect {
         Scale.by(stats.getHullDamageTakenMult(), id, value, -1f, null);
         Scale.by(stats.getArmorDamageTakenMult(), id, value, -1f, null);
         Scale.by(stats.getShieldDamageTakenMult(), id, value, -1f, null);
-        Scale.by(stats.getEnergyWeaponRangeBonus(), id, value, 1f, null);
-        Scale.by(stats.getBallisticWeaponRangeBonus(), id, value, 1f, null);
     }
 }

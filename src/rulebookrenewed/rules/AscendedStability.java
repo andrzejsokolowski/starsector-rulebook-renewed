@@ -6,12 +6,12 @@ import rulebookrenewed.RuleSpec;
 
 /**
  * Positive, only with Colonial Hypergrowth: the player's ascended colonies (past size 10, marked by
- * that mod with $aar_ascended) gain a fixed 3 stability and a share more income.
+ * that mod with $aar_ascended) gain a share more income (one effect since 1.2.0;
+ * the stability is cleared from old saves).
  */
 public final class AscendedStability extends MarketRule {
 
     private static final String ASCENDED = "$aar_ascended";
-    private static final float STABILITY = 3f;
 
     @Override
     protected boolean playerMarkets() {
@@ -21,7 +21,7 @@ public final class AscendedStability extends MarketRule {
     @Override
     protected void modify(MarketAPI market, String id, float value, RuleSpec rule) {
         if (market.getMemoryWithoutUpdate().contains(ASCENDED)) {
-            market.getStability().modifyFlat(id, STABILITY, rule.name);
+            market.getStability().unmodify(id); // the +3 stability of versions before 1.2.0
             market.getIncomeMult().modifyPercent(id, value, rule.name);
         } else {
             clear(market, id);

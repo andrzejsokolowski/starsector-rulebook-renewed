@@ -1,3 +1,17 @@
+Version 1.2.0 (2026-12-06)
+- Golden rules now count per category: each category takes one positive and one negative golden rule. Negative rules can be golden. New golden rules: Phase Ghosts, Deathless, Dazing Pilotage, Thermodynamics, Celebrity, Black in Black, Inflation, Industrial Zone, GLaDOS, Ironman, The Detente, Entropius Mind, Delayed Potential and Monotonous Teller. Stay Calm is no longer golden.
+- Leaky Capacitors is now Can't Hold It In and lowers only flux capacity; Superconductors raises only flux dissipation. New rules: Deep Capacitors (flux capacity up) and Heat Soak (flux dissipation down).
+- Removed: Naval Phalanx, Danger Zone, Symbol Perseus, Lucky Seven, MSS Garuda, Criminal Imperium and Loyal Colonists.
+- Removed as duplicates or too small to matter: Thick-Hulled Foes, Hollow Foes, Rapid Loaders, Jammed Feeds, Restless Systems, Sluggish Systems, Bloody Decks, Careful Captains, Dead Weight, Ancient Threat, Blocked Flux Conduits, Elite Reserves, Shield Specialization, Seer, V for Vent, Full Throttle, Let there be Light!, Roomy Hulls, Fox's Patience, Trade Embargo and EW Smog. Their effects are taken out of existing saves.
+- Every rule now does one thing. Shadow Fleet only hides your fleet, while your transponder is off. Fraying Nerves, Phase Shadows, Phase Static, Jinxed, Shattering Hulls, Rescue Tugs, Doomslayer, Lone Legend, Scarred Veterans, Century War, Explosive Sniper, Low Compatibility, Emergent Airforce Rebuild, Bustling Fungus, Weeping Fungus, Wish Upon a Star, Deep Space Phobia and Ascendant Worlds lost their second effect. Last Stand now raises the damage of Piloted Ship.
+- Challenge rewards that copied another rule do something of their own: Blitz Doctrine adds starting deployment points, Pilgrim's Blessing hides your fleet in hyperspace, Iron Quartermaster raises cargo capacity, and Merchant Prince gives you a share of your credits every month.
+- New mirror pairs: Blitz Doctrine and Besieged, Pilgrim's Blessing and Deep Space Phobia, Merchant Prince and Inflation, Imperial Charter and Restless Colonists, Station Breaker and Century War, Technological Revolution and Cramped Hulls.
+- Spy lowers stability once for a colony with a hostile market nearby, no longer once per hostile market, and gives 1/2/3 points.
+- Garbled Orders gives 1/2/3 points and Crisp Orders costs 1/2/3.
+- The Blitz challenge needs Swarming Wings III instead of Rapid Loaders III; Fortress Breaker needs Long Guns III instead of Thick-Hulled Foes III.
+- Rule texts say "Piloted Ship" for the ship you fly and "your ships" instead of "your side". Guide to Dogfighting no longer helps allied ships.
+- "Unlocked by" shows only the condition, not the walkthrough (Ludd's Song, Super Sol).
+
 Version 1.1.0 (2026-12-06)
 - Every category now has its own point budget: negative rules pay only for positive rules of the same category. The budget is always on.
 - The Rule Book has a tab for each category: Combat, Exploration, Economy, Colonies, Fleet and Misc. Experience, story point, reputation and random-rule rules are in the new Misc category; Celebrity moved to Exploration.

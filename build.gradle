@@ -164,7 +164,7 @@ tasks.register('checkReleaseFiles') {
         def rulesFile = file('data/config/rulebook/rules.csv')
         def lines = rulesFile.readLines('UTF-8')
         def header = lines[0].split(',', -1) as List
-        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'golden'].each {
+        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'golden', 'retired'].each {
             if (!header.contains(it)) problems << "rules.csv has no ${it} column"
         }
         def parseCsv = { String line ->
@@ -183,6 +183,9 @@ tasks.register('checkReleaseFiles') {
         def ruleLevels = [:]
         def ruleUnlocks = [:]
         def ruleTypes = [:]
+        def ruleGolden = [:]
+        def ruleSections = [:]
+        def retiredIds = [] as Set
         def ids = [] as Set
         def pairRows = [:]
         lines.drop(1).findAll { it.trim() && !it.startsWith('#') }.each { line ->
@@ -193,6 +196,11 @@ tasks.register('checkReleaseFiles') {
             ruleLevels[row.id] = row.levels as int
             ruleUnlocks[row.id] = row.unlock
             ruleTypes[row.id] = row.type
+            ruleGolden[row.id] = row.golden == 'true'
+            ruleSections[row.id] = row.section
+            // A retired row is a rule taken out of the book, kept only so old saves can be cleaned up.
+            if (row.retired == 'true') { retiredIds << row.id; if (row.golden == 'true') problems << "rules.csv ${row.id}: a retired rule cannot be golden" }
+            else if (row.retired) problems << "rules.csv ${row.id}: retired is true or empty"
             // The picker's category tabs (Balance.CATEGORIES); each category keeps its own point budget.
             if (!(row.section in ['Combat', 'Exploration', 'Economy', 'Colonies', 'Fleet', 'Misc'])) problems << "rules.csv ${row.id}: section must be Combat, Exploration, Economy, Colonies, Fleet or Misc"
             // Points grow by steps that never shrink (4|9|15, not 6|9|15).
@@ -215,7 +223,7 @@ tasks.register('checkReleaseFiles') {
             if (row.points.split('\\|').size() != levels) problems << "rules.csv ${row.id}: points need ${levels} entries"
             if (row.values.split('\\|').size() != levels) problems << "rules.csv ${row.id}: values need ${levels} entries"
             if (!(row.type in ['positive', 'negative'])) problems << "rules.csv ${row.id}: type must be positive or negative"
-            pairRows.computeIfAbsent(row.pair ?: row.id) { [] } << row
+            if (row.retired != 'true') pairRows.computeIfAbsent(row.pair ?: row.id) { [] } << row
             def src = file("src/${row.effect.replace('.', '/')}.java")
             if (!src.isFile()) problems << "rules.csv ${row.id}: effect class ${row.effect} not found"
         }
@@ -257,7 +265,11 @@ tasks.register('checkReleaseFiles') {
                 if (ruleId.contains(':')) problems << "challenges.csv ${row.id}: ${ruleId}: name the rule only, challenges need full level"
                 else if (!ruleLevels.containsKey(ruleId)) problems << "challenges.csv ${row.id}: unknown rule ${ruleId}"
                 else if (ruleTypes[ruleId] != 'negative') problems << "challenges.csv ${row.id}: ${ruleId} is not a negative rule"
+                else if (ruleId in retiredIds) problems << "challenges.csv ${row.id}: ${ruleId} is retired"
             }
+            // One negative golden rule per category (1.2.0): two of them in one category could never be on together.
+            def goldenSlots = row.rules.split('\\|')*.trim().findAll { ruleGolden[it] }.collect { ruleSections[it] }
+            if (goldenSlots.size() != goldenSlots.toSet().size()) problems << "challenges.csv ${row.id}: two golden rules of the same category"
             if (row.goal) {
                 def goal = row.goal.split(':')
                 if (goal[0] != 'achievement' || goal.size() < 2 || goal.size() > 3) problems << "challenges.csv ${row.id}: goal must be achievement:<id>[:<count>]"

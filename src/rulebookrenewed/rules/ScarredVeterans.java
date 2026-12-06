@@ -6,8 +6,8 @@ import com.fs.starfarer.api.impl.campaign.DModManager;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 
 /**
- * Helpful challenge reward: every D-mod on a ship of the player's fleet (up to five) gives it more armor and
- * makes its D-mods milder. The idea comes from Metalize in Unofficial Rule Book by DemonX3 (MIT licence,
+ * Helpful challenge reward: every D-mod on a ship of the player's fleet (up to five) gives it more armor (one
+ * effect since 1.2.0; Patchwork Pride is the rule for milder D-mods). The idea comes from Metalize in Unofficial Rule Book by DemonX3 (MIT licence,
  * see CREDITS.txt).
  */
 public final class ScarredVeterans extends MemberStatRule {
@@ -20,11 +20,8 @@ public final class ScarredVeterans extends MemberStatRule {
         int dmods = variant == null ? 0 : Math.min(MAX_DMODS, DModManager.getNumDMods(variant));
         if (dmods <= 0) {
             stats.getArmorBonus().unmodify(id);
-            stats.getDynamic().getStat(Stats.DMOD_EFFECT_MULT).unmodify(id);
             return;
         }
         Scale.by(stats.getArmorBonus(), id, value * dmods, 1f, source);
-        Scale.by(stats.getDynamic().getStat(Stats.DMOD_EFFECT_MULT), id, value * dmods, -1f, source);
-        DModRefresh.reapply(stats);
     }
 }

@@ -22,11 +22,20 @@ public final class Unlocks {
 
     private Unlocks() {}
 
-    /** How the picker names the achievement that opens a rule: its exact condition (the how-to), else its name. */
+    /**
+     * How the picker names the achievement that opens a rule: the first sentence of its how-to, which is
+     * the condition ("Finish the mission At The Gates."), without the walkthrough after it (1.2.0), else
+     * its name.
+     */
     public static String label(String achievementId) {
         AchievementSpec spec = Achievements.get(achievementId);
         if (spec == null) return achievementId;
-        return spec.howTo.isEmpty() ? spec.name : spec.howTo;
+        return spec.howTo.isEmpty() ? spec.name : firstSentence(spec.howTo);
+    }
+
+    static String firstSentence(String text) {
+        int end = text.indexOf(". ");
+        return end < 0 ? text.trim() : text.substring(0, end + 1).trim();
     }
 
     /**

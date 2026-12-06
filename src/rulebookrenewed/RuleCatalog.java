@@ -24,11 +24,17 @@ public final class RuleCatalog {
 
     private static final Logger LOG = Global.getLogger(RuleCatalog.class);
     private static final Map<String, RuleSpec> RULES = new LinkedHashMap<>();
+    /**
+     * Rows marked retired: rules taken out of the book whose changes stay in a save (market, fleet or
+     * character modifiers). Never offered or applied; RuleManager.cleanRetired takes their changes out.
+     */
+    private static final List<RuleSpec> RETIRED = new ArrayList<>();
 
     private RuleCatalog() {}
 
     public static void load() {
         RULES.clear();
+        RETIRED.clear();
         List<RuleSpec> loaded = new ArrayList<>();
         try {
             JSONArray rows = Global.getSettings().getMergedSpreadsheetDataForMod("id", Ids.RULES_CSV, Ids.MOD_ID);
@@ -38,7 +44,7 @@ public final class RuleCatalog {
                 if (id.isEmpty() || id.startsWith("#")) continue;
                 try {
                     RuleSpec spec = parse(row, id);
-                    if (spec != null) loaded.add(spec);
+                    if (spec != null) (str(row, "retired").equalsIgnoreCase("true") ? RETIRED : loaded).add(spec);
                 } catch (Throwable t) {
                     LOG.error("Rule Book: rule " + id + " could not be read and is left out", t);
                 }
@@ -126,6 +132,11 @@ public final class RuleCatalog {
 
     public static List<RuleSpec> all() {
         return Collections.unmodifiableList(new ArrayList<>(RULES.values()));
+    }
+
+    /** Rules taken out of the book, kept only to undo their changes in old saves. */
+    public static List<RuleSpec> retired() {
+        return Collections.unmodifiableList(new ArrayList<>(RETIRED));
     }
 
     public static List<RuleSpec> ofType(boolean hard) {

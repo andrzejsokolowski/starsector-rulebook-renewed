@@ -20,8 +20,5 @@ public final class ExplosiveSniper extends CombatStatRule {
     @Override
     protected void modify(MutableShipStatsAPI stats, String id, float value, float sign) {
         Scale.by(stats.getMissileMaxSpeedBonus(), id, value, sign, null);
-        Scale.by(stats.getMissileAccelerationBonus(), id, value, sign, null);
-        Scale.by(stats.getMissileMaxTurnRateBonus(), id, value, sign, null);
-        Scale.by(stats.getMissileTurnAccelerationBonus(), id, value, sign, null);
     }
 }

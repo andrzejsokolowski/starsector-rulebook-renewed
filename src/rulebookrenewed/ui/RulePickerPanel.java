@@ -52,7 +52,7 @@ import rulebookrenewed.Unlocks;
  * Picks are made on a working copy and applied on Confirm, cheat mode with them. A left click picks a rule
  * and then raises its level (past the top it is dropped); a right click lowers it. Four preset slots, kept
  * across saves, save and load whole rule sets. A rule and its mirror are never on together: picking one
- * disables the other tile.
+ * disables the other tile. Each category takes one positive and one negative golden rule.
  */
 public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         implements RuleTile.Listener, ChallengeRow.Listener, CheatToggle.Listener {
@@ -185,10 +185,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         return Balance.left(cat, levels, activeCheatPoints());
     }
 
-    /** The golden rule that is picked, when this is a different golden rule; otherwise null. */
+    /** The picked golden rule in the same place (category and side) as this one, when it is another rule; otherwise null. */
     private RuleSpec otherGolden(RuleSpec rule) {
         if (!rule.golden) return null;
-        for (RuleSpec other : working.keySet()) if (other != rule && other.golden) return other;
+        for (RuleSpec other : working.keySet()) if (other != rule && RuleManager.sameGoldenSlot(rule, other)) return other;
         return null;
     }
 
@@ -703,8 +703,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             tip.addPara("Conflict with " + mirror.name, Misc.getNegativeHighlightColor(), 10f);
         }
         RuleSpec golden = otherGolden(rule);
-        if (golden != null) tip.addPara("Only one golden rule. Picked: " + golden.name, Misc.getNegativeHighlightColor(), 10f);
-        else if (rule.golden) tip.addPara("Golden rule: only one can be picked.", GOLD, 10f);
+        String side = rule.hard ? "negative" : "positive";
+        if (golden != null) tip.addPara("Only one " + side + " golden rule in " + rule.section + ". Picked: " + golden.name, Misc.getNegativeHighlightColor(), 10f);
+        else if (rule.golden) tip.addPara("Golden rule: one " + side + " golden rule per category.", GOLD, 10f);
         if (source != null) tip.addPara("Unlocked by: " + source, Misc.getGrayColor(), 10f);
         sub.addUIElement(tip);
     }

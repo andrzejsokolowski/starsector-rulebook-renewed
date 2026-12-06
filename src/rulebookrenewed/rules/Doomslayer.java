@@ -8,9 +8,9 @@ import com.fs.starfarer.api.util.Misc;
 import rulebookrenewed.RuleSpec;
 
 /**
- * Helpful: enemy ships near the ship the player flies lose maneuverability and some flux dissipation;
- * phase ships lose far more and pay more to stay phased. Checked every frame, so ships leaving the aura
- * recover. Adapted from Doomslayer in Unofficial Rule Book by DemonX3 (MIT licence, see CREDITS.txt).
+ * Helpful: enemy ships near the ship the player flies lose maneuverability (turn rate, acceleration,
+ * deceleration) by the rule's value. One effect only since 1.2.0. Checked every frame, so ships leaving
+ * the aura recover. Adapted from Doomslayer in Unofficial Rule Book by DemonX3 (MIT licence, see CREDITS.txt).
  */
 public final class Doomslayer implements RuleEffect {
 
@@ -30,17 +30,11 @@ public final class Doomslayer implements RuleEffect {
                 clear(stats, id);
                 continue;
             }
-            boolean phase = ship.getHullSpec() != null && ship.getHullSpec().isPhase();
-            float handling = phase ? Math.min(75f, value * 2.5f) : value;
-            float flux = phase ? value / 3f : value / 6f;
-            float handlingMult = 1f - handling / 100f;
-            stats.getMaxTurnRate().modifyMult(id, handlingMult);
-            stats.getTurnAcceleration().modifyMult(id, 1f - handling / 200f);
-            stats.getAcceleration().modifyMult(id, 1f - handling / 200f);
-            stats.getDeceleration().modifyMult(id, handlingMult);
-            stats.getFluxDissipation().modifyMult(id, 1f - flux / 100f);
-            if (phase) stats.getPhaseCloakUpkeepCostBonus().modifyMult(id, 1f + value / 30f);
-            else stats.getPhaseCloakUpkeepCostBonus().unmodify(id);
+            float mult = Math.max(0.05f, 1f - value / 100f);
+            stats.getMaxTurnRate().modifyMult(id, mult);
+            stats.getTurnAcceleration().modifyMult(id, mult);
+            stats.getAcceleration().modifyMult(id, mult);
+            stats.getDeceleration().modifyMult(id, mult);
         }
     }
 
@@ -49,6 +43,7 @@ public final class Doomslayer implements RuleEffect {
         stats.getTurnAcceleration().unmodify(id);
         stats.getAcceleration().unmodify(id);
         stats.getDeceleration().unmodify(id);
+        // Before 1.2.0 the aura also cut flux dissipation and raised phase upkeep.
         stats.getFluxDissipation().unmodify(id);
         stats.getPhaseCloakUpkeepCostBonus().unmodify(id);
     }

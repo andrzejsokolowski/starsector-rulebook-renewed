@@ -14,7 +14,7 @@ import rulebookrenewed.rules.RuleEffect;
 
 /**
  * Helpful: projectiles and missiles from weapons with a base range of 500 or less, fired by the
- * player's side, deal more damage. Beams are not affected. Adapted from Guide to Dogfighting in
+ * player's own ships and their fighters (not allies), deal more damage. Beams are not affected. Adapted from Guide to Dogfighting in
  * Unofficial New Game Plus by Originem.
  */
 public final class Dogfighting implements RuleEffect {
@@ -23,7 +23,7 @@ public final class Dogfighting implements RuleEffect {
 
     @Override
     public void applyToShip(RuleSpec rule, ShipAPI ship, boolean enemy, int level, float value) {
-        if (enemy || ship.hasListenerOfClass(ShortRange.class)) return;
+        if (enemy || ship.isAlly() || ship.hasListenerOfClass(ShortRange.class)) return;
         ship.addListener(new ShortRange(RuleEffect.modId(rule), value));
     }
 

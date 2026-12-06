@@ -5,8 +5,8 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import rulebookrenewed.RuleSpec;
 
 /**
- * Hard: every hostile market within 15 light-years of one of the player's colonies lowers that colony's
- * stability. Adapted from Spy in Unofficial New Game Plus by Originem.
+ * Hard: a colony of the player's with at least one hostile market within 15 light-years loses stability, the
+ * same amount however many there are (1.2.0; before, every such market counted). Adapted from Spy in Unofficial New Game Plus by Originem.
  */
 public final class Spy extends HostileNeighbours {
 
@@ -14,7 +14,7 @@ public final class Spy extends HostileNeighbours {
     protected void modify(MarketAPI market, String id, float value, RuleSpec rule) {
         int hostile = hostileNearby(market);
         if (hostile <= 0) market.getStability().unmodify(id);
-        else market.getStability().modifyFlat(id, -hostile * value, rule.name);
+        else market.getStability().modifyFlat(id, -value, rule.name);
     }
 
     @Override

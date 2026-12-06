@@ -28,7 +28,11 @@ board during the work, not only at release time.
 ## Text
 
 Player-facing text is short and plain, worded like the game: "Enemy armor increased by {value}%." No flavour
-lines, no explaining paragraphs (Andrzej, 2026-11-10).
+lines, no explaining paragraphs (author, 2026-11-10). The ship the player flies is "Piloted Ship", never "the
+ship you fly"; the player's own ships are "your ships" ("your ships and your allies' ships" when allies count
+too), never "your side" (author, 2026-12-06). Numbers that depend on hull size are written
+"60/50/30/20 (frigate/destroyer/cruiser/capital)". "Unlocked by" shows only the first sentence of the
+achievement's how-to, the condition, never the walkthrough after it (Unlocks.label).
 
 ## Balance rules (Andrzej, 2026-11-10)
 
@@ -50,7 +54,14 @@ lines, no explaining paragraphs (Andrzej, 2026-11-10).
   storm damage; Greedy Crews: wages doubled), or two levels where the top one has a price (Loyal Hands).
 - A rule locked behind another mod (its challenge or achievement) must be about that mod: Super Sol for Sol
   Renewed, Lucky Streak for Gambling Den. Never lock a general rule behind an unrelated mod.
-- Golden rules (`golden` column) are the strong, strange ones; only one can be on.
+- Golden rules (`golden` column) are the strong, strange ones. Since 1.2.0 each category takes one positive and
+  one negative golden rule (`RuleManager.sameGoldenSlot`); negative rules can be golden too, and every category
+  should offer some (author, 2026-12-06, against decision paralysis). The build refuses a challenge that needs
+  two golden rules of one category.
+- Every rule does one thing (author, 2026-12-06: "Shadow fleet increasing my sensor range as well as hiding
+  me. What? It should only hide"). A second stat is a second rule. No two rules with the same effect: a
+  challenge reward does something no other rule does. A rule too small or too rare to notice is removed.
+  Single-level rules may pair a mechanic with its price (Loyal Hands, Industrial Zone).
 - A text per level is written with `||` in the description (Clumsy Shipwrights level 3).
 
 ## Build
@@ -73,6 +84,10 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   points, levels), reputation, random-rule and no-effect rules. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
   Icons are vector art: `art/rules/<name>.svg` rendered by `art/render_icons.py` to
   `graphics/rulebook/rules/<name>.png` (transparent, green / red / gold by type); edit the SVG, not the PNG.
+  `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
+  modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is
+  never shown or applied; on every load `RuleManager.cleanRetired` drops its level and undoes its changes. A
+  removed rule whose changes end with the battle or the day (combat, fleet member buffs) is simply deleted.
   Loaded merged over all mods by `RuleCatalog` at startup; rows whose required mod is off are dropped before
   their effect class is loaded. A negative rule and its positive mirror share a `pair`; only one can be on.
   Points: negative rules are below zero and give the player points, positive rules cost them; the picker

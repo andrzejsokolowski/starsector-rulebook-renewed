@@ -6,7 +6,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import rulebookrenewed.RuleSpec;
 
-/** Helpful challenge reward: the player's flagship deals more damage and takes less. */
+/** Helpful challenge reward: the player's flagship deals more damage (one effect since 1.2.0). */
 public final class LoneLegend implements RuleEffect {
 
     @Override
@@ -19,8 +19,5 @@ public final class LoneLegend implements RuleEffect {
         Scale.by(stats.getBallisticWeaponDamageMult(), id, value, 1f, null);
         Scale.by(stats.getEnergyWeaponDamageMult(), id, value, 1f, null);
         Scale.by(stats.getMissileWeaponDamageMult(), id, value, 1f, null);
-        Scale.by(stats.getShieldDamageTakenMult(), id, value, -1f, null);
-        Scale.by(stats.getArmorDamageTakenMult(), id, value, -1f, null);
-        Scale.by(stats.getHullDamageTakenMult(), id, value, -1f, null);
     }
 }
