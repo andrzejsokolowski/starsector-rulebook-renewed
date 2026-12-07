@@ -30,7 +30,7 @@ public final class IdleCores extends MarketRule {
         for (Industry industry : market.getIndustries()) {
             String core = industry.getAICoreId();
             boolean alpha = Commodities.ALPHA_CORE.equals(core);
-            for (MutableCommodityQuantity supply : industry.getAllSupply()) {
+            for (MutableCommodityQuantity supply : allLines(industry)) {
                 if (alpha) supply.getQuantity().modifyFlat(id, -BaseIndustry.SUPPLY_BONUS, rule.name);
                 else supply.getQuantity().unmodify(id);
             }
@@ -46,8 +46,14 @@ public final class IdleCores extends MarketRule {
     @Override
     protected void clear(MarketAPI market, String id) {
         for (Industry industry : market.getIndustries()) {
-            for (MutableCommodityQuantity supply : industry.getAllSupply()) supply.getQuantity().unmodify(id);
+            for (MutableCommodityQuantity supply : allLines(industry)) supply.getQuantity().unmodify(id);
             industry.getUpkeep().unmodify(id);
         }
+    }
+
+    /** Every supply line, also those at 0: getAllSupply skips them, which would leave a -1 behind. */
+    private static Iterable<MutableCommodityQuantity> allLines(Industry industry) {
+        if (industry instanceof BaseIndustry) return ((BaseIndustry) industry).getSupply().values();
+        return industry.getAllSupply();
     }
 }

@@ -54,7 +54,8 @@ final class CheatToggle extends BaseCustomUIPanelPlugin {
             @Override
             public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
                 tooltip.addPara("Cheat mode", RulePickerPanel.GOLD, 0f);
-                tooltip.addPara("Unlock or lock all rules, and add or take away points in each category.",
+                tooltip.addPara("Unlock or lock all rules and golden levels, allow more than one golden level per category, "
+                        + "and add or take away points in each category.",
                         Misc.getGrayColor(), 5f);
             }
         }, TooltipLocation.BELOW, false);

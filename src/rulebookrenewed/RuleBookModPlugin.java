@@ -13,7 +13,10 @@ public final class RuleBookModPlugin extends BaseModPlugin {
         Challenges.load();
         loadIcon(Ids.BOOK_ICON);
         loadIcon(Ids.CHEAT_ICON);
-        for (RuleSpec rule : RuleCatalog.all()) loadIcon(rule.icon);
+        for (RuleSpec rule : RuleCatalog.all()) {
+            loadIcon(rule.icon);
+            if (rule.hasGolden()) loadIcon(rule.goldenIcon());
+        }
     }
 
     private static void loadIcon(String path) {

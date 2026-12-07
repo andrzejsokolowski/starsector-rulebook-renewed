@@ -45,6 +45,8 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
     public final RuleSpec rule;
     private final Listener listener;
     private final SpriteAPI sprite;
+    /** The gold copy, drawn at the golden level; null for a rule without one. */
+    private final SpriteAPI goldenSprite;
     private PositionAPI p;
     private ButtonAPI button;
     private LabelAPI name, cost;
@@ -57,6 +59,7 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         this.rule = rule;
         this.listener = listener;
         this.sprite = Global.getSettings().getSprite(rule.icon);
+        this.goldenSprite = rule.hasGolden() ? Global.getSettings().getSprite(rule.goldenIcon()) : null;
     }
 
     public static Color color(RuleSpec rule) {
@@ -165,10 +168,11 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
             float top = p.getY() + p.getHeight() - nameBottom;
             float bottom = p.getY() + PIPS_TOP + 2f;
             float size = Math.max(MIN_ICON, Math.min(ICON, top - bottom));
-            sprite.setColor(button.isEnabled() ? Color.white : Color.gray);
-            sprite.setAlphaMult(alphaMult * (level > 0 || !button.isEnabled() ? 1f : 0.75f));
-            sprite.setSize(size, size);
-            sprite.renderAtCenter(cx, (top + bottom) * 0.5f);
+            SpriteAPI icon = goldenSprite != null && rule.isGolden(level) ? goldenSprite : sprite;
+            icon.setColor(button.isEnabled() ? Color.white : Color.gray);
+            icon.setAlphaMult(alphaMult * (level > 0 || !button.isEnabled() ? 1f : 0.75f));
+            icon.setSize(size, size);
+            icon.renderAtCenter(cx, (top + bottom) * 0.5f);
         }
         int pips = rule.levels + (goldenOpen ? 1 : 0);
         if (locked || pips <= 1) return;

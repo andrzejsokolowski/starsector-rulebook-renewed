@@ -1,3 +1,9 @@
+Version 1.6.0 (2026-12-07)
+- A rule's icon turns gold while it is at its golden level, and back to green or red below it.
+- Cheat mode has a No golden limit switch: with it on, a category can hold more than one golden level.
+- GLaDOS has a golden level: industries run by an Alpha Core (or Omega Core with Omega Core Everywhere) produce twice as much. Unlocked by winning 10 battles against Remnants.
+- Industrial Zone has a golden level: your colonies can have any number of industries. Unlocked by owning five colonies.
+
 Version 1.5.0 (2026-12-07)
 - Golden rules are now golden levels. No rule is golden any more; 44 rules have a secret golden level past their last one, opened by a challenge or an achievement. Each category takes one golden level, positive or negative.
 - A positive golden level costs what the rule's top level costs. A negative one gives many more points, for example Thin Plating: no armor, 20 points.

@@ -63,14 +63,15 @@ public final class RuleManager {
     /**
      * The picker's one entry point: sets a level (0 = off) and applies it at once. A rule and its mirror, or
      * a rule it conflicts with, cannot both be on, so switching one on switches the other off; a golden level
-     * lowers another golden level of the same category to its top normal level.
+     * lowers another golden level of the same category to its top normal level, unless cheat mode's "No
+     * golden limit" is on.
      */
     public static void setLevel(RuleSpec rule, int level) {
         int old = RuleState.level(rule);
         if (level > 0 && old == 0 && !Unlocks.isUnlocked(rule)) return;
         // The golden level needs its unlock, unless the rule is already there.
         if (rule.isGolden(level) && old < level && !Unlocks.isGoldenUnlocked(rule)) level = rule.levels;
-        if (rule.isGolden(level)) {
+        if (rule.isGolden(level) && !RuleState.noGoldenLimit()) {
             for (RuleSpec other : RuleCatalog.all()) {
                 if (takesGoldenSlot(rule, other, Challenges.LIVE)) setLevel(other, other.levels);
             }

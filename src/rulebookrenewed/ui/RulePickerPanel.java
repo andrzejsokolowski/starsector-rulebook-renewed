@@ -120,7 +120,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private final Map<String, LabelAPI> positiveCounts = new HashMap<>(), negativeCounts = new HashMap<>();
     private final Map<String, ButtonAPI> categoryTabs = new HashMap<>();
     private LabelAPI pointsLabel, countLabel, careerLabel;
-    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn;
+    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn, goldenLimitBtn;
     private final ButtonAPI[] presetButtons = new ButtonAPI[Presets.SLOTS];
     private CheatToggle cheatToggle;
     private int presetSlot;
@@ -131,7 +131,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private boolean wasRightDown, closed;
 
     // Cheat mode, as it will be saved on Confirm.
-    private boolean cheatOn, cheatUnlockAll;
+    private boolean cheatOn, cheatUnlockAll, cheatNoGoldenLimit;
     private final Map<String, Integer> cheatPoints = new HashMap<>();
 
     public RulePickerPanel() {
@@ -157,6 +157,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         }
         cheatOn = RuleState.cheatMode();
         cheatUnlockAll = RuleState.cheatUnlockAllStored();
+        cheatNoGoldenLimit = RuleState.cheatNoGoldenLimitStored();
         cheatPoints.putAll(RuleState.cheatPointsStored());
         createContent();
         panel.addComponent(panel.createCustomPanel(width, height, new BackgroundUI(0.8f)));
@@ -187,6 +188,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
 
     /** Another rule of this rule's category picked at its golden level, or null. */
     private RuleSpec goldenHolder(RuleSpec rule) {
+        if (cheatOn && cheatNoGoldenLimit) return null;
         for (RuleSpec other : working.keySet()) if (RuleManager.takesGoldenSlot(rule, other, levels)) return other;
         return null;
     }
@@ -323,23 +325,30 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         }
         // The points left are in the tabs and the Summary box; this row holds only the cheat controls.
         UIRect localBudget = new UIRect(0f, budgetRow.getY() - headRect.getY(), budgetRow.getWidth(), budgetRow.getHeight());
-        temp = localBudget.splitHorizontally(0.55f, 0.45f);
+        temp = localBudget.splitHorizontally(0.3f, 0.7f);
 
-        // Cheat controls: "Unlock all rules" and -5 -1 +1 +5 points for the shown category.
+        // Cheat controls: "Unlock all rules", "No golden limit" and -5 -1 +1 +5 points for the shown category.
         cheatBarRect = new UIRect(budgetRow.getX() + temp[1].getX(), budgetRow.getY(), temp[1].getWidth(), budgetRow.getHeight());
         cheatBar = panel.createCustomPanel(cheatBarRect.getWidth(), cheatBarRect.getHeight(), new PagePlugin());
         panel.addComponent(cheatBar).inTL(cheatBarRect.getX(), cheatBarRect.getY());
         UIRect[] cheatCells = new UIRect(0f, 0f, cheatBarRect.getWidth(), cheatBarRect.getHeight())
-                .splitHorizontally(2.4f, 0.8f, 0.8f, 0.8f, 0.8f);
+                .splitHorizontally(2.2f, 2.2f, 0.8f, 0.8f, 0.8f, 0.8f);
         UIRect unlockCell = cheatCells[0].shrink(3f, 0f);
         TooltipMakerAPI unlockTip = unlockCell.beginTooltip(cheatBar, false);
         unlockAllBtn = unlockTip.addAreaCheckbox("Unlock all rules", "cheat_unlock", GOLD, Misc.scaleColorOnly(GOLD, 0.25f),
                 Misc.getBrightPlayerColor(), unlockCell.getWidth(), cheatBarRect.getHeight(), 0f);
         unlockAllBtn.setChecked(cheatUnlockAll);
         unlockCell.addTooltip();
+        // Several golden levels in one category (author, 2026-12-07: "ignore 1 golden rule condition").
+        UIRect goldenCell = cheatCells[1].shrink(3f, 0f);
+        TooltipMakerAPI goldenTip = goldenCell.beginTooltip(cheatBar, false);
+        goldenLimitBtn = goldenTip.addAreaCheckbox("No golden limit", "cheat_golden", GOLD, Misc.scaleColorOnly(GOLD, 0.25f),
+                Misc.getBrightPlayerColor(), goldenCell.getWidth(), cheatBarRect.getHeight(), 0f);
+        goldenLimitBtn.setChecked(cheatNoGoldenLimit);
+        goldenCell.addTooltip();
         for (int i = 0; i < CHEAT_STEPS.length; i++) {
             int step = CHEAT_STEPS[i];
-            UIRect cell = cheatCells[i + 1].shrink(3f, 0f);
+            UIRect cell = cheatCells[i + 2].shrink(3f, 0f);
             TooltipMakerAPI tip = cell.beginTooltip(cheatBar, false);
             tip.addButton((step > 0 ? "+" : "") + step, "cheat_points_" + step, GOLD, Misc.scaleColorOnly(GOLD, 0.25f),
                     Alignment.MID, CutStyle.ALL, cell.getWidth(), cheatBarRect.getHeight(), 0f);
@@ -604,7 +613,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         for (RuleSpec rule : RuleCatalog.all()) {
             int level = level(rule);
             if (level <= 0 || rule.hard != hard) continue;
-            TooltipMakerAPI image = tip.beginImageWithText(rule.icon, 32f);
+            TooltipMakerAPI image = tip.beginImageWithText(rule.iconFor(level), 32f);
             image.addPara(rule.name + (rule.topLevel() > 1 ? " " + rule.levelName(level) : ""), RuleTile.color(rule, level), 0f);
             image.addPara(rule.describe(level), Misc.getGrayColor(), 0f);
             tip.addImageWithText(2f);
@@ -678,7 +687,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         int shown = hoveredLevel > 0 ? hoveredLevel : Math.max(1, picked);
         boolean on = picked > 0 || hoveredLevel > 0;
         Color color = RuleTile.color(rule, shown);
-        TooltipMakerAPI image = tip.beginImageWithText(rule.icon, 64f);
+        TooltipMakerAPI image = tip.beginImageWithText(rule.iconFor(shown), 64f);
         image.setParaOrbitronLarge();
         image.addPara(rule.name, color, 0f);
         image.setParaFontDefault();
@@ -723,7 +732,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         Set<ChallengeSpec> before = holding();
         if (next <= 0) working.remove(rule);
         else {
-            if (rule.isGolden(next)) {
+            if (rule.isGolden(next) && !(cheatOn && cheatNoGoldenLimit)) {
                 // One golden level per category: another one drops to its top normal level.
                 for (RuleSpec other : new ArrayList<>(working.keySet())) {
                     if (RuleManager.takesGoldenSlot(rule, other, levels)) working.put(other, other.levels);
@@ -805,7 +814,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     public void cheatToggled() {
         cheatOn = !cheatOn;
         cheatToggle.setOn(cheatOn);
-        if (!cheatOn) dropUnearned();
+        if (!cheatOn) {
+            dropUnearned();
+            keepOneGoldenPerCategory();
+        }
         showTab(tab);
         refresh();
     }
@@ -814,6 +826,27 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private void dropUnearned() {
         for (RuleSpec rule : new ArrayList<>(working.keySet())) {
             if (!unlocked(rule) && RuleState.level(rule) == 0) working.remove(rule);
+            // A golden level only cheat mode opened, picked in this visit, drops to the top normal level.
+            else if (rule.isGolden(level(rule)) && !Unlocks.isGoldenEarned(rule) && !rule.isGolden(RuleState.level(rule))
+                    && !(cheatOn && cheatUnlockAll)) working.put(rule, rule.levels);
+        }
+    }
+
+    /**
+     * Back to one golden level per category once "No golden limit" stops counting: the one that was golden
+     * before the picker opened stays, else the first in the book; the others drop to their top normal level.
+     */
+    private void keepOneGoldenPerCategory() {
+        Map<String, RuleSpec> kept = new HashMap<>();
+        for (int pass = 0; pass < 2; pass++) {
+            for (RuleSpec rule : RuleCatalog.all()) {
+                if (!rule.isGolden(level(rule))) continue;
+                boolean before = rule.isGolden(RuleState.level(rule));
+                if (pass == 0 && !before) continue;
+                RuleSpec holder = kept.get(rule.section);
+                if (holder == null) kept.put(rule.section, rule);
+                else if (holder != rule) working.put(rule, rule.levels);
+            }
         }
     }
 
@@ -840,6 +873,12 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
                 cheatUnlockAll = !cheatUnlockAll;
                 unlockAllBtn.setChecked(cheatUnlockAll);
                 if (!cheatUnlockAll) dropUnearned();
+                refresh();
+                break;
+            case "cheat_golden":
+                cheatNoGoldenLimit = !cheatNoGoldenLimit;
+                goldenLimitBtn.setChecked(cheatNoGoldenLimit);
+                if (!cheatNoGoldenLimit) keepOneGoldenPerCategory();
                 refresh();
                 break;
             case "preset_save":
@@ -887,6 +926,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         // Cheat mode first: RuleManager refuses to switch on a locked rule, and "Unlock all rules" opens them.
         RuleState.setCheatMode(cheatOn);
         RuleState.setCheatUnlockAll(cheatUnlockAll);
+        RuleState.setCheatNoGoldenLimit(cheatNoGoldenLimit);
         RuleState.setCheatPoints(cheatPoints);
         // One challenge check for the final set, so an in-between state cannot fail a running challenge.
         Challenges.beginBatch();

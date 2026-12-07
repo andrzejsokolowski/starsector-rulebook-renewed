@@ -16,6 +16,7 @@ public final class RuleState {
     private static final String CHEAT_KEY = "rbr_cheatMode";
     private static final String CHEAT_UNLOCK_KEY = "rbr_cheatUnlockAll";
     private static final String CHEAT_POINTS_KEY = "rbr_cheatPoints";
+    private static final String CHEAT_GOLDEN_KEY = "rbr_cheatNoGoldenLimit";
 
     private RuleState() {}
 
@@ -77,6 +78,20 @@ public final class RuleState {
 
     public static void setCheatUnlockAll(boolean on) {
         setFlag(CHEAT_UNLOCK_KEY, on);
+    }
+
+    /** The "No golden limit" switch of cheat mode (1.6.0), as stored; it counts only while cheat mode is on. */
+    public static boolean cheatNoGoldenLimitStored() {
+        return flag(CHEAT_GOLDEN_KEY);
+    }
+
+    public static void setCheatNoGoldenLimit(boolean on) {
+        setFlag(CHEAT_GOLDEN_KEY, on);
+    }
+
+    /** Whether a category may hold several golden levels: cheat mode on with "No golden limit". */
+    public static boolean noGoldenLimit() {
+        return cheatMode() && cheatNoGoldenLimitStored();
     }
 
     /** Whether every rule counts as unlocked in this save: cheat mode on with "Unlock all rules". */

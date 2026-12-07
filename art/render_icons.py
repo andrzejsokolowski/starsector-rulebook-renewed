@@ -9,7 +9,8 @@ Sources, per icon:
 - art/rules/<name>.svg for every other icon. The drawing is read by its colours: a shape with a dark fill is
   a body (made solid), bright lines and dots inside a body become cut lines, bright parts outside any body
   stay solid, pale shapes (the up/down badge, the enemy marker) become gold.
-The colour comes from the rule in rules.csv: green positive, red negative.
+The colour comes from the rule in rules.csv: green positive, red negative. A rule with a golden level also gets a
+gold copy in graphics/rulebook/rules/golden/<name>.png, shown while the rule is at that level.
 
 Needs resvg-py and Pillow:  python -m pip install resvg-py pillow
 Usage:  python art/render_icons.py            (every icon)
@@ -30,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "art", "rules")
 UNGP = os.path.join(ROOT, "art", "ungp")
 DST = os.path.join(ROOT, "graphics", "rulebook", "rules")
+GOLD_DST = os.path.join(DST, "golden")
 ICON_SRC = os.path.join(ROOT, "art", "icons")
 ICON_DST = os.path.join(ROOT, "graphics", "rulebook", "icons")
 RULES_CSV = os.path.join(ROOT, "data", "config", "rulebook", "rules.csv")
@@ -245,27 +247,31 @@ def finish(shade, kind, accent):
 # ---- driver ----
 
 def rule_kinds():
-    """Icon name -> positive / negative, from the live rows of rules.csv. Since 1.5.0 there are no golden rules,
-    only golden levels; the tile turns gold for those, the icon keeps its rule's colour."""
+    """Icon name -> (positive / negative, has a golden level), from the live rows of rules.csv. Since 1.5.0 there
+    are no golden rules, only golden levels. A rule with one gets a second, gold icon in rules/golden/<name>.png
+    (1.6.0), which the picker shows while the rule is at its golden level."""
     out = {}
     with open(RULES_CSV, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row.get("retired") == "true" or not row["icon"]:
                 continue
             name = os.path.splitext(os.path.basename(row["icon"]))[0]
-            out.setdefault(name, row["type"])
+            kind, golden = out.get(name, (row["type"], False))
+            out[name] = (kind, golden or bool(row.get("goldenUnlock")))
     return out
 
 
-def render(name, kind):
+def render(name, kind, golden=False):
     svg = os.path.join(SRC, name + ".svg")
     if name in UNGP_SOURCES:
         shade, accent = from_ungp(os.path.join(UNGP, UNGP_SOURCES[name] + ".png"), svg)
     else:
         shade, accent = from_svg(svg)
-    img = finish(shade, kind, accent)
     # A plain 8-bit RGBA PNG: no colour profile, gamma or dpi chunks.
-    img.save(os.path.join(DST, name + ".png"), format="PNG", optimize=True)
+    finish(shade, kind, accent).save(os.path.join(DST, name + ".png"), format="PNG", optimize=True)
+    if golden:
+        os.makedirs(GOLD_DST, exist_ok=True)
+        finish(shade, "golden", accent).save(os.path.join(GOLD_DST, name + ".png"), format="PNG", optimize=True)
 
 
 def render_plain(name):
@@ -283,7 +289,7 @@ def main():
         if name in icons:
             render_plain(name)
         elif name in kinds:
-            render(name, kinds[name])
+            render(name, *kinds[name])
         else:
             print("not a live rule icon:", name)
             continue

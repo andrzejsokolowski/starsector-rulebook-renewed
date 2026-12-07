@@ -13,13 +13,15 @@ it easier and cost points. Every rule has its own level.
   Nothing changes until you press **Confirm**.
 - **Golden levels**: many rules have a secret golden level past their last one, shown as **[ ? ]** until a
   challenge or an achievement opens it. Each category takes one golden level, positive or negative. A
-  positive golden level costs what the rule's top level costs; a negative one gives many more points.
+  positive golden level costs what the rule's top level costs; a negative one gives many more points. At its
+  golden level a rule's icon turns gold.
 - **Categories**: the rules are split into Combat, Economy and Exploration, one tab each.
 - **Points**: every category has its own budget. Its negative rules give the points its positive rules
   cost, so negative Economy rules cannot pay for positive Combat rules. You cannot confirm a set in which a
   category costs more than it gives.
 - **Cheat mode**: the key in the top corner of the Rule Book. It unlocks all rules and golden levels (your
-  achievements are not touched) and adds or takes away points in each category.
+  achievements are not touched), can lift the limit of one golden level per category ("No golden limit"),
+  and adds or takes away points in each category.
 - **Presets**: four slots next to the tabs save and load whole rule sets, across campaigns.
 - **Challenges**: a challenge names negative rules. Switch them on at full level while you are level 1 and
   keep them until you reach level 15. There is no time limit. A challenge starts by itself when its rules
@@ -165,8 +167,8 @@ The numbers are the values of level I up to the highest level.
 | Spy | negative | Stability of your colonies with a hostile market within 15 light-years decreased by 1/2/3. | gives 1/2/4 |  |  |
 | Fraudulent | negative | Each sale has a 8/20/40% chance, doubled at black markets, to lose 20% of what it earned. | gives 1/2/3 |  |  |
 | Idle Cores | negative | Alpha Cores running industries at your colonies add no production. Omega Cores are not affected. / Alpha Cores running industries at your colonies add no production, and Alpha and Beta Cores do not lower upkeep. Omega Cores are not affected. | gives 2/5 |  |  |
-| GLaDOS | positive | Industries run by an Alpha Core at your colonies produce 1/2/3 more of each commodity. With Omega Core Everywhere, Omega Cores count too. | costs 2/5/10 |  |  |
-| Industrial Zone | positive | Maximum number of industries at your colonies increased by 1. A colony of size 5 or smaller over its old limit has the output of each industry decreased by 1. | costs 8 |  |  |
+| GLaDOS | positive | Industries run by an Alpha Core at your colonies produce 1/2/3 more of each commodity. With Omega Core Everywhere, Omega Cores count too. | costs 2/5/10 |  | Industries run by an Alpha Core at your colonies produce twice as much of each commodity. With Omega Core Everywhere, Omega Cores count too. (costs 10; Achievement: Win 10 battles against Remnant fleets in one campaign) |
+| Industrial Zone | positive | Maximum number of industries at your colonies increased by 1. A colony of size 5 or smaller over its old limit has the output of each industry decreased by 1. | costs 8 |  | Your colonies can have any number of industries. (costs 8; Achievement: Own five colonies at the same time) |
 | Red Tape | negative | Research takes twice as long. / Research takes twice as long and needs twice as many databanks. | gives 2/5 | AoTD - Vaults of Knowledge installed |  |
 | Open Archives | positive | Research needs 1 databank fewer. / Research needs half as many databanks. / Research needs no databanks, only time. | costs 1/3/6 | AoTD - Vaults of Knowledge installed |  |
 | Black in Black | positive | Trade on black markets raises no suspicion. | costs 5 |  |  |

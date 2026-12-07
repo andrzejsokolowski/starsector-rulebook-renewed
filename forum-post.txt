@@ -23,7 +23,7 @@ Needs LunaLib and Achievements - Renewed 0.3.0 or newer.
 [li]Four preset slots save and load whole rule sets, across campaigns.[/li]
 [li]A negative rule and its positive mirror are never on together: picking one greys out the other.[/li]
 [li]Every category has its own point budget: its negative rules give the points its positive rules cost. You cannot confirm a set in which a category costs more than it gives.[/li]
-[li]Cheat mode, the key in the top corner, unlocks all rules and golden levels and adds or takes away points in each category.[/li]
+[li]Cheat mode, the key in the top corner, unlocks all rules and golden levels, can lift the limit of one golden level per category, and adds or takes away points in each category.[/li]
 [li]A locked rule shows as [ ? ]. Point at it to see what unlocks it.[/li]
 [/list]
 
@@ -152,8 +152,8 @@ The numbers are the values of level I up to the highest level.
 [li][b]Spy[/b] (negative, gives 1/2/4): Stability of your colonies with a hostile market within 15 light-years decreased by 1/2/3.[/li]
 [li][b]Fraudulent[/b] (negative, gives 1/2/3): Each sale has a 8/20/40% chance, doubled at black markets, to lose 20% of what it earned.[/li]
 [li][b]Idle Cores[/b] (negative, gives 2/5): Alpha Cores running industries at your colonies add no production. Omega Cores are not affected. / Alpha Cores running industries at your colonies add no production, and Alpha and Beta Cores do not lower upkeep. Omega Cores are not affected.[/li]
-[li][b]GLaDOS[/b] (positive, costs 2/5/10): Industries run by an Alpha Core at your colonies produce 1/2/3 more of each commodity. With Omega Core Everywhere, Omega Cores count too.[/li]
-[li][b]Industrial Zone[/b] (positive, costs 8): Maximum number of industries at your colonies increased by 1. A colony of size 5 or smaller over its old limit has the output of each industry decreased by 1.[/li]
+[li][b]GLaDOS[/b] (positive, costs 2/5/10): Industries run by an Alpha Core at your colonies produce 1/2/3 more of each commodity. With Omega Core Everywhere, Omega Cores count too. Golden level: Industries run by an Alpha Core at your colonies produce twice as much of each commodity. With Omega Core Everywhere, Omega Cores count too. (costs 10; Achievement: Win 10 battles against Remnant fleets in one campaign)[/li]
+[li][b]Industrial Zone[/b] (positive, costs 8): Maximum number of industries at your colonies increased by 1. A colony of size 5 or smaller over its old limit has the output of each industry decreased by 1. Golden level: Your colonies can have any number of industries. (costs 8; Achievement: Own five colonies at the same time)[/li]
 [li][b]Red Tape[/b] (negative, gives 2/5): Research takes twice as long. / Research takes twice as long and needs twice as many databanks. Unlocked by: AoTD - Vaults of Knowledge installed.[/li]
 [li][b]Open Archives[/b] (positive, costs 1/3/6): Research needs 1 databank fewer. / Research needs half as many databanks. / Research needs no databanks, only time. Unlocked by: AoTD - Vaults of Knowledge installed.[/li]
 [li][b]Black in Black[/b] (positive, costs 5): Trade on black markets raises no suspicion.[/li]
@@ -274,6 +274,8 @@ The rule picker parts taken from Unofficial New Game Plus by Originem (layout co
 [/spoiler]
 
 [spoiler=Version log]
+[b]1.6.0[/b]
+[list][li]A rule's icon turns gold while it is at its golden level, and back to green or red below it.[/li][li]Cheat mode has a No golden limit switch: with it on, a category can hold more than one golden level.[/li][li]GLaDOS has a golden level: industries run by an Alpha Core (or Omega Core with Omega Core Everywhere) produce twice as much. Unlocked by winning 10 battles against Remnants.[/li][li]Industrial Zone has a golden level: your colonies can have any number of industries. Unlocked by owning five colonies.[/li][/list]
 [b]1.5.0[/b]
 [list][li]Golden rules are now golden levels. No rule is golden any more; 44 rules have a secret golden level past their last one, opened by a challenge or an achievement. Each category takes one golden level, positive or negative.[/li][li]A positive golden level costs what the rule's top level costs. A negative one gives many more points, for example Thin Plating: no armor, 20 points.[/li][li]Cheat mode's Unlock all rules opens the golden levels too.[/li][li]Three categories instead of six: Combat, Economy (with the colony rules) and Exploration (with the fleet and character rules).[/li][li]New rule Idle Cores, the negative mirror of GLaDOS: Alpha Cores add no production; level II also stops Alpha and Beta Cores from lowering upkeep. Omega Cores are not affected.[/li][li]New rules with AoTD - Vaults of Knowledge: Red Tape (research takes twice as long; level II also needs twice the databanks) and Open Archives (1 databank fewer / half as many / none).[/li][li]GLaDOS counts Omega Cores too when Omega Core Everywhere is installed.[/li][li]Merchant Prince is now Loan Shark: you gain 1/2.5/5% of your credits each month.[/li][li]Calm Currents has a level II: the speed push of storms is twice as strong.[/li][li]Rescue Tugs and Ironman, and Shadow Fleet and Celebrity, can no longer be on together.[/li][li]Quiet Running is removed (Shadow Fleet covers it), and so is The Detente (Hungry Fleet does the same).[/li][li]Icons of the former golden rules are green or red like the others; a rule's tile turns gold at its golden level.[/li][li]The cheat mode key is centered on its button.[/li][/list]
 [b]1.4.0[/b]

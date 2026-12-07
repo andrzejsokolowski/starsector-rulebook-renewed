@@ -8,6 +8,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.util.Misc;
 
 import rulebookrenewed.RuleSpec;
+import rulebookrenewed.RuleState;
 import rulebookrenewed.rules.MarketRule;
 
 /**
@@ -27,7 +28,9 @@ public final class IndustrialZone extends MarketRule {
     @Override
     protected void modify(MarketAPI market, String id, float value, RuleSpec rule) {
         market.getStats().getDynamic().getMod(Stats.MAX_INDUSTRIES).unmodify(id);
-        boolean crowded = market.getSize() <= SMALL_COLONY && Misc.getNumIndustries(market) > Misc.getMaxIndustries(market);
+        // Golden level (1.6.0): any number of industries (value is 100), and no output cut for small colonies.
+        boolean golden = rule.isGolden(RuleState.level(rule));
+        boolean crowded = !golden && market.getSize() <= SMALL_COLONY && Misc.getNumIndustries(market) > Misc.getMaxIndustries(market);
         for (Industry industry : market.getIndustries()) {
             if (!industry.isIndustry()) continue;
             for (MutableCommodityQuantity supply : allLines(industry)) {

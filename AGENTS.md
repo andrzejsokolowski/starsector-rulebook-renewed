@@ -99,7 +99,9 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   drawn at 64 px): from an UNGP icon in `art/ungp` when `UNGP_SOURCES` names one, else from
   `art/rules/<name>.svg`, read by colour: dark-filled shapes are bodies (solid), bright lines inside a body are cut
   out, bright parts outside stay solid, pale shapes (badge, enemy skull) turn gold. The colour comes from the rule:
-  green / red; a tile turns gold at its golden level (`RuleTile.color(rule, level)`). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
+  green / red. A rule with a golden level also gets a gold copy, `graphics/rulebook/rules/golden/<name>.png`
+  (`RuleSpec.goldenIcon`, checked by the build), drawn while the rule is at that level (1.6.0, author,
+  2026-12-07: "they "become" gold once level 4"); the tile's name turns gold too (`RuleTile.color(rule, level)`). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
   bright detail line inside its body.
   `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
   modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is
@@ -112,7 +114,8 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   than its negative rules give cannot be confirmed; there is no setting to turn that off (the LunaLib
   settings "Point budget" and "Every rule unlocked" were removed in 1.1.0). Cheat mode, the key icon in the
   picker's top corner (`ui/CheatToggle`), replaces them: "Unlock all rules" and -5/-1/+1/+5 cheat points per
-  category, kept in the save (`RuleState` keys `rbr_cheatMode`, `rbr_cheatUnlockAll`, `rbr_cheatPoints`)
+  category, kept in the save (`RuleState` keys `rbr_cheatMode`, `rbr_cheatUnlockAll`, `rbr_cheatPoints`;
+  since 1.6.0 also `rbr_cheatNoGoldenLimit`, "No golden limit": several golden levels per category)
   and counted only while cheat mode is on. Cheat points never count for the meter or New Game Plus.
 - `data/config/rulebook/challenges.csv` - one row per challenge, the way UNGP runs them (Andrzej,
   2026-11-10): required negative rules (`rule_id|...`, always at full level; the build refuses a level),

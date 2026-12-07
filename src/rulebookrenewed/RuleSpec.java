@@ -82,6 +82,20 @@ public final class RuleSpec {
         return hasGolden() && level > levels;
     }
 
+    /**
+     * The gold copy of the icon (1.6.0), drawn while the rule is at its golden level: the same file name in a
+     * golden/ folder next to it. art/render_icons.py makes it; the build checks it is there.
+     */
+    public String goldenIcon() {
+        int slash = icon.lastIndexOf('/');
+        return icon.substring(0, slash + 1) + "golden/" + icon.substring(slash + 1);
+    }
+
+    /** The icon to draw for a level: the gold copy at the golden level. */
+    public String iconFor(int level) {
+        return isGolden(level) ? goldenIcon() : icon;
+    }
+
     public Set<String> conflicts() {
         return Collections.unmodifiableSet(conflicts);
     }

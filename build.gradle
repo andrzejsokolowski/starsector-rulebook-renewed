@@ -225,6 +225,12 @@ tasks.register('checkReleaseFiles') {
             // described by goldenText; its value and points are the last entries of the lists.
             boolean golden = row.goldenUnlock as boolean
             if (golden) ruleGoldenUnlocks[row.id] = row.goldenUnlock
+            // The gold copy of the icon (1.6.0) that the picker draws at the golden level.
+            if (golden && row.icon) {
+                def slash = row.icon.lastIndexOf('/')
+                def goldIcon = row.icon.substring(0, slash + 1) + 'golden/' + row.icon.substring(slash + 1)
+                if (!file(goldIcon).isFile()) problems << "rules.csv ${row.id}: no gold icon ${goldIcon} (run art/render_icons.py)"
+            }
             if (golden != (row.goldenText as boolean)) problems << "rules.csv ${row.id}: goldenUnlock and goldenText go together"
             ruleConflicts[row.id] = row.conflicts.tokenize('|')*.trim()
             // A retired row is a rule taken out of the book, kept only so old saves can be cleaned up.
