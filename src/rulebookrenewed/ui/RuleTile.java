@@ -51,7 +51,7 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
     private int level;
     /** Distance from the tile's top to the bottom of the name. */
     private float nameBottom;
-    private boolean locked;
+    private boolean locked, goldenOpen;
 
     public RuleTile(RuleSpec rule, Listener listener) {
         this.rule = rule;
@@ -60,8 +60,12 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
     }
 
     public static Color color(RuleSpec rule) {
-        if (rule.golden) return RulePickerPanel.GOLD;
         return rule.hard ? RulePickerPanel.NEGATIVE : RulePickerPanel.POSITIVE;
+    }
+
+    /** Gold at the golden level, else green or red by type. */
+    public static Color color(RuleSpec rule, int level) {
+        return rule.isGolden(level) ? RulePickerPanel.GOLD : color(rule);
     }
 
     public void init(CustomPanelAPI panel) {
@@ -114,13 +118,17 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         return points > 0 ? "+" + points : String.valueOf(points);
     }
 
-    /** Shows the tile's state. locked: the rule is hidden; blocked: its mirror is picked. */
-    public void sync(int level, boolean locked, boolean blocked) {
+    /**
+     * Shows the tile's state. locked: the rule is hidden; blocked: its mirror or a conflicting rule is picked;
+     * goldenOpen: its golden level can be picked, so it gets a gold pip.
+     */
+    public void sync(int level, boolean locked, boolean blocked, boolean goldenOpen) {
         this.level = level;
         this.locked = locked;
+        this.goldenOpen = goldenOpen;
         button.setChecked(level > 0);
         button.setEnabled(!locked && !blocked);
-        Color color = locked || blocked ? Misc.getGrayColor() : color(rule);
+        Color color = locked || blocked ? Misc.getGrayColor() : color(rule, level);
         name.setText(locked ? "[ ? ]" : rule.name);
         name.setColor(color);
         cost.setText(locked ? "" : costText(rule, level));
@@ -162,11 +170,12 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
             sprite.setSize(size, size);
             sprite.renderAtCenter(cx, (top + bottom) * 0.5f);
         }
-        if (locked || rule.levels <= 1) return;
+        int pips = rule.levels + (goldenOpen ? 1 : 0);
+        if (locked || pips <= 1) return;
 
-        // Level pips between the icon and the cost.
+        // Level pips between the icon and the cost; a golden level is one more pip, gold.
         float w = 12f, h = 4f, gap = 3f;
-        float total = rule.levels * w + (rule.levels - 1) * gap;
+        float total = pips * w + (pips - 1) * gap;
         float x = cx - total / 2f, y = p.getY() + PIPS_TOP - h;
         Color on = button.isEnabled() ? color(rule) : Color.gray;
         Color off = new Color(60, 66, 76);
@@ -174,8 +183,10 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         GL11.glDisable(GL11.GL_TEXTURE_2D);
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        for (int l = 1; l <= rule.levels; l++) {
-            GLDraw.quad(x, y, w, h, l <= level ? on : off, alphaMult);
+        Color gold = button.isEnabled() ? RulePickerPanel.GOLD : Color.gray;
+        for (int l = 1; l <= pips; l++) {
+            boolean goldenPip = l > rule.levels;
+            GLDraw.quad(x, y, w, h, l <= level ? (goldenPip ? gold : on) : (goldenPip ? Misc.scaleColorOnly(RulePickerPanel.GOLD, 0.35f) : off), alphaMult);
             x += w + gap;
         }
         GL11.glPopAttrib();

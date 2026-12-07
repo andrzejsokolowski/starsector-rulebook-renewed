@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Red Tape (rbr_red_tape): Research takes twice as long. With level II it needs twice as many databanks. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<path d="M26 18 L74 18 L94 38 L94 110 L26 110 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 44 L70 44 M40 60 L80 60 M40 76 L80 76 M40 92 L62 92" fill="none" stroke="#FF5064" stroke-width="7" stroke-linecap="round"/>
+<path d="M12 84 L104 38 L116 62 L24 108 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 88 L96 60" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+</svg>

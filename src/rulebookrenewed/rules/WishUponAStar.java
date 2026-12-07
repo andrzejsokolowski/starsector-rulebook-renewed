@@ -8,6 +8,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 
 import rulebookrenewed.RuleSpec;
+import rulebookrenewed.RuleState;
 import rulebookrenewed.rules.ungp.ConditionalMemberRule;
 
 /**
@@ -15,6 +16,8 @@ import rulebookrenewed.rules.ungp.ConditionalMemberRule;
  * faster in battles fought there: 60/50/30/20 top speed by hull size. One effect only since 1.2.0 (before:
  * also less corona combat readiness loss and more maneuverability, cleared here for old saves). Adapted
  * from Wish Upon a Star in Unofficial Rule Book by DemonX3 (MIT licence, see CREDITS.txt).
+ * Golden level (1.5.0): maneuverability, armor and hull also increased, by 60/50/30/20% by hull size. The
+ * buff is on the ship before the battle builds it, so armor counts (the armor grid is fixed at creation).
  */
 public final class WishUponAStar extends ConditionalMemberRule {
 
@@ -38,7 +41,15 @@ public final class WishUponAStar extends ConditionalMemberRule {
         stats.getDeceleration().unmodify(id);
         stats.getTurnAcceleration().unmodify(id);
         stats.getMaxTurnRate().unmodify(id);
-        stats.getMaxSpeed().modifyFlat(id, speed(member));
+        float bonus = speed(member);
+        stats.getMaxSpeed().modifyFlat(id, bonus);
+        if (!rule.isGolden(RuleState.level(rule))) return;
+        stats.getAcceleration().modifyPercent(id, bonus);
+        stats.getDeceleration().modifyPercent(id, bonus);
+        stats.getTurnAcceleration().modifyPercent(id, bonus);
+        stats.getMaxTurnRate().modifyPercent(id, bonus);
+        stats.getArmorBonus().modifyPercent(id, bonus);
+        stats.getHullBonus().modifyPercent(id, bonus);
     }
 
     private static float speed(FleetMemberAPI member) {

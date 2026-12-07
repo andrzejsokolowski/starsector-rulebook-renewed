@@ -20,9 +20,18 @@ import com.fs.starfarer.api.Global;
  */
 public final class Balance {
 
-    /** The picker's category tabs, in this order (author, 2026-12-06). */
+    /**
+     * The picker's category tabs, in this order: since 1.5.0 three (author, 2026-12-07: "we will end up with
+     * combat, economy, and exploration"). Colonies joined Economy; Fleet and Misc joined Exploration.
+     */
     public static final List<String> CATEGORIES = Collections.unmodifiableList(
-            Arrays.asList("Combat", "Exploration", "Economy", "Colonies", "Fleet", "Misc"));
+            Arrays.asList("Combat", "Economy", "Exploration"));
+
+    /** Where a rule row from before 1.5.0 (another mod's) belongs now. */
+    public static String legacyCategory(String section) {
+        if ("Colonies".equals(section)) return "Economy";
+        return "Exploration";
+    }
 
     /** Career multiplier percent per point under or over budget. */
     public static final float PERCENT_PER_POINT = 3f;

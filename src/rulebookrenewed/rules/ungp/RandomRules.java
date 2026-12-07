@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import rulebookrenewed.RuleCatalog;
+import rulebookrenewed.RuleManager;
 import rulebookrenewed.RuleSpec;
 import rulebookrenewed.RuleState;
 import rulebookrenewed.Unlocks;
@@ -26,12 +27,10 @@ final class RandomRules {
         return RuleState.level(rule) == 0 && !NEVER.contains(rule.id) && Unlocks.isUnlocked(rule);
     }
 
-    /** True when the rule's mirror is on: switching the rule on would switch that one off. */
+    /** True when the rule's mirror or a rule it conflicts with is on: switching it on would switch that one off. */
     static boolean mirrorIsOn(RuleSpec rule) {
         for (RuleSpec other : RuleCatalog.all()) {
-            if (other != rule && other.hard != rule.hard && other.pair.equals(rule.pair) && RuleState.level(other) > 0) {
-                return true;
-            }
+            if (RuleManager.excludes(rule, other) && RuleState.level(other) > 0) return true;
         }
         return false;
     }

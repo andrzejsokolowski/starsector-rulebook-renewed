@@ -29,11 +29,19 @@ public final class RuleManager {
     }
 
     /**
-     * Golden rules (1.2.0): one positive and one negative golden rule per category. True when the two
-     * rules compete for the same place.
+     * Golden levels (1.5.0): one rule per category at its golden level, positive or negative, as in
+     * Unofficial New Game Plus. True when b is another rule of a's category that is at its golden level
+     * in these levels.
      */
-    public static boolean sameGoldenSlot(RuleSpec a, RuleSpec b) {
-        return a.golden && b.golden && a.hard == b.hard && a.section.equals(b.section);
+    public static boolean takesGoldenSlot(RuleSpec a, RuleSpec b, Challenges.Levels levels) {
+        return b != a && b.section.equals(a.section) && b.isGolden(levels.level(b));
+    }
+
+    /** True when the two rules can never be on together: mirrors, or named in the conflicts column. */
+    public static boolean excludes(RuleSpec a, RuleSpec b) {
+        if (a == b) return false;
+        if (a.hard != b.hard && a.pair.equals(b.pair)) return true;
+        return a.conflicts().contains(b.id);
     }
 
     /**
@@ -53,22 +61,23 @@ public final class RuleManager {
     }
 
     /**
-     * The picker's one entry point: sets a level (0 = off) and applies it at once. A hard rule and its
-     * helpful mirror cannot both be on, so switching one on switches the other off.
+     * The picker's one entry point: sets a level (0 = off) and applies it at once. A rule and its mirror, or
+     * a rule it conflicts with, cannot both be on, so switching one on switches the other off; a golden level
+     * lowers another golden level of the same category to its top normal level.
      */
     public static void setLevel(RuleSpec rule, int level) {
         int old = RuleState.level(rule);
         if (level > 0 && old == 0 && !Unlocks.isUnlocked(rule)) return;
-        if (level > 0 && rule.golden) {
+        // The golden level needs its unlock, unless the rule is already there.
+        if (rule.isGolden(level) && old < level && !Unlocks.isGoldenUnlocked(rule)) level = rule.levels;
+        if (rule.isGolden(level)) {
             for (RuleSpec other : RuleCatalog.all()) {
-                if (other != rule && sameGoldenSlot(rule, other) && RuleState.level(other) > 0) setLevel(other, 0);
+                if (takesGoldenSlot(rule, other, Challenges.LIVE)) setLevel(other, other.levels);
             }
         }
         if (level > 0) {
-            for (RuleSpec mirror : RuleCatalog.all()) {
-                if (mirror != rule && mirror.hard != rule.hard && mirror.pair.equals(rule.pair) && RuleState.level(mirror) > 0) {
-                    setLevel(mirror, 0);
-                }
+            for (RuleSpec other : RuleCatalog.all()) {
+                if (excludes(rule, other) && RuleState.level(other) > 0) setLevel(other, 0);
             }
         }
         RuleState.setLevel(rule, level);

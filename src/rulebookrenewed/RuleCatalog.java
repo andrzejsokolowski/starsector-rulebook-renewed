@@ -68,6 +68,11 @@ public final class RuleCatalog {
                 .thenComparingDouble(r -> r.order)
                 .thenComparing(r -> r.name));
         for (RuleSpec spec : loaded) RULES.put(spec.id, spec);
+        // Conflicts work both ways, and only between rules that are in the book.
+        for (RuleSpec spec : loaded) {
+            spec.conflicts.removeIf(other -> !RULES.containsKey(other));
+            for (String other : spec.conflicts) RULES.get(other).conflicts.add(spec.id);
+        }
         LOG.info("Rule Book: " + RULES.size() + " rules loaded");
     }
 
@@ -84,10 +89,13 @@ public final class RuleCatalog {
         String[] valueTexts = str(row, "values").split("[|]");
         int levels = Integer.parseInt(str(row, "levels"));
         if (levels < 1 || levels > RuleSpec.MAX_LEVELS) throw new IllegalArgumentException("levels must be 1 to " + RuleSpec.MAX_LEVELS);
-        if (pointTexts.length != levels || valueTexts.length != levels)
-            throw new IllegalArgumentException("points and values need one entry per level");
-        int[] points = new int[levels];
-        for (int i = 0; i < levels; i++) {
+        // A golden level is one more entry after the normal levels.
+        String goldenUnlock = str(row, "goldenUnlock");
+        int top = goldenUnlock.isEmpty() ? levels : levels + 1;
+        if (pointTexts.length != top || valueTexts.length != top)
+            throw new IllegalArgumentException("points and values need one entry per level, golden level included");
+        int[] points = new int[top];
+        for (int i = 0; i < top; i++) {
             valueTexts[i] = valueTexts[i].trim();
             points[i] = Integer.parseInt(pointTexts[i].trim());
         }
@@ -102,11 +110,13 @@ public final class RuleCatalog {
         float order = orderText.isEmpty() ? 1000f : Float.parseFloat(orderText);
 
         String pair = str(row, "pair");
-        return new RuleSpec(id, str(row, "name"), hard, points, valueTexts, requiredMod, str(row, "unlock"), icon,
-                str(row, "description"), order, pair.isEmpty() ? id : pair,
-                // A rule from another mod with a category the picker has no tab for goes to Misc.
-                Balance.CATEGORIES.contains(str(row, "section")) ? str(row, "section") : "Misc",
-                str(row, "golden").equalsIgnoreCase("true"), (RuleEffect) effect);
+        String section = str(row, "section");
+        RuleSpec spec = new RuleSpec(id, str(row, "name"), hard, levels, points, valueTexts, requiredMod, str(row, "unlock"), icon,
+                str(row, "description"), goldenUnlock, str(row, "goldenText"), order, pair.isEmpty() ? id : pair,
+                // A rule from another mod with a category the picker has no tab for goes to Exploration.
+                Balance.CATEGORIES.contains(section) ? section : Balance.legacyCategory(section), (RuleEffect) effect);
+        for (String other : str(row, "conflicts").split("[|]")) if (!other.trim().isEmpty()) spec.conflicts.add(other.trim());
+        return spec;
     }
 
 

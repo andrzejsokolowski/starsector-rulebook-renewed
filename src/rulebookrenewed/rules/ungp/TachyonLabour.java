@@ -5,7 +5,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 
 /**
  * Helpful: the first time the rule is switched on in a save, the player's standing with the Remnants
- * becomes cooperative. Adapted from Tachyon Labour in Unofficial New Game Plus by Originem.
+ * becomes cooperative. Adapted from Tachyon Labour in Unofficial New Game Plus by Originem. Golden level (1.5.0): the Remnants are never hostile.
  */
 public final class TachyonLabour extends FirstPickStanding {
 

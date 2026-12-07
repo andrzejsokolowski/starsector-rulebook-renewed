@@ -1,8 +1,17 @@
 package rulebookrenewed;
 
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 import rulebookrenewed.rules.RuleEffect;
 
-/** One rule from rules.csv: its levels with points and values, what unlocks it, and its effect. */
+/**
+ * One rule from rules.csv: its levels with points and values, what unlocks it, and its effect.
+ *
+ * Since 1.5.0 a rule can have a golden level: one more level after its normal ones, hidden until its own
+ * unlock (an achievement or a challenge) is earned. Only one rule per category can be at its golden level.
+ */
 public final class RuleSpec {
 
     public static final int MAX_LEVELS = 5;
@@ -11,6 +20,7 @@ public final class RuleSpec {
     public final String name;
     /** A negative rule (makes the game harder, gives points). Otherwise positive (costs points, or none). */
     public final boolean hard;
+    /** The normal levels. A golden level, when there is one, is level levels + 1. */
     public final int levels;
     private final int[] points;
     private final String[] valueTexts;
@@ -23,21 +33,25 @@ public final class RuleSpec {
     /** The effect text; `||` separates a text per level (the last one serves the levels after it). */
     public final String description;
     private final String[] descriptions;
-    /** A golden rule: only one of them can be on. */
-    public final boolean golden;
+    /** What opens the golden level (`challenge:<id>` or `achievement:<id>`); empty when the rule has none. */
+    public final String goldenUnlock;
+    /** The golden level's text, with {value}. */
+    public final String goldenText;
     public final float order;
     /** Shared by a negative rule and its positive mirror; the two are never on together. */
     public final String pair;
     public final String section;
+    /** Rules that can never be on together with this one (both ways; filled in by RuleCatalog). */
+    final Set<String> conflicts = new LinkedHashSet<>();
     public final RuleEffect effect;
 
-    RuleSpec(String id, String name, boolean hard, int[] points, String[] valueTexts, String requiredMod,
-             String unlock, String icon, String description, float order, String pair, String section,
-             boolean golden, RuleEffect effect) {
+    RuleSpec(String id, String name, boolean hard, int levels, int[] points, String[] valueTexts, String requiredMod,
+             String unlock, String icon, String description, String goldenUnlock, String goldenText, float order,
+             String pair, String section, RuleEffect effect) {
         this.id = id;
         this.name = name;
         this.hard = hard;
-        this.levels = points.length;
+        this.levels = levels;
         this.points = points;
         this.valueTexts = valueTexts;
         this.values = new float[valueTexts.length];
@@ -47,32 +61,56 @@ public final class RuleSpec {
         this.icon = icon;
         this.description = description;
         this.descriptions = description.split("\\|\\|");
-        this.golden = golden;
+        this.goldenUnlock = goldenUnlock;
+        this.goldenText = goldenText;
         this.order = order;
         this.pair = pair;
         this.section = section;
         this.effect = effect;
     }
 
+    public boolean hasGolden() {
+        return !goldenUnlock.isEmpty();
+    }
+
+    /** The highest level there is: the golden one when the rule has it. */
+    public int topLevel() {
+        return hasGolden() ? levels + 1 : levels;
+    }
+
+    public boolean isGolden(int level) {
+        return hasGolden() && level > levels;
+    }
+
+    public Set<String> conflicts() {
+        return Collections.unmodifiableSet(conflicts);
+    }
+
     /** Balance points at a level; 0 when off. Negative rules are below zero, positive rules above. */
     public int points(int level) {
-        return level <= 0 ? 0 : points[Math.min(level, levels) - 1];
+        return level <= 0 ? 0 : points[Math.min(level, topLevel()) - 1];
     }
 
     public float value(int level) {
-        return level <= 0 ? 0f : values[Math.min(level, levels) - 1];
+        return level <= 0 ? 0f : values[Math.min(level, topLevel()) - 1];
     }
 
     /** The number shown for a level, as written in rules.csv. */
     public String valueText(int level) {
-        return level <= 0 ? "" : valueTexts[Math.min(level, levels) - 1];
+        return level <= 0 ? "" : valueTexts[Math.min(level, topLevel()) - 1];
     }
 
     /** The effect line for a level, with {value} filled in. */
     public String describe(int level) {
         if (level <= 0) return "";
-        int index = Math.min(level, levels) - 1;
+        int index = Math.min(level, topLevel()) - 1;
+        if (isGolden(level)) return goldenText.replace("{value}", valueTexts[index]);
         return descriptions[Math.min(index, descriptions.length - 1)].trim().replace("{value}", valueTexts[index]);
+    }
+
+    /** "III", or "Golden" for the golden level. */
+    public String levelName(int level) {
+        return isGolden(level) ? "Golden" : roman(level);
     }
 
     /** The challenge whose reward this rule is, or null. */
@@ -82,6 +120,15 @@ public final class RuleSpec {
 
     /** The achievement that opens this rule (Achievements - Renewed id), or null. */
     public String achievementId() {
+        return achievementOf(unlock);
+    }
+
+    /** The achievement that opens the golden level, or null. */
+    public String goldenAchievementId() {
+        return achievementOf(goldenUnlock);
+    }
+
+    static String achievementOf(String unlock) {
         if (unlock.startsWith("challenge:")) return ChallengeSpec.PREFIX + unlock.substring(10);
         if (unlock.startsWith("achievement:")) return unlock.substring(12);
         return null;

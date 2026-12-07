@@ -47,7 +47,7 @@ public final class StillGrowingUp implements RuleEffect {
     private static void grow(RuleSpec self) {
         WeightedRandomPicker<RuleSpec> picker = new WeightedRandomPicker<>(Tools.RANDOM);
         for (RuleSpec rule : RuleCatalog.all()) {
-            if (rule.hard || rule.golden || !rule.unlock.isEmpty() || rule.points(1) <= 0) continue;
+            if (rule.hard || !rule.unlock.isEmpty() || rule.points(1) <= 0) continue;
             if (!RandomRules.canRoll(rule) || RandomRules.mirrorIsOn(rule)) continue;
             picker.add(rule, Math.max(1f, 12f - rule.points(1)));
         }

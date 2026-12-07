@@ -1,5 +1,6 @@
 package rulebookrenewed.rules.ungp;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.econ.Industry;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MutableCommodityQuantity;
@@ -11,8 +12,18 @@ import rulebookrenewed.rules.MarketRule;
 /**
  * Helpful: at the player's colonies, every industry and structure run by an Alpha Core produces more
  * of each commodity it supplies. Adapted from GLaDos in Unofficial New Game Plus by Originem.
+ * Since 1.5.0 an Omega Core counts too when Omega Core Everywhere (which lets one run a building) is on.
  */
 public final class Glados extends MarketRule {
+
+    static final String OMEGA_MOD = "omega_core_everywhere";
+
+    /** True for an Alpha Core, or an Omega Core while Omega Core Everywhere is on. */
+    static boolean counts(Industry industry) {
+        String core = industry.getAICoreId();
+        if (Commodities.ALPHA_CORE.equals(core)) return true;
+        return Commodities.OMEGA_CORE.equals(core) && Global.getSettings().getModManager().isModEnabled(OMEGA_MOD);
+    }
 
     @Override
     protected boolean playerMarkets() {
@@ -22,7 +33,7 @@ public final class Glados extends MarketRule {
     @Override
     protected void modify(MarketAPI market, String id, float value, RuleSpec rule) {
         for (Industry industry : market.getIndustries()) {
-            boolean alpha = Commodities.ALPHA_CORE.equals(industry.getAICoreId());
+            boolean alpha = counts(industry);
             for (MutableCommodityQuantity supply : industry.getAllSupply()) {
                 if (alpha) supply.getQuantity().modifyFlat(id, value, rule.name);
                 else supply.getQuantity().unmodify(id);

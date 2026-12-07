@@ -16,10 +16,13 @@ import rulebookrenewed.RuleSpec;
  * Positive, only with Sol Renewed: once per campaign, every planet in the Sol system gets one random
  * resource deposit improved by one grade (farmland_adequate becomes farmland_rich, and so on). Sol is
  * found by the memory flag Sol Renewed puts on its system; until the system exists, the rule waits.
+ * Golden level (1.5.0): every deposit on every Sol planet is improved by one grade, once per campaign
+ * (its own key, so a save that had level I gets the rest too).
  */
 public final class SuperSol implements RuleEffect {
 
     private static final String DONE_KEY = "rbr_superSolDone";
+    private static final String GOLDEN_DONE_KEY = "rbr_superSolGoldenDone";
     private static final String SOL_FLAG = "$sr_sol";
     /** Each resource, poorest grade first. */
     private static final String[][] GRADES = {
@@ -32,7 +35,9 @@ public final class SuperSol implements RuleEffect {
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
-        if (Global.getSector().getPersistentData().containsKey(DONE_KEY)) return;
+        boolean golden = rule.isGolden(level);
+        String key = golden ? GOLDEN_DONE_KEY : DONE_KEY;
+        if (Global.getSector().getPersistentData().containsKey(key)) return;
         StarSystemAPI sol = null;
         for (StarSystemAPI system : Global.getSector().getStarSystems()) {
             if (system.getMemoryWithoutUpdate().contains(SOL_FLAG)) sol = system;
@@ -50,21 +55,29 @@ public final class SuperSol implements RuleEffect {
                 }
             }
             if (options.isEmpty()) continue;
-            String[] pick = options.get(random.nextInt(options.size()));
-            MarketConditionAPI old = market.getCondition(pick[0]);
-            boolean surveyed = old != null && old.isSurveyed();
-            market.removeCondition(pick[0]);
-            String token = market.addCondition(pick[1]);
-            MarketConditionAPI added = market.getSpecificCondition(token);
-            if (added != null) added.setSurveyed(surveyed);
+            if (golden) {
+                for (String[] pick : options) improve(market, pick);
+            } else {
+                improve(market, options.get(random.nextInt(options.size())));
+            }
             improved++;
         }
+        Global.getSector().getPersistentData().put(key, Boolean.TRUE);
         Global.getSector().getPersistentData().put(DONE_KEY, Boolean.TRUE);
         try {
-            Global.getSector().getCampaignUI().addMessage("Super Sol: resource deposits improved on " + improved
+            Global.getSector().getCampaignUI().addMessage(rule.name + ": resource deposits improved on " + improved
                     + (improved == 1 ? " planet" : " planets") + " in the Sol system.");
         } catch (Throwable ignored) {
             // No campaign UI yet.
         }
+    }
+
+    private static void improve(MarketAPI market, String[] pick) {
+        MarketConditionAPI old = market.getCondition(pick[0]);
+        boolean surveyed = old != null && old.isSurveyed();
+        market.removeCondition(pick[0]);
+        String token = market.addCondition(pick[1]);
+        MarketConditionAPI added = market.getSpecificCondition(token);
+        if (added != null) added.setSurveyed(surveyed);
     }
 }

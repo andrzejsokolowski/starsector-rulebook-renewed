@@ -55,14 +55,20 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   Economy rules cannot buy positive Combat rules (author, 2026-12-06). Mirrors always share a category.
 - Numbers are measured against Unofficial New Game Plus (Andrzej finds it well balanced): about 2.5 of our
   level III points per UNGP cost point, its Gamma/Beta/Omega values as our levels I/II/III.
-- A minor effect is not worth three small levels: make it one strong single-level rule (Calm Currents: no
-  storm damage; Greedy Crews: wages doubled), or two levels where the top one has a price (Loyal Hands).
+- A minor effect is not worth three small levels: make it one strong single-level rule (Greedy Crews:
+  wages doubled), or two levels where the top one has a price or a clear extra (Loyal Hands, Calm Currents).
 - A rule locked behind another mod (its challenge or achievement) must be about that mod: Super Sol for Sol
   Renewed, Lucky Streak for Gambling Den. Never lock a general rule behind an unrelated mod.
-- Golden rules (`golden` column) are the strong, strange ones. Since 1.2.0 each category takes one positive and
-  one negative golden rule (`RuleManager.sameGoldenSlot`); negative rules can be golden too, and every category
-  should offer some (author, 2026-12-06, against decision paralysis). The build refuses a challenge that needs
-  two golden rules of one category.
+- Golden levels (1.5.0, like UNGP's mastery): no rule is golden; a rule may have one secret level past its
+  normal ones (`goldenUnlock`, `goldenText`, one more entry in `values` and `points`), opened by a challenge
+  or an achievement of Achievements - Renewed, or by cheat mode's "Unlock all rules". Each category takes ONE
+  golden level, positive or negative ("1 per category and not 1 per positive or negative", author,
+  2026-12-07; `RuleManager.takesGoldenSlot`). A positive golden level costs what the top level costs (the build
+  checks it); a negative one gives much more, as the incentive (Thin Plating: no armor, 20). The golden level
+  is outside the step checks. A challenge's required rules are always at their normal top level.
+- `conflicts` names rules that can never be on with this one although they are not mirrors (Rescue Tugs and
+  Ironman, Shadow Fleet and Celebrity; "make exclusions ... so they don't correlate", author, 2026-12-07).
+  `RuleCatalog` makes the list symmetric; `RuleManager.excludes` covers mirrors and conflicts.
 - Every rule does one thing (author, 2026-12-06: "Shadow fleet increasing my sensor range as well as hiding
   me. What? It should only hide"). A second stat is a second rule. No two rules with the same effect: a
   challenge reward does something no other rule does. A rule too small or too rare to notice is removed.
@@ -75,7 +81,7 @@ Never give a dependency on a 0.x mod a version in `mod_info.json`: the 0.98a lau
 met and disables this mod (0.9.1 shipped like that). `checkVersionMetadata` refuses it.
 
 `./gradlew releaseZip` compiles against the game, LunaLib, Achievements - Renewed (its jar in the folder next
-door) and Peerless Skills - Renewed (`gradle.properties` names the
+door) and Peerless Skills - Renewed, and the newest installed AoTD - Vaults of Knowledge `Vok.jar` (`gradle.properties` names the
 game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
 
 ## Layout
@@ -84,15 +90,16 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   a positive rule worth 0 points), levels, points and values per level (`|` separated), required mod, unlock
   (`achievement:<id>` of Achievements - Renewed, or `challenge:<id>`), effect class, icon, description with
   `{value}`, order, pair, section.
-  `section` is the rule's category, one tab of the picker: Combat, Exploration, Economy, Colonies, Fleet or
-  Misc (`Balance.CATEGORIES`), by what the effect touches; Misc holds the character (experience, story
-  points, levels), reputation, random-rule and no-effect rules. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
+  `section` is the rule's category, one tab of the picker: Combat, Economy or Exploration
+  (`Balance.CATEGORIES`, three since 1.5.0, author, 2026-12-07): Economy holds trade and colony rules,
+  Exploration also the fleet, character (experience, story points, levels), reputation, random-rule and
+  no-effect rules. Old section names in other mods' rows are mapped by `Balance.legacyCategory`. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
   Icons (1.3.0) have Unofficial New Game Plus's look: solid shapes, lighter at the top, a 2 px dark scanline every
   4 px, a glow, gold badges. `art/render_icons.py` makes every PNG (`graphics/rulebook/rules/<name>.png`, 128 px,
   drawn at 64 px): from an UNGP icon in `art/ungp` when `UNGP_SOURCES` names one, else from
   `art/rules/<name>.svg`, read by colour: dark-filled shapes are bodies (solid), bright lines inside a body are cut
   out, bright parts outside stay solid, pale shapes (badge, enemy skull) turn gold. The colour comes from the rule:
-  green / red / gold (golden). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
+  green / red; a tile turns gold at its golden level (`RuleTile.color(rule, level)`). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
   bright detail line inside its body.
   `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
   modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is
@@ -177,3 +184,6 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   like the Achievements ability of Achievements - Renewed ("Add a player skill like achievements renewed",
   Andrzej, 2026-11-15). Every save gets it on load; the mod never puts it on the bar.
 - `compat/peerless` - the only package that may name Peerless Skills - Renewed (`checkPeerlessIsolated`; its API is `peerlessrenewed.PeerlessData`).
+- `compat/aotd` - the only package that may name AoTD - Vaults of Knowledge (`checkAotdIsolated`; compiled
+  against the newest installed `Vok.jar`). `ResearchCost` (Red Tape, Open Archives) changes the research specs,
+  not the options, and sets them again on every refresh: Vaults of Knowledge rebuilds them from its CSV on load.

@@ -185,17 +185,25 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         return Balance.left(cat, levels, activeCheatPoints());
     }
 
-    /** The picked golden rule in the same place (category and side) as this one, when it is another rule; otherwise null. */
-    private RuleSpec otherGolden(RuleSpec rule) {
-        if (!rule.golden) return null;
-        for (RuleSpec other : working.keySet()) if (other != rule && RuleManager.sameGoldenSlot(rule, other)) return other;
+    /** Another rule of this rule's category picked at its golden level, or null. */
+    private RuleSpec goldenHolder(RuleSpec rule) {
+        for (RuleSpec other : working.keySet()) if (RuleManager.takesGoldenSlot(rule, other, levels)) return other;
         return null;
     }
 
-    private static RuleSpec mirror(RuleSpec rule) {
-        for (RuleSpec other : RuleCatalog.all()) {
-            if (other != rule && other.hard != rule.hard && other.pair.equals(rule.pair)) return other;
-        }
+    /** Whether the golden level can be picked here: earned, opened by cheat mode, or already picked. */
+    private boolean goldenOpen(RuleSpec rule) {
+        if (!rule.hasGolden()) return false;
+        return Unlocks.isGoldenEarned(rule) || (cheatOn && cheatUnlockAll) || level(rule) > rule.levels;
+    }
+
+    private int maxLevel(RuleSpec rule) {
+        return goldenOpen(rule) ? rule.topLevel() : rule.levels;
+    }
+
+    /** A picked rule this one can never be on with (its mirror or a conflict), or null. */
+    private RuleSpec blocker(RuleSpec rule) {
+        for (RuleSpec other : working.keySet()) if (RuleManager.excludes(rule, other)) return other;
         return null;
     }
 
@@ -384,10 +392,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         for (RuleSpec rule : RuleCatalog.all()) {
             Integer level = preset.get(rule.id);
             if (level == null || level <= 0 || !unlocked(rule)) continue;
-            RuleSpec mirror = mirror(rule);
-            if (mirror != null && working.containsKey(mirror)) continue;
-            if (otherGolden(rule) != null) continue;
-            working.put(rule, Math.min(level, rule.levels));
+            if (blocker(rule) != null) continue;
+            int capped = Math.min(level, maxLevel(rule));
+            if (rule.isGolden(capped) && goldenHolder(rule) != null) capped = rule.levels;
+            working.put(rule, capped);
         }
         tracked = null;
         refresh();
@@ -416,8 +424,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             if (rule.section.equals(cat)) (rule.hard ? negative : positive).add(rule);
         }
         // Golden rules first, then the dearest: the highest cost among positive rules, the most points given among negative ones.
-        java.util.Comparator<RuleSpec> byCost = (a, b) -> a.golden != b.golden ? (a.golden ? -1 : 1)
-                : Integer.compare(Math.abs(b.points(1)), Math.abs(a.points(1)));
+        java.util.Comparator<RuleSpec> byCost = (a, b) -> Integer.compare(Math.abs(b.points(b.levels)), Math.abs(a.points(a.levels)));
         positive.sort(byCost);
         negative.sort(byCost);
 
@@ -522,8 +529,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         int total = 0;
         for (RuleTile tile : tiles) {
             RuleSpec rule = tile.rule;
-            RuleSpec mirror = mirror(rule);
-            tile.sync(level(rule), !usable(rule), (mirror != null && level(mirror) > 0) || otherGolden(rule) != null);
+            tile.sync(level(rule), !usable(rule), blocker(rule) != null, goldenOpen(rule));
         }
         for (ChallengeRow row : rows) {
             boolean unlocked = true;
@@ -599,7 +605,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             int level = level(rule);
             if (level <= 0 || rule.hard != hard) continue;
             TooltipMakerAPI image = tip.beginImageWithText(rule.icon, 32f);
-            image.addPara(rule.name + (rule.levels > 1 ? " " + RuleSpec.roman(level) : ""), RuleTile.color(rule), 0f);
+            image.addPara(rule.name + (rule.topLevel() > 1 ? " " + rule.levelName(level) : ""), RuleTile.color(rule, level), 0f);
             image.addPara(rule.describe(level), Misc.getGrayColor(), 0f);
             tip.addImageWithText(2f);
         }
@@ -671,12 +677,13 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         int picked = level(rule);
         int shown = hoveredLevel > 0 ? hoveredLevel : Math.max(1, picked);
         boolean on = picked > 0 || hoveredLevel > 0;
-        Color color = RuleTile.color(rule);
+        Color color = RuleTile.color(rule, shown);
         TooltipMakerAPI image = tip.beginImageWithText(rule.icon, 64f);
         image.setParaOrbitronLarge();
         image.addPara(rule.name, color, 0f);
         image.setParaFontDefault();
-        String state = picked <= 0 ? "Off" : rule.levels > 1 ? "Level " + RuleSpec.roman(picked) + " / " + RuleSpec.roman(rule.levels) : "On";
+        String state = picked <= 0 ? "Off" : rule.isGolden(picked) ? "Golden level"
+                : rule.levels > 1 ? "Level " + RuleSpec.roman(picked) + " / " + RuleSpec.roman(rule.levels) : "On";
         if (hoveredLevel > 0) state = rule.levels > 1 ? "Needed: level " + RuleSpec.roman(hoveredLevel) : "Needed";
         image.addPara(state, Misc.getGrayColor(), 4f);
         int cost = -rule.points(shown);
@@ -692,14 +699,20 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         tip.addPara(rule.describe(shown), on ? color : Misc.getGrayColor(), 12f);
         tip.setParaFontDefault();
 
-        RuleSpec mirror = mirror(rule);
-        if (mirror != null && level(mirror) > 0) {
-            tip.addPara("Conflict with " + mirror.name, Misc.getNegativeHighlightColor(), 10f);
+        RuleSpec blocked = blocker(rule);
+        if (blocked != null) tip.addPara("Conflict with " + blocked.name, Misc.getNegativeHighlightColor(), 10f);
+        if (rule.hasGolden()) {
+            // The golden level: shown once it is open, otherwise only what opens it.
+            if (goldenOpen(rule) && !rule.isGolden(shown)) {
+                int golden = rule.topLevel(), goldenCost = -rule.points(golden);
+                tip.addPara("Golden level (" + (goldenCost < 0 ? "costs " : "gives ") + Math.abs(goldenCost) + "): " + rule.describe(golden), GOLD, 10f);
+            } else if (!goldenOpen(rule)) {
+                String goldenSource = Unlocks.sourceOf(rule.goldenUnlock);
+                tip.addPara("Golden level: [ ? ]" + (goldenSource == null ? "" : "  Unlocked by: " + goldenSource), Misc.getGrayColor(), 10f);
+            }
+            RuleSpec holder = goldenHolder(rule);
+            if (holder != null && goldenOpen(rule)) tip.addPara("Only one golden level in " + rule.section + ". Picked: " + holder.name, Misc.getNegativeHighlightColor(), 4f);
         }
-        RuleSpec golden = otherGolden(rule);
-        String side = rule.hard ? "negative" : "positive";
-        if (golden != null) tip.addPara("Only one " + side + " golden rule in " + rule.section + ". Picked: " + golden.name, Misc.getNegativeHighlightColor(), 10f);
-        else if (rule.golden) tip.addPara("Golden rule: one " + side + " golden rule per category.", GOLD, 10f);
         if (source != null) tip.addPara("Unlocked by: " + source, Misc.getGrayColor(), 10f);
         sub.addUIElement(tip);
     }
@@ -710,9 +723,14 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         Set<ChallengeSpec> before = holding();
         if (next <= 0) working.remove(rule);
         else {
+            if (rule.isGolden(next)) {
+                // One golden level per category: another one drops to its top normal level.
+                for (RuleSpec other : new ArrayList<>(working.keySet())) {
+                    if (RuleManager.takesGoldenSlot(rule, other, levels)) working.put(other, other.levels);
+                }
+            }
             working.put(rule, next);
-            RuleSpec mirror = mirror(rule);
-            if (mirror != null) working.remove(mirror);
+            for (RuleSpec other : new ArrayList<>(working.keySet())) if (RuleManager.excludes(rule, other)) working.remove(other);
         }
         warnAboutLost(before, rule, next > 0);
     }
@@ -752,7 +770,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     public void tilePressed(RuleTile tile) {
         RuleSpec rule = tile.rule;
         int level = level(rule);
-        int next = level < rule.levels ? level + 1 : 0;
+        int next = level < maxLevel(rule) ? level + 1 : 0;
         setLevel(rule, next);
         sound(rule, next > 0);
         refresh();

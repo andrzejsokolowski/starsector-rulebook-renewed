@@ -28,7 +28,9 @@ public final class DeepSpacePhobia implements RuleEffect {
         String id = RuleEffect.modId(rule);
         MutableFleetStatsAPI stats = fleet.getStats();
         stats.getSensorRangeMod().unmodify(id);
-        if (fleet.isInHyperspace()) {
+        // Pilgrim's Blessing's golden level (1.5.0): while the transponder is off, in systems too.
+        boolean covered = !rule.hard && rule.isGolden(level) ? !fleet.isTransponderOn() : fleet.isInHyperspace();
+        if (covered) {
             // Seen from farther away hurts the player: a helpful rule pushes the range down.
             Scale.by(stats.getDetectedRangeMod(), id, value, -RuleEffect.playerSign(rule), rule.name);
         } else {

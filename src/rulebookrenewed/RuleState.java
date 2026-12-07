@@ -34,12 +34,12 @@ public final class RuleState {
         if (Global.getSector() == null) return 0;
         Integer level = levels().get(rule.id);
         if (level == null || level <= 0) return 0;
-        return Math.min(level, rule.levels);
+        return Math.min(level, rule.topLevel());
     }
 
     public static void setLevel(RuleSpec rule, int level) {
         if (level <= 0) levels().remove(rule.id);
-        else levels().put(rule.id, Math.min(level, rule.levels));
+        else levels().put(rule.id, Math.min(level, rule.topLevel()));
     }
 
     public static boolean isPickerPending() {

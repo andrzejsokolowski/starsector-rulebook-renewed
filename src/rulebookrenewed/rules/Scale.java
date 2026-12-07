@@ -19,18 +19,23 @@ public final class Scale {
         stat.unmodify(id);
         if (pct <= 0f) return;
         if (sign > 0f) stat.modifyPercent(id, pct, source);
-        else stat.modifyMult(id, Math.max(FLOOR, 1f - pct / 100f), source);
+        else stat.modifyMult(id, cut(pct), source);
     }
 
     public static void by(StatBonus stat, String id, float pct, float sign, String source) {
         stat.unmodify(id);
         if (pct <= 0f) return;
         if (sign > 0f) stat.modifyPercent(id, pct, source);
-        else stat.modifyMult(id, Math.max(FLOOR, 1f - pct / 100f), source);
+        else stat.modifyMult(id, cut(pct), source);
     }
 
-    /** A multiplier: sign +1 gives 1 + pct, -1 gives 1 - pct, never below the floor. */
+    /** What is left after a cut: never below the floor, except a cut of 100% or more (golden levels), which leaves nothing. */
+    public static float cut(float pct) {
+        return pct >= 100f ? 0f : Math.max(FLOOR, 1f - pct / 100f);
+    }
+
+    /** A multiplier: sign +1 gives 1 + pct, -1 gives 1 - pct, never below the floor (see cut). */
     public static float mult(float pct, float sign) {
-        return Math.max(FLOOR, 1f + sign * pct / 100f);
+        return sign < 0f ? cut(pct) : 1f + pct / 100f;
     }
 }

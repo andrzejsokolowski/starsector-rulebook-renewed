@@ -77,7 +77,10 @@ final class CheatToggle extends BaseCustomUIPanelPlugin {
         sprite.setColor(on ? RulePickerPanel.GOLD : new Color(150, 150, 150));
         sprite.setAlphaMult(alphaMult);
         sprite.setSize(SIZE - 8f, SIZE - 8f);
-        sprite.renderAtCenter(p.getX() + p.getWidth() * 0.5f, p.getY() + p.getHeight() * 0.5f);
+        // Centred on the checkbox itself, not the panel: the element puts the checkbox a few pixels to the
+        // right of the panel's corner, which left the key off centre (author, 2026-12-07: "slightly to the left").
+        PositionAPI box = button != null ? button.getPosition() : p;
+        sprite.renderAtCenter(box.getCenterX(), box.getCenterY());
     }
 
     @Override

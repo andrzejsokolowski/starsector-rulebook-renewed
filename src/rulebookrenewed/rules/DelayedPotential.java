@@ -15,7 +15,8 @@ import rulebookrenewed.RuleSpec;
  * on. Nothing is given when the player is already that close to the maximum. Challenges cannot run with
  * it (the levels would shorten them). Adapted from Delayed Potential in Unofficial Rule Book by DemonX3
  * (MIT licence, see CREDITS.txt); unlike there, experience is set to the new level instead of doubled, and
- * the points are only paid back when levels were given.
+ * the points are only paid back when levels were given. Golden level (1.5.0): the points are never paid
+ * back.
  */
 public final class DelayedPotential implements RuleEffect {
 
@@ -46,11 +47,13 @@ public final class DelayedPotential implements RuleEffect {
         stats.setLevel(from + levels);
         stats.setXP(Math.max(stats.getXP(), plugin.getXPForLevel(from + levels)));
         Global.getSector().getCampaignUI().addMessage(rule.name + ": level " + (from + levels)
-                + ", skill and story points at level " + plugin.getMaxLevel(), Misc.getHighlightColor());
+                + (rule.isGolden(level) ? ", without their skill and story points"
+                        : ", skill and story points at level " + plugin.getMaxLevel()), Misc.getHighlightColor());
     }
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
+        if (rule.isGolden(level)) return;
         Map<String, Object> data = Global.getSector().getPersistentData();
         Object from = data.get(FROM_KEY);
         if (!(from instanceof Integer) || (Integer) from < 1 || data.containsKey(PAID_KEY)) return;

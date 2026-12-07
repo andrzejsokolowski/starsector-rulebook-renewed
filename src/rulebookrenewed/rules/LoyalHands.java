@@ -1,10 +1,13 @@
 package rulebookrenewed.rules;
 
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+
+import rulebookrenewed.RuleSpec;
 
 /**
- * Positive: the crew and marines take less pay (CrewPay changes the wages). At the top level they take no
- * pay at all, and the ships lose maximum combat readiness for it.
+ * Helpful: crew and marine wages halved (level I), or none at all with 10% less maximum combat readiness
+ * (level II). Golden level (1.5.0): no wages, and every ship's maximum combat readiness is 100%.
  */
 public final class LoyalHands extends CrewPay {
 
@@ -15,5 +18,18 @@ public final class LoyalHands extends CrewPay {
         super.modify(stats, id, value, sign, source);
         if (value >= NO_PAY) stats.getMaxCombatReadiness().modifyFlat(id, -READINESS_LOST, source);
         else stats.getMaxCombatReadiness().unmodify(id);
+    }
+
+    @Override
+    public void applyToMember(RuleSpec rule, FleetMemberAPI member, int level, float value) {
+        if (!rule.isGolden(level)) {
+            super.applyToMember(rule, member, level, value);
+            return;
+        }
+        String id = RuleEffect.modId(rule);
+        MutableShipStatsAPI stats = member.getStats();
+        super.modify(stats, id, NO_PAY, RuleEffect.playerSign(rule), rule.name);
+        // The game caps combat readiness at 100%, so a full point lifts every ship to the cap.
+        stats.getMaxCombatReadiness().modifyFlat(id, 1f, rule.name);
     }
 }

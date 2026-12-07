@@ -9,7 +9,7 @@ Sources, per icon:
 - art/rules/<name>.svg for every other icon. The drawing is read by its colours: a shape with a dark fill is
   a body (made solid), bright lines and dots inside a body become cut lines, bright parts outside any body
   stay solid, pale shapes (the up/down badge, the enemy marker) become gold.
-The colour comes from the rule in rules.csv: green positive, red negative, gold golden.
+The colour comes from the rule in rules.csv: green positive, red negative.
 
 Needs resvg-py and Pillow:  python -m pip install resvg-py pillow
 Usage:  python art/render_icons.py            (every icon)
@@ -46,7 +46,7 @@ UNGP_SOURCES = {n: n for n in [
     "more_logistics", "naval_treaty", "order66", "phasing_ghost", "sneaker", "spy", "stay_calm", "tach_labour",
     "take_highland", "tech_revolution", "thermodynamics", "wholesale_shells", "work_hard"]}
 UNGP_SOURCES.update({
-    "slow_learners": "amnesia", "quick_learners": "amnesia", "detente": "disarmament_agreement",
+    "slow_learners": "amnesia", "quick_learners": "amnesia", "idle_cores": "glados",
     "deadly_foes": "edamage_increase", "dull_blades": "edamage_decrease",
     "efficient_drives": "efficient_fuel", "leaky_tanks": "efficient_fuel", "same_old_story": "galatia_underachiever",
     "lone_legend": "john_wick", "reinforced_plating": "layered_armor", "thin_plating": "layered_armor",
@@ -245,14 +245,15 @@ def finish(shade, kind, accent):
 # ---- driver ----
 
 def rule_kinds():
-    """Icon name -> positive / negative / golden, from the live rows of rules.csv."""
+    """Icon name -> positive / negative, from the live rows of rules.csv. Since 1.5.0 there are no golden rules,
+    only golden levels; the tile turns gold for those, the icon keeps its rule's colour."""
     out = {}
     with open(RULES_CSV, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row.get("retired") == "true" or not row["icon"]:
                 continue
             name = os.path.splitext(os.path.basename(row["icon"]))[0]
-            out.setdefault(name, "golden" if row["golden"] == "true" else row["type"])
+            out.setdefault(name, row["type"])
     return out
 
 

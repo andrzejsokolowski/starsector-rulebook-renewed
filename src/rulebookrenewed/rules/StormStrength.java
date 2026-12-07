@@ -1,8 +1,16 @@
 package rulebookrenewed.rules;
 
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+import org.lwjgl.util.vector.Vector2f;
+
+import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.impl.campaign.terrain.HyperStormBoost;
 import com.fs.starfarer.api.impl.campaign.terrain.HyperspaceTerrainPlugin;
+import com.fs.starfarer.api.util.Misc;
 
 import rulebookrenewed.RuleSpec;
 
@@ -16,6 +24,10 @@ import rulebookrenewed.RuleSpec;
  * has no strike timeout in its memory (HyperspaceTerrainPlugin.applyStormStrikes), so the rule keeps that
  * timeout set on the player's fleet. The statics are left alone: STORM_MAX_STRIKE_DAMAGE also caps
  * campaign explosions and pre-damaged fleets, and the statics would change NPC fleets as well.
+ * Level II (1.5.0): the speed push of a storm strike is stronger. A strike adds a HyperStormBoost script to
+ * the fleet before the timeout is checked, so the push comes even while the damage is blocked. Its own
+ * direction is protected, so the extra push follows the fleet's heading, with the script's curve
+ * (HyperStormBoost.advance: up for 0.25 s, then down to 0 at DURATION_SECONDS), times value - 1.
  */
 public final class StormStrength implements RuleEffect {
 
@@ -23,6 +35,8 @@ public final class StormStrength implements RuleEffect {
     private static final float TIMEOUT_DAYS = 0.6f;
 
     private static String owner;
+    /** Seconds each storm push on the player's fleet has run, for level II. */
+    private final Map<EveryFrameScript, Float> pushes = new IdentityHashMap<>();
     private static float damageFraction, minStrike, maxStrike;
 
     @Override
@@ -44,6 +58,32 @@ public final class StormStrength implements RuleEffect {
         HyperspaceTerrainPlugin.STORM_DAMAGE_FRACTION = damageFraction * mult;
         HyperspaceTerrainPlugin.STORM_MIN_STRIKE_DAMAGE = Math.min(1f, minStrike * mult);
         HyperspaceTerrainPlugin.STORM_MAX_STRIKE_DAMAGE = Math.min(1f, maxStrike * mult);
+    }
+
+    @Override
+    public void advanceCampaign(RuleSpec rule, float amount, int level, float value) {
+        CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
+        if (rule.hard || value <= 1f || fleet == null || !fleet.isInHyperspace()) {
+            pushes.clear();
+            return;
+        }
+        Map<EveryFrameScript, Float> seen = new IdentityHashMap<>();
+        for (EveryFrameScript script : fleet.getScripts()) {
+            if (!(script instanceof HyperStormBoost) || script.isDone()) continue;
+            Float before = pushes.get(script);
+            float elapsed = (before == null ? 0f : before) + amount;
+            seen.put(script, elapsed);
+            float mult = Math.max(0f, 1f - elapsed / HyperStormBoost.DURATION_SECONDS);
+            mult *= (float) Math.pow(Math.min(1f, elapsed / 0.25f), 2f);
+            if (mult <= 0f || fleet.getCurrBurnLevel() >= HyperStormBoost.MAX_BURN) continue;
+            Vector2f v = fleet.getVelocity();
+            float heading = v.length() < 10f ? fleet.getFacing() : Misc.getAngleInDegrees(v);
+            Vector2f push = Misc.getUnitVectorAtDegreeAngle(heading);
+            push.scale(HyperStormBoost.STORM_SPEED_BURST * amount * mult * (value - 1f));
+            fleet.setVelocity(v.x + push.x, v.y + push.y);
+        }
+        pushes.clear();
+        pushes.putAll(seen);
     }
 
     @Override

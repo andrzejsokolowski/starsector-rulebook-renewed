@@ -10,8 +10,9 @@ import rulebookrenewed.rules.RuleEffect;
 
 /**
  * Helpful: one cycle (365 days) after the rule is switched on it switches itself off and a random
- * positive rule comes on at level I in its place. Costlier rules are more likely. Golden rules, locked
- * rules, rules whose mirror is on and rules without a cost are never picked. Switching the rule off
+ * positive rule comes on at level I in its place (at its highest normal level on the golden level).
+ * Costlier rules are more likely. Locked rules, rules whose mirror or a conflicting rule is on and rules
+ * without a cost are never picked. Switching the rule off
  * starts the wait over. Adapted from Birthday Present in Unofficial
  * New Game Plus by Originem.
  */
@@ -25,7 +26,7 @@ public final class BirthdayPresent implements RuleEffect {
         if (Tools.daysSince(SINCE_KEY) < DAYS) return;
         WeightedRandomPicker<RuleSpec> picker = new WeightedRandomPicker<>(Tools.RANDOM);
         for (RuleSpec other : RuleCatalog.all()) {
-            if (other.hard || other.golden || other.points(1) <= 0) continue;
+            if (other.hard || other.points(1) <= 0) continue;
             if (!RandomRules.canRoll(other) || RandomRules.mirrorIsOn(other)) continue;
             picker.add(other, other.points(1));
         }
@@ -33,7 +34,8 @@ public final class BirthdayPresent implements RuleEffect {
         RuleManager.setLevel(rule, 0);
         Tools.forget(SINCE_KEY);
         if (gift == null) return;
-        RuleManager.setLevel(gift, 1);
+        // The golden level (1.5.0) gives the rule at its highest normal level instead of level I.
+        RuleManager.setLevel(gift, rule.isGolden(level) ? gift.levels : 1);
         Tools.note(rule.name + ": " + gift.name + " switched on.", Misc.getPositiveHighlightColor());
         Tools.uiSound("rbr_birthday_present");
     }

@@ -29,6 +29,9 @@ dependencies {
     // package is loaded only when the Peerless rule is in the catalog, which needs the mod enabled.
     compileOnly files('../Peerless Skills - Renewed/jars/PeerlessSkillsRenewed.jar')
     compileOnly fileTree(dir: "${starsectorPath}/mods", include: '**/PeerlessSkillsRenewed.jar')
+    // AoTD - Vaults of Knowledge is optional too: only rulebookrenewed.compat.aotd may name it. Its newest
+    // installed copy only (an older folder may sit next to it).
+    compileOnly files({ fileTree(dir: "${starsectorPath}/mods", include: '**/jars/Vok.jar').files.sort { it.path }.takeRight(1) })
 }
 
 jar {
@@ -80,7 +83,29 @@ tasks.register('checkPeerlessIsolated') {
     }
 }
 
-tasks.named('jar') { dependsOn tasks.named('checkNoForbiddenApis'), tasks.named('checkPeerlessIsolated') }
+// AoTD - Vaults of Knowledge is optional the same way: only rulebookrenewed.compat.aotd may name it.
+tasks.register('checkAotdIsolated') {
+    dependsOn tasks.named('classes')
+    outputs.upToDateWhen { false }
+    doLast {
+        def offenders = []
+        def root = compiledClasses()
+        fileTree(dir: root, include: '**/*.class').each { f ->
+            def path = root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            if (path.startsWith('rulebookrenewed/compat/aotd/')) return
+            def text = new String(f.bytes, 'ISO-8859-1')
+            if (text.contains('data/kaysaar/') || text.contains('rulebookrenewed/compat/aotd/')) offenders << path
+        }
+        if (!offenders.isEmpty()) {
+            throw new GradleException("Only rulebookrenewed.compat.aotd may refer to AoTD - Vaults of Knowledge:\n  " +
+                    offenders.join('\n  '))
+        }
+    }
+}
+
+tasks.named('jar') {
+    dependsOn tasks.named('checkNoForbiddenApis'), tasks.named('checkPeerlessIsolated'), tasks.named('checkAotdIsolated')
+}
 
 /** mod_info.json, the .version file and the Version Checker registration must agree. */
 tasks.register('checkVersionMetadata') {
@@ -164,7 +189,7 @@ tasks.register('checkReleaseFiles') {
         def rulesFile = file('data/config/rulebook/rules.csv')
         def lines = rulesFile.readLines('UTF-8')
         def header = lines[0].split(',', -1) as List
-        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'golden', 'retired'].each {
+        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'retired'].each {
             if (!header.contains(it)) problems << "rules.csv has no ${it} column"
         }
         def parseCsv = { String line ->
@@ -183,8 +208,8 @@ tasks.register('checkReleaseFiles') {
         def ruleLevels = [:]
         def ruleUnlocks = [:]
         def ruleTypes = [:]
-        def ruleGolden = [:]
-        def ruleSections = [:]
+        def ruleGoldenUnlocks = [:]
+        def ruleConflicts = [:]
         def retiredIds = [] as Set
         def ids = [] as Set
         def pairRows = [:]
@@ -196,21 +221,33 @@ tasks.register('checkReleaseFiles') {
             ruleLevels[row.id] = row.levels as int
             ruleUnlocks[row.id] = row.unlock
             ruleTypes[row.id] = row.type
-            ruleGolden[row.id] = row.golden == 'true'
-            ruleSections[row.id] = row.section
+            // A golden level (1.5.0) is one more level past the normal ones, opened by goldenUnlock and
+            // described by goldenText; its value and points are the last entries of the lists.
+            boolean golden = row.goldenUnlock as boolean
+            if (golden) ruleGoldenUnlocks[row.id] = row.goldenUnlock
+            if (golden != (row.goldenText as boolean)) problems << "rules.csv ${row.id}: goldenUnlock and goldenText go together"
+            ruleConflicts[row.id] = row.conflicts.tokenize('|')*.trim()
             // A retired row is a rule taken out of the book, kept only so old saves can be cleaned up.
-            if (row.retired == 'true') { retiredIds << row.id; if (row.golden == 'true') problems << "rules.csv ${row.id}: a retired rule cannot be golden" }
+            if (row.retired == 'true') { retiredIds << row.id; if (golden) problems << "rules.csv ${row.id}: a retired rule has no golden level" }
             else if (row.retired) problems << "rules.csv ${row.id}: retired is true or empty"
             // The picker's category tabs (Balance.CATEGORIES); each category keeps its own point budget.
-            if (!(row.section in ['Combat', 'Exploration', 'Economy', 'Colonies', 'Fleet', 'Misc'])) problems << "rules.csv ${row.id}: section must be Combat, Exploration, Economy, Colonies, Fleet or Misc"
-            // Points grow by steps that never shrink (4|9|15, not 6|9|15).
-            def pts = row.points.tokenize('|').collect { Math.abs(it.trim() as int) }
+            if (!(row.section in ['Combat', 'Economy', 'Exploration'])) problems << "rules.csv ${row.id}: section must be Combat, Economy or Exploration"
+            // Points grow by steps that never shrink (4|9|15, not 6|9|15). The golden level is outside the
+            // steps: a positive one costs what the top level costs, a negative one gives at least as much.
+            def allPts = row.points.tokenize('|').collect { it.trim() as int }
+            if (golden && allPts.size() > 1) {
+                def gold = allPts[-1], top = allPts[-2]
+                if (row.type == 'positive' && gold != top) problems << "rules.csv ${row.id}: a positive golden level costs what the top level costs (${top})"
+                if (row.type == 'negative' && gold > top) problems << "rules.csv ${row.id}: a negative golden level gives at least the top level's points"
+            }
+            def pts = (golden ? allPts.dropRight(1) : allPts).collect { Math.abs(it) }
             def steps = [pts[0]] + (1..<pts.size()).collect { pts[it] - pts[it - 1] }
             if ((1..<steps.size()).any { steps[it] < steps[it - 1] }) problems << "rules.csv ${row.id}: points ${row.points} have a smaller step after a bigger one"
             // So do the values, counted from the vanilla baseline 0: 5|12.5|25 (+5 +7.5 +12.5), never
             // 10|15|25 (+10 +5 +10) (author, 2026-12-06). Falling values are intervals (seconds, days):
             // their rate, one over the value, is checked instead.
             def vals = row.values.tokenize('|').collect { it.trim() as double }
+            if (golden) vals = vals.dropRight(1)
             if (vals.size() > 1) {
                 if ((1..<vals.size()).every { vals[it] < vals[it - 1] }) vals = vals.collect { 1d / it }
                 def vSteps = [vals[0]] + (1..<vals.size()).collect { vals[it] - vals[it - 1] }
@@ -220,8 +257,9 @@ tasks.register('checkReleaseFiles') {
             if (!row.description.contains('{value}') && (row.levels as int) > 1 && !row.description.contains('||')) problems << "rules.csv ${row.id}: description has no {value}"
             def levels = row.levels as int
             if (levels < 1 || levels > 5) problems << "rules.csv ${row.id}: levels must be 1 to 5"
-            if (row.points.split('\\|').size() != levels) problems << "rules.csv ${row.id}: points need ${levels} entries"
-            if (row.values.split('\\|').size() != levels) problems << "rules.csv ${row.id}: values need ${levels} entries"
+            int entries = golden ? levels + 1 : levels
+            if (row.points.split('\\|').size() != entries) problems << "rules.csv ${row.id}: points need ${entries} entries"
+            if (row.values.split('\\|').size() != entries) problems << "rules.csv ${row.id}: values need ${entries} entries"
             if (!(row.type in ['positive', 'negative'])) problems << "rules.csv ${row.id}: type must be positive or negative"
             if (row.retired != 'true') pairRows.computeIfAbsent(row.pair ?: row.id) { [] } << row
             def src = file("src/${row.effect.replace('.', '/')}.java")
@@ -267,9 +305,6 @@ tasks.register('checkReleaseFiles') {
                 else if (ruleTypes[ruleId] != 'negative') problems << "challenges.csv ${row.id}: ${ruleId} is not a negative rule"
                 else if (ruleId in retiredIds) problems << "challenges.csv ${row.id}: ${ruleId} is retired"
             }
-            // One negative golden rule per category (1.2.0): two of them in one category could never be on together.
-            def goldenSlots = row.rules.split('\\|')*.trim().findAll { ruleGolden[it] }.collect { ruleSections[it] }
-            if (goldenSlots.size() != goldenSlots.toSet().size()) problems << "challenges.csv ${row.id}: two golden rules of the same category"
             if (row.goal) {
                 def goal = row.goal.split(':')
                 if (goal[0] != 'achievement' || goal.size() < 2 || goal.size() > 3) problems << "challenges.csv ${row.id}: goal must be achievement:<id>[:<count>]"
@@ -277,7 +312,21 @@ tasks.register('checkReleaseFiles') {
                 else if (goal.size() == 3 && !(goal[2] ==~ /\d+/)) problems << "challenges.csv ${row.id}: bad goal count ${goal[2]}"
             }
             if (challengeHeader.contains('deadlineDays')) problems << "challenges.csv: challenges have no time limit (Andrzej, 2026-11-12); drop deadlineDays"
-            if (!ruleUnlocks.values().contains("challenge:${row.id}".toString())) problems << "challenges.csv ${row.id}: no rule unlocks from it"
+            def opens = "challenge:${row.id}".toString()
+            if (!ruleUnlocks.values().contains(opens) && !ruleGoldenUnlocks.values().contains(opens)) problems << "challenges.csv ${row.id}: no rule or golden level unlocks from it"
+        }
+        // Golden levels open like rules do; a challenge's required rules are always at their normal top level.
+        ruleGoldenUnlocks.each { id, unlock ->
+            if (unlock.startsWith('challenge:') && !(unlock.substring(10) in challengeIds)) problems << "rules.csv ${id}: unknown challenge ${unlock} for the golden level"
+            else if (unlock.startsWith('achievement:') && !(unlock.substring(12) in baseAchievementIds)) problems << "rules.csv ${id}: Achievements - Renewed has no ${unlock.substring(12)} (golden level)"
+            else if (!unlock.startsWith('achievement:') && !unlock.startsWith('challenge:')) problems << "rules.csv ${id}: goldenUnlock must be achievement:<id> or challenge:<id>"
+        }
+        // conflicts: rules that cannot be on together although they are not mirrors (Rescue Tugs and Ironman).
+        ruleConflicts.each { id, others ->
+            others.each { other ->
+                if (!ids.contains(other)) problems << "rules.csv ${id}: conflicts names unknown rule ${other}"
+                else if (other == id) problems << "rules.csv ${id}: conflicts names itself"
+            }
         }
         ruleUnlocks.each { id, unlock ->
             if (unlock.startsWith('challenge:') && !(unlock.substring(10) in challengeIds)) problems << "rules.csv ${id}: unknown challenge ${unlock}"

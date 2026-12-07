@@ -48,6 +48,31 @@ public final class Unlocks {
         return RuleState.everythingUnlocked() || Achievements.isDone(id);
     }
 
+    /**
+     * Whether the rule's golden level can be picked: earned through its achievement or challenge, or opened
+     * by cheat mode's "Unlock all rules". False for a rule without one.
+     */
+    public static boolean isGoldenUnlocked(RuleSpec rule) {
+        return rule.hasGolden() && (RuleState.everythingUnlocked() || isGoldenEarned(rule));
+    }
+
+    /** How the picker names what an unlock column asks for: "the challenge X" or the achievement's condition. */
+    public static String sourceOf(String unlock) {
+        if (unlock == null || unlock.isEmpty()) return null;
+        if (unlock.startsWith("challenge:")) {
+            String id = unlock.substring(10);
+            for (ChallengeSpec spec : Challenges.all()) if (spec.id.equals(id)) return "the challenge " + spec.name;
+            return "a challenge";
+        }
+        if (unlock.startsWith("achievement:")) return label(unlock.substring(12));
+        return null;
+    }
+
+    public static boolean isGoldenEarned(RuleSpec rule) {
+        String id = rule.goldenAchievementId();
+        return id != null && Achievements.isDone(id);
+    }
+
     /** isUnlocked without the cheat: what the player has really earned. */
     public static boolean isEarned(RuleSpec rule) {
         String id = rule.achievementId();

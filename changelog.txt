@@ -1,3 +1,18 @@
+Version 1.5.0 (2026-12-07)
+- Golden rules are now golden levels. No rule is golden any more; 44 rules have a secret golden level past their last one, opened by a challenge or an achievement. Each category takes one golden level, positive or negative.
+- A positive golden level costs what the rule's top level costs. A negative one gives many more points, for example Thin Plating: no armor, 20 points.
+- Cheat mode's Unlock all rules opens the golden levels too.
+- Three categories instead of six: Combat, Economy (with the colony rules) and Exploration (with the fleet and character rules).
+- New rule Idle Cores, the negative mirror of GLaDOS: Alpha Cores add no production; level II also stops Alpha and Beta Cores from lowering upkeep. Omega Cores are not affected.
+- New rules with AoTD - Vaults of Knowledge: Red Tape (research takes twice as long; level II also needs twice the databanks) and Open Archives (1 databank fewer / half as many / none).
+- GLaDOS counts Omega Cores too when Omega Core Everywhere is installed.
+- Merchant Prince is now Loan Shark: you gain 1/2.5/5% of your credits each month.
+- Calm Currents has a level II: the speed push of storms is twice as strong.
+- Rescue Tugs and Ironman, and Shadow Fleet and Celebrity, can no longer be on together.
+- Quiet Running is removed (Shadow Fleet covers it), and so is The Detente (Hungry Fleet does the same).
+- Icons of the former golden rules are green or red like the others; a rule's tile turns gold at its golden level.
+- The cheat mode key is centered on its button.
+
 Version 1.4.0 (2026-12-06)
 - New points scale. Every rule's strongest level is rated on one scale, and points grow faster than the effect: level I of most rules is worth 1 point, and a strong top level costs what it changes. 143 rules have new points, for example Deadly Foes 1/3/9, Sharp Gunnery 1/4/10, Hungry Guns 1/2/7.
 - Strong single rules now give or cost what they do to a game: Phase Ghosts 7, Ironman 8, Delayed Potential 8, Industrial Zone 8, Celebrity 6, Thermodynamics 5, Black in Black 5. Deathless and Dazing Pilotage give 12 at level III.

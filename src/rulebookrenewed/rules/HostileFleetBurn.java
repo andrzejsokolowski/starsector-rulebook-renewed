@@ -26,20 +26,24 @@ public final class HostileFleetBurn implements RuleEffect {
         if (player == null) return;
         String id = RuleEffect.modId(rule);
         float flat = RuleEffect.enemySign(rule) * value;
+        // Lumbering Hunters' golden level (1.5.0): hostile fleets crawl at half their burn level, as if going dark.
+        float mult = !rule.hard && rule.isGolden(level) ? 0.5f : 1f;
         TOUCHED.add(id);
-        update(player.getContainingLocation(), player, id, flat);
+        update(player.getContainingLocation(), player, id, flat, mult);
         LocationAPI hyper = Global.getSector().getHyperspace();
-        if (hyper != player.getContainingLocation()) update(hyper, player, id, flat);
+        if (hyper != player.getContainingLocation()) update(hyper, player, id, flat, mult);
     }
 
-    private static void update(LocationAPI location, CampaignFleetAPI player, String id, float flat) {
+    private static void update(LocationAPI location, CampaignFleetAPI player, String id, float flat, float mult) {
         if (location == null) return;
         for (CampaignFleetAPI fleet : location.getFleets()) {
             if (fleet == player || fleet.isPlayerFleet()) continue;
             if (fleet.isHostileTo(player) && !fleet.isStationMode()) {
                 fleet.getStats().getFleetwideMaxBurnMod().modifyFlat(id, flat, "Rule Book");
+                if (mult != 1f) fleet.getStats().getFleetwideMaxBurnMod().modifyMult(id, mult, "Rule Book");
+                else fleet.getStats().getFleetwideMaxBurnMod().unmodifyMult(id);
             } else {
-                fleet.getStats().getFleetwideMaxBurnMod().unmodifyFlat(id);
+                fleet.getStats().getFleetwideMaxBurnMod().unmodify(id);
             }
         }
     }
@@ -50,7 +54,7 @@ public final class HostileFleetBurn implements RuleEffect {
         if (!TOUCHED.remove(id)) return;
         for (LocationAPI location : Global.getSector().getAllLocations()) {
             for (CampaignFleetAPI fleet : location.getFleets()) {
-                fleet.getStats().getFleetwideMaxBurnMod().unmodifyFlat(id);
+                fleet.getStats().getFleetwideMaxBurnMod().unmodify(id);
             }
         }
     }

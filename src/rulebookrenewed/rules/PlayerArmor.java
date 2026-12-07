@@ -9,6 +9,7 @@ public final class PlayerArmor extends MemberStatRule {
 
     @Override
     protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
-        stats.getArmorBonus().modifyPercent(id, Math.max(-95f, sign * value), source);
+        // Thin Plating's golden level (100) takes all armor; normal levels stop at -95%.
+        stats.getArmorBonus().modifyPercent(id, value >= 100f && sign < 0f ? -100f : Math.max(-95f, sign * value), source);
     }
 }
