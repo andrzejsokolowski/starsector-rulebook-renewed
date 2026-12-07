@@ -22,6 +22,8 @@ public final class EntropiusMind implements RuleEffect {
     private static final String SINCE_KEY = "rbr_entropiusSince";
     private static final float DAYS = 7f;
     private static final int MAX_RULES = 12;
+    /** Golden level (1.7.0, the author's text): 6 to 18 rules, each at its top normal level. */
+    private static final int GOLDEN_MIN_RULES = 6, GOLDEN_MAX_RULES = 18;
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
@@ -34,10 +36,12 @@ public final class EntropiusMind implements RuleEffect {
         for (RuleSpec other : RuleCatalog.all()) {
             if (other != rule && RandomRules.canRoll(other)) pool.add(other);
         }
-        int count = 1 + Tools.RANDOM.nextInt(MAX_RULES);
+        boolean golden = rule.isGolden(level);
+        int count = golden ? GOLDEN_MIN_RULES + Tools.RANDOM.nextInt(GOLDEN_MAX_RULES - GOLDEN_MIN_RULES + 1)
+                : 1 + Tools.RANDOM.nextInt(MAX_RULES);
         for (int i = 0; i < count && !pool.isEmpty(); i++) {
             RuleSpec picked = pool.remove(Tools.RANDOM.nextInt(pool.size()));
-            RuleManager.setLevel(picked, 1 + Tools.RANDOM.nextInt(picked.levels));
+            RuleManager.setLevel(picked, golden ? picked.levels : 1 + Tools.RANDOM.nextInt(picked.levels));
         }
         Tools.note(rule.name + ": your rules have changed.", Misc.getHighlightColor());
     }

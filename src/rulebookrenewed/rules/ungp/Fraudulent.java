@@ -46,11 +46,13 @@ public final class Fraudulent implements RuleEffect {
             if (level <= 0 || transaction == null) return;
             float earned = transaction.getCreditValue();
             if (earned <= 0f) return;
-            float chance = rule.value(level) / 100f;
-            if (transaction.getSubmarket() != null && transaction.getSubmarket().getPlugin() != null
-                    && transaction.getSubmarket().getPlugin().isBlackMarket()) chance *= 2f;
+            boolean black = transaction.getSubmarket() != null && transaction.getSubmarket().getPlugin() != null
+                    && transaction.getSubmarket().getPlugin().isBlackMarket();
+            // Golden level (1.7.0): every sale, and twice the share at black markets instead of twice the chance.
+            boolean golden = rule.isGolden(level);
+            float chance = golden ? 1f : rule.value(level) / 100f * (black ? 2f : 1f);
             if (!Tools.roll(chance)) return;
-            int lost = (int) (earned * LOST_SHARE);
+            int lost = (int) (earned * LOST_SHARE * (golden && black ? 2f : 1f));
             if (lost <= 0) return;
             Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(lost);
             Tools.note(rule.name + ": " + Misc.getDGSCredits(lost) + " of this sale lost.", Misc.getNegativeHighlightColor());

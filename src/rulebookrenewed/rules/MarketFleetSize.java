@@ -1,15 +1,36 @@
 package rulebookrenewed.rules;
 
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import rulebookrenewed.RuleSpec;
 
-/** Fleets sent out by markets that are not the player's are larger (hard) or smaller (helpful). */
+/**
+ * Fleets sent out by markets that are not the player's are larger (hard). Since 1.7.0 the helpful side, Thin
+ * Patrols, makes only hostile markets' fleets smaller (the author: "Hostile markets spawn X% smaller fleets"),
+ * checked on every refresh, so a market that turns hostile or makes peace follows.
+ */
 public final class MarketFleetSize extends MarketRule {
 
     @Override
     protected boolean playerMarkets() {
         return false;
+    }
+
+    @Override
+    public void applyCampaign(RuleSpec rule, int level, float value) {
+        if (rule.hard) {
+            super.applyCampaign(rule, level, value);
+            return;
+        }
+        String id = RuleEffect.modId(rule);
+        FactionAPI player = Global.getSector().getPlayerFaction();
+        for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
+            boolean hostile = !market.isPlayerOwned() && market.getFaction() != null && market.getFaction().isHostileTo(player);
+            if (hostile) modify(market, id, value, rule);
+            else clear(market, id);
+        }
     }
 
     @Override

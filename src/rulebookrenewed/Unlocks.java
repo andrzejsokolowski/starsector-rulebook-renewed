@@ -70,7 +70,24 @@ public final class Unlocks {
 
     public static boolean isGoldenEarned(RuleSpec rule) {
         String id = rule.goldenAchievementId();
-        return id != null && Achievements.isDone(id);
+        if (id == null) return false;
+        // An achievement the installed Achievements - Renewed does not have (an older copy): the golden level
+        // opens with the rule's own unlock (author, 2026-12-07: "If it's not available, unlock by default, or
+        // leave the default unlock criteria").
+        if (goldenFallsBack(rule)) return isEarned(rule);
+        return Achievements.isDone(id);
+    }
+
+    /** True when the golden level's achievement is missing from Achievements - Renewed, see isGoldenEarned. */
+    static boolean goldenFallsBack(RuleSpec rule) {
+        return rule.goldenUnlock.startsWith("achievement:") && Achievements.get(rule.goldenAchievementId()) == null;
+    }
+
+    /** How the picker names what opens the golden level: its achievement, or the rule's own unlock when that is missing. */
+    public static String goldenSource(RuleSpec rule) {
+        if (!goldenFallsBack(rule)) return sourceOf(rule.goldenUnlock);
+        String own = sourceOf(rule.unlock);
+        return own == null ? "nothing more: it opens with the rule" : own;
     }
 
     /** isUnlocked without the cheat: what the player has really earned. */

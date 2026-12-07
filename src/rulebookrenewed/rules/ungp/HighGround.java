@@ -17,17 +17,18 @@ import rulebookrenewed.rules.RuleEffect;
  */
 public final class HighGround implements RuleEffect {
 
-    private static final float DISTANCE = 2000f;
+    private static final float DISTANCE = 2000f, GOLDEN_DISTANCE = 4000f;
 
     @Override
     public void advanceCombat(RuleSpec rule, CombatEngineAPI engine, float amount, int level, float value) {
         String id = RuleEffect.modId(rule);
         ShipAPI player = engine.getPlayerShip();
+        float distance = rule.isGolden(level) ? GOLDEN_DISTANCE : DISTANCE;
         for (ShipAPI ship : engine.getShips()) {
             if (ship.getOwner() != 0 || ship.isFighter() || !ship.isAlive()) continue;
             boolean near = false;
             for (BattleObjectiveAPI objective : engine.getObjectives()) {
-                if (Misc.getDistance(objective.getLocation(), ship.getLocation()) <= DISTANCE) {
+                if (Misc.getDistance(objective.getLocation(), ship.getLocation()) <= distance) {
                     near = true;
                     break;
                 }

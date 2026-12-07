@@ -24,6 +24,12 @@ public final class ColonyStability extends MarketRule {
             if (now > value) market.getStability().modifyFlat(id, value - now, rule.name);
             return;
         }
+        if (!rule.hard && rule.isGolden(RuleState.level(rule))) {
+            // Imperial Charter's golden level (1.7.0): stability is always the value.
+            market.getStability().unmodify(id);
+            market.getStability().modifyFlat(id, value - market.getStability().getModifiedValue(), rule.name);
+            return;
+        }
         market.getStability().modifyFlat(id, RuleEffect.playerSign(rule) * value, rule.name);
     }
 

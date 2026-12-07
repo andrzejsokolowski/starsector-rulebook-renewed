@@ -66,6 +66,22 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   2026-12-07; `RuleManager.takesGoldenSlot`). A positive golden level costs what the top level costs (the build
   checks it); a negative one gives much more, as the incentive (Thin Plating: no armor, 20). The golden level
   is outside the step checks. A challenge's required rules are always at their normal top level.
+- Golden levels for almost every rule (1.7.0, RBR-32): 181 of 188 rules, from the author's review page (one
+  choice per rule: accept, alternative text, none; Blight, Bustling Fungus, Idle Cores, Phase Ghosts, Short Fuses,
+  Slow Hangars and Make an Exception have none). A golden level of a percent stat rule is about twice its top
+  value (the author's own numbers in the review). Sanity (author, 2026-12-07: "see how one is strictly superior?
+  ... increase/decrease values wherever it makes sense"): a golden level with a condition or a narrower target
+  has a bigger number than an unconditional one of the same kind, whatever their costs. Damage dealt: Sharp
+  Gunnery +50% (all weapons) < Guide to Dogfighting +60% (up to 750 range) < Lone Legend +75% (flagship) <
+  Critical Hit 40% x3 (Piloted Ship, random) < Last Stand x2 (last ship). Damage taken by enemies: Brittle Foes
+  +50% < Giant Killer / Ordo Breaker x2 < Station Breaker x3. Range: Long Reach +50% < I Have the High Ground! x2.
+  Damage taken by your ships: Dull Blades -40% < Iron Hulls -45% (armor and hull) < Hardened Emitters -50%
+  (shields), and Iron Hulls stays under Sturdy Frames (hull x2) and Reinforced Plating (armor x2).
+- A rule about another mod opens its golden level with an achievement about that mod in Achievements - Renewed
+  (1.2.0 added AoTD research, Peerless points and a Gambling Den win for this; author, 2026-12-07: "Just hook up
+  into that mod"). When the installed Achievements - Renewed lacks the achievement, the golden level opens with
+  the rule's own unlock (`Unlocks.goldenFallsBack`, "If it's not available, unlock by default, or leave the
+  default unlock criteria").
 - `conflicts` names rules that can never be on with this one although they are not mirrors (Rescue Tugs and
   Ironman, Shadow Fleet and Celebrity; "make exclusions ... so they don't correlate", author, 2026-12-07).
   `RuleCatalog` makes the list symmetric; `RuleManager.excludes` covers mirrors and conflicts.
@@ -145,7 +161,10 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   Other bases: `FleetStatRule` (the player fleet's campaign stats), `CharacterStatRule` (the player's
   character stats: officers, command points, ordnance points), `MarketRule` (the player's colonies or every
   other market), `EnemyKindDamage` (one kind of enemy ship takes more damage), `SettingRule` (scales
-  settings.json values the game reads live: bounties, battle XP, ship prices; originals kept and put back).
+  settings.json values the game reads live: bounties, battle XP, ship prices; originals kept and put back;
+  since 1.7.0 `SettingScale` keeps one multiplier per rule and key and multiplies them, so two rules on one key
+  add up: Work Harder's golden level pays crew like marines on top of Greedy Crews).
+  Lucky Streak's golden level sets the save flag `gd_freePlay` that Gambling Den 1.8.0 reads (no tokens).
   `Scale.by` does the percent push: a rise is a percent bonus, a cut is a multiplier with a 0.05 floor.
   More hooks: `advanceCombat` (every unpaused frame of a campaign battle: Doomslayer, Last Stand),
   `processCombatInput` (the same frame's input events), `advanceCampaign` (every unpaused campaign frame),

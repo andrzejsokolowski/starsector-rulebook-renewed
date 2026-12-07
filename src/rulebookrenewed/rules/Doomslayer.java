@@ -15,6 +15,7 @@ import rulebookrenewed.RuleSpec;
 public final class Doomslayer implements RuleEffect {
 
     private static final float RANGE = 1000f;
+    private static final float GOLDEN_SPEED_CUT = 20f;
 
     @Override
     public void advanceCombat(RuleSpec rule, CombatEngineAPI engine, float amount, int level, float value) {
@@ -35,6 +36,9 @@ public final class Doomslayer implements RuleEffect {
             stats.getTurnAcceleration().modifyMult(id, mult);
             stats.getAcceleration().modifyMult(id, mult);
             stats.getDeceleration().modifyMult(id, mult);
+            // Golden level (1.7.0): top speed 20 lower too.
+            if (rule.isGolden(level)) stats.getMaxSpeed().modifyFlat(id, -GOLDEN_SPEED_CUT);
+            else stats.getMaxSpeed().unmodify(id);
         }
     }
 
@@ -43,6 +47,7 @@ public final class Doomslayer implements RuleEffect {
         stats.getTurnAcceleration().unmodify(id);
         stats.getAcceleration().unmodify(id);
         stats.getDeceleration().unmodify(id);
+        stats.getMaxSpeed().unmodify(id);
         // Before 1.2.0 the aura also cut flux dissipation and raised phase upkeep.
         stats.getFluxDissipation().unmodify(id);
         stats.getPhaseCloakUpkeepCostBonus().unmodify(id);

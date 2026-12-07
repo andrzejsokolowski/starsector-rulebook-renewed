@@ -10,6 +10,9 @@ public final class EnemyArmor extends EnemyMemberStatRule {
 
     @Override
     protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
-        stats.getArmorBonus().modifyPercent(id, Math.max(-95f, sign * value), source);
+        stats.getArmorBonus().unmodify(id);
+        // Rusted Foes' golden level (1.7.0): a cut of 100% leaves no armor at all.
+        if (sign < 0f && value >= 100f) stats.getArmorBonus().modifyMult(id, 0f, source);
+        else stats.getArmorBonus().modifyPercent(id, Math.max(-95f, sign * value), source);
     }
 }

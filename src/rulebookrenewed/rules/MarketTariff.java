@@ -3,8 +3,14 @@ package rulebookrenewed.rules;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 
 import rulebookrenewed.RuleSpec;
+import rulebookrenewed.RuleState;
 
-/** Tariffs at markets that are not the player's are higher (hard) or lower (helpful) by a percent of their own value. */
+/**
+ * Tariffs at markets that are not the player's are higher (hard) or lower (helpful) by a percent of their own value.
+ *
+ * Price Gouging's golden level (1.7.0, the author's alternative): tariffs are always the value (75%): a multiplier
+ * from whatever the market's tariff is without this rule up to it. A market with no tariff at all stays at none.
+ */
 public final class MarketTariff extends MarketRule {
 
     @Override
@@ -14,8 +20,12 @@ public final class MarketTariff extends MarketRule {
 
     @Override
     protected void modify(MarketAPI market, String id, float value, RuleSpec rule) {
-        // A market's tariff is a flat amount on a base of 0, so a percent change would add nothing: use a
-        // multiplier. A cut is capped at 100%, so a tariff never goes below zero.
+        if (rule.hard && rule.isGolden(RuleState.level(rule))) {
+            market.getTariff().unmodify(id);
+            float now = market.getTariff().getModifiedValue();
+            if (now > 0f) market.getTariff().modifyMult(id, value / 100f / now, rule.name);
+            return;
+        }
         float mult = RuleEffect.playerSign(rule) > 0 ? 1f - Math.min(value, 100f) / 100f : 1f + value / 100f;
         market.getTariff().modifyMult(id, mult, rule.name);
     }

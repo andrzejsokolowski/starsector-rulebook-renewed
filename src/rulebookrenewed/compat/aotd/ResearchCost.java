@@ -26,6 +26,7 @@ import rulebookrenewed.rules.RuleEffect;
 public final class ResearchCost implements RuleEffect {
 
     static final String DATABANK = "research_databank";
+    private static final float INSTANT = 0.01f;
 
     private static Map<String, Float> baseTime;
     private static Map<String, Map<String, Integer>> baseItems;
@@ -36,12 +37,15 @@ public final class ResearchCost implements RuleEffect {
         AoTDMainResearchManager manager = AoTDMainResearchManager.getInstance();
         if (manager == null || !loadBase()) return;
         owner = rule.id;
-        float timeMult = rule.hard ? 2f : 1f;
+        // Golden levels (1.7.0): Red Tape three times the time and databanks; Open Archives instant and free (a
+        // hundredth of a day rather than none, so nothing divides by zero; no required items at all).
+        boolean golden = rule.isGolden(level);
+        float timeMult = rule.hard ? (golden ? 3f : 2f) : (golden ? INSTANT : 1f);
         for (Map.Entry<String, Float> entry : baseTime.entrySet()) {
             ResearchOptionSpec spec = manager.getSpecForSpecificResearch(entry.getKey());
             if (spec == null) continue;
-            spec.setTimeToResearch(entry.getValue() * timeMult);
-            spec.setReqItemsToResearchFirst(items(baseItems.get(entry.getKey()), rule.hard, level));
+            spec.setTimeToResearch(golden && !rule.hard ? Math.min(INSTANT, entry.getValue()) : entry.getValue() * timeMult);
+            spec.setReqItemsToResearchFirst(golden && !rule.hard ? new HashMap<>() : items(baseItems.get(entry.getKey()), rule.hard, level, golden));
         }
         refreshOptions(manager);
     }
@@ -62,12 +66,12 @@ public final class ResearchCost implements RuleEffect {
     }
 
     /** The CSV's databank map with this rule's change. A count of 0 is left out, not written as 0. */
-    private static HashMap<String, Integer> items(Map<String, Integer> base, boolean hard, int level) {
+    private static HashMap<String, Integer> items(Map<String, Integer> base, boolean hard, int level, boolean golden) {
         HashMap<String, Integer> result = new HashMap<>(base);
         Integer count = result.get(DATABANK);
         if (count == null || count <= 0) return result;
         int changed;
-        if (hard) changed = level >= 2 ? count * 2 : count;
+        if (hard) changed = golden ? count * 3 : level >= 2 ? count * 2 : count;
         else if (level >= 3) changed = 0;
         else if (level == 2) changed = (count + 1) / 2;
         else changed = count - 1;

@@ -28,22 +28,26 @@ import rulebookrenewed.rules.RuleEffect;
 public final class Collector implements RuleEffect {
 
     private static final float PAUSE = 0.15f;
+    /** Golden level (1.7.0): 1,000/4,000/10,000/20,000 credits. */
+    private static final float GOLDEN_CREDIT_MULT = 4f;
 
     @Override
     public void advanceCombat(RuleSpec rule, CombatEngineAPI engine, float amount, int level, float value) {
         if (engine.getListenerManager().hasListenerOfClass(Reaper.class)) return;
-        engine.getListenerManager().addListener(new Reaper(RuleEffect.modId(rule), value / 100f));
+        engine.getListenerManager().addListener(new Reaper(RuleEffect.modId(rule), value / 100f, rule.isGolden(level) ? GOLDEN_CREDIT_MULT : 1f));
     }
 
     private static final class Reaper implements DamageListener {
         private final String id;
         private final float hullShare;
+        private final float creditMult;
         private float readyAt;
         private boolean busy;
 
-        Reaper(String id, float hullShare) {
+        Reaper(String id, float hullShare, float creditMult) {
             this.id = id;
             this.hullShare = hullShare;
+            this.creditMult = creditMult;
         }
 
         @Override
@@ -93,7 +97,7 @@ public final class Collector implements RuleEffect {
             stats.getMinArmorFraction().unmodify(id);
             CampaignFleetAPI fleet = Global.getSector() == null ? null : Global.getSector().getPlayerFleet();
             if (fleet == null) return;
-            float credits = credits(victim.getHullSize());
+            float credits = credits(victim.getHullSize()) * creditMult;
             fleet.getCargo().getCredits().add(credits);
             engine.addFloatingText(center, "+" + Misc.getDGSCredits(credits), 50f, Color.yellow, null, 0f, 0f);
         }

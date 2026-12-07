@@ -8,6 +8,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.BaseCombatLayeredRenderingPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.CombatEngineLayers;
+import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ViewportAPI;
@@ -59,7 +60,7 @@ public final class StayCalm implements RuleEffect {
             state.sinceCheck += amount;
             if (player == null || !player.isAlive() || state.sinceCheck < CHECK_SECONDS) return;
             state.sinceCheck = 0f;
-            if (incomingDamage(engine, player) <= player.getMaxHitpoints() * HULL_SHARE) return;
+            if (incomingDamage(engine, player, rule.isGolden(level)) <= player.getMaxHitpoints() * HULL_SHARE) return;
             state.phase = ACTIVE;
             state.elapsed = 0f;
             Tools.uiSound("rbr_staycalm_start");
@@ -97,7 +98,7 @@ public final class StayCalm implements RuleEffect {
         state.ship = player;
     }
 
-    private static float incomingDamage(CombatEngineAPI engine, ShipAPI player) {
+    private static float incomingDamage(CombatEngineAPI engine, ShipAPI player, boolean projectiles) {
         float damage = 0f;
         Vector2f at = player.getLocation();
         for (MissileAPI missile : engine.getMissiles()) {
@@ -110,6 +111,18 @@ public final class StayCalm implements RuleEffect {
             if (gap <= 0f || (missile.isGuided() && gap <= player.getCollisionRadius() * 2f)) {
                 damage += missile.getDamageAmount();
             }
+        }
+        // Golden level (1.7.0, the author's text): every enemy projectile, not only missiles.
+        if (!projectiles) return damage;
+        for (DamagingProjectileAPI shot : engine.getProjectiles()) {
+            if (shot instanceof MissileAPI || shot.getOwner() == player.getOwner() || shot.didDamage() || shot.isFading()) continue;
+            if (Misc.getDistance(at, shot.getLocation()) > SEARCH_RANGE) continue;
+            // The closest point of the shot's next LOOK_AHEAD seconds of straight flight to the ship.
+            Vector2f from = shot.getLocation(), v = shot.getVelocity();
+            float dx = at.x - from.x, dy = at.y - from.y, speed2 = v.x * v.x + v.y * v.y;
+            float t = speed2 <= 0f ? 0f : Math.max(0f, Math.min(LOOK_AHEAD, (dx * v.x + dy * v.y) / speed2));
+            float cx = from.x + v.x * t - at.x, cy = from.y + v.y * t - at.y, r = player.getCollisionRadius();
+            if (cx * cx + cy * cy <= r * r) damage += shot.getDamageAmount();
         }
         return damage;
     }

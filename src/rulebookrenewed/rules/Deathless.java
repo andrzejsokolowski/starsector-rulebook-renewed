@@ -32,9 +32,11 @@ public final class Deathless implements RuleEffect {
         FleetMemberAPI member = ship.getFleetMember();
         boolean flagship = member != null && member.isFlagship();
         boolean midSize = ship.isDestroyer() || ship.isCruiser();
-        if (!midSize && !flagship) return;
+        // Golden level (1.7.0): every enemy ship, capitals at full recovery too.
+        boolean golden = rule.isGolden(level);
+        if (!golden && !midSize && !flagship) return;
         float share = Math.min(1f, value / 100f);
-        if (ship.isCapital()) share *= 0.5f;
+        if (ship.isCapital() && !golden) share *= 0.5f;
         ship.addListener(new Recovery(ship, share, RuleEffect.modId(rule), rule.name));
     }
 

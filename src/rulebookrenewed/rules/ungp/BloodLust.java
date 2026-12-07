@@ -16,14 +16,15 @@ import rulebookrenewed.RuleSpec;
 public final class BloodLust extends ConditionalMemberRule {
 
     private static final String SINCE_KEY = "rbr_bloodLustSince";
-    private static final float DAYS = 30f;
+    private static final float DAYS = 30f, GOLDEN_DAYS = 15f;
 
     private boolean restless;
 
     @Override
     protected float fleetFactor(RuleSpec rule, CampaignFleetAPI fleet, int level, float value) {
-        boolean now = Tools.daysSince(SINCE_KEY) >= DAYS;
-        if (now && !restless) Tools.note(rule.name + ": no battle for " + (int) DAYS + " days.", Misc.getNegativeHighlightColor());
+        float days = rule.isGolden(level) ? GOLDEN_DAYS : DAYS;
+        boolean now = Tools.daysSince(SINCE_KEY) >= days;
+        if (now && !restless) Tools.note(rule.name + ": no battle for " + (int) days + " days.", Misc.getNegativeHighlightColor());
         restless = now;
         return now ? value : 0f;
     }

@@ -25,10 +25,22 @@ public final class MakeAnException implements RuleEffect {
 
     private static final String DAY_KEY = "rbr_exceptionDay";
     private static final String SEEN_KEY = "rbr_exceptionSeen";
+    private static final int NEVER_LEVEL = 3;
 
     @Override
     @SuppressWarnings("unchecked")
     public void applyCampaign(RuleSpec rule, int level, float value) {
+        // Level III (1.7.0, the author: "Remove level 3 - Put golden level 4 as new level 3"): AI inspections are
+        // never sent against you. One that has just been launched is called off at the next refresh.
+        if (level >= NEVER_LEVEL) {
+            for (IntelInfoPlugin plugin : Global.getSector().getIntelManager().getIntel(HegemonyInspectionIntel.class)) {
+                HegemonyInspectionIntel inspection = (HegemonyInspectionIntel) plugin;
+                if (inspection.isEnded() || inspection.isEnding()) continue;
+                inspection.endImmediately();
+                Tools.note(rule.name + ": the AI inspection was called off.", Misc.getPositiveHighlightColor());
+            }
+            return;
+        }
         if (Tools.daysSince(DAY_KEY) < 1f) return;
         Tools.restart(DAY_KEY);
         Map<String, Object> data = Global.getSector().getPersistentData();

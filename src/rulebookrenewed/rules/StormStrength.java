@@ -1,6 +1,9 @@
 package rulebookrenewed.rules;
 
+import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import org.lwjgl.util.vector.Vector2f;
@@ -28,6 +31,9 @@ import rulebookrenewed.RuleSpec;
  * the fleet before the timeout is checked, so the push comes even while the damage is blocked. Its own
  * direction is protected, so the extra push follows the fleet's heading, with the script's curve
  * (HyperStormBoost.advance: up for 0.25 s, then down to 0 at DURATION_SECONDS), times value - 1.
+ * Golden level (1.7.0, the author's alternative): the game's push script is taken off the fleet as soon as it
+ * appears and this rule pushes instead, with the same curve times the value (4), always along the fleet's
+ * heading.
  */
 public final class StormStrength implements RuleEffect {
 
@@ -37,6 +43,8 @@ public final class StormStrength implements RuleEffect {
     private static String owner;
     /** Seconds each storm push on the player's fleet has run, for level II. */
     private final Map<EveryFrameScript, Float> pushes = new IdentityHashMap<>();
+    /** Seconds each storm push this rule took over has run, for the golden level. */
+    private final List<float[]> ownPushes = new ArrayList<>();
     private static float damageFraction, minStrike, maxStrike;
 
     @Override
@@ -65,6 +73,11 @@ public final class StormStrength implements RuleEffect {
         CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
         if (rule.hard || value <= 1f || fleet == null || !fleet.isInHyperspace()) {
             pushes.clear();
+            ownPushes.clear();
+            return;
+        }
+        if (rule.isGolden(level)) {
+            pushAlongHeading(fleet, amount, value);
             return;
         }
         Map<EveryFrameScript, Float> seen = new IdentityHashMap<>();
@@ -94,5 +107,30 @@ public final class StormStrength implements RuleEffect {
         HyperspaceTerrainPlugin.STORM_MIN_STRIKE_DAMAGE = minStrike;
         HyperspaceTerrainPlugin.STORM_MAX_STRIKE_DAMAGE = maxStrike;
         owner = null;
+    }
+
+    private void pushAlongHeading(CampaignFleetAPI fleet, float amount, float value) {
+        for (EveryFrameScript script : new ArrayList<>(fleet.getScripts())) {
+            if (!(script instanceof HyperStormBoost) || script.isDone()) continue;
+            fleet.removeScript(script);
+            ownPushes.add(new float[] {0f});
+        }
+        Iterator<float[]> it = ownPushes.iterator();
+        while (it.hasNext()) {
+            float[] elapsed = it.next();
+            elapsed[0] += amount;
+            float mult = Math.max(0f, 1f - elapsed[0] / HyperStormBoost.DURATION_SECONDS);
+            mult *= (float) Math.pow(Math.min(1f, elapsed[0] / 0.25f), 2f);
+            if (elapsed[0] >= HyperStormBoost.DURATION_SECONDS) {
+                it.remove();
+                continue;
+            }
+            if (mult <= 0f || fleet.getCurrBurnLevel() >= HyperStormBoost.MAX_BURN) continue;
+            Vector2f v = fleet.getVelocity();
+            float heading = v.length() < 10f ? fleet.getFacing() : Misc.getAngleInDegrees(v);
+            Vector2f push = Misc.getUnitVectorAtDegreeAngle(heading);
+            push.scale(HyperStormBoost.STORM_SPEED_BURST * amount * mult * value);
+            fleet.setVelocity(v.x + push.x, v.y + push.y);
+        }
     }
 }

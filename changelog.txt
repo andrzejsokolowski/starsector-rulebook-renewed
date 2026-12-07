@@ -1,3 +1,14 @@
+Version 1.7.0 (2026-12-07)
+- 135 more rules have a golden level, from the golden level review: 181 of the 188 rules have one now. The README and the Rule Book show each one with its cost and what opens it.
+- Golden levels with a condition or a narrower target have bigger numbers than the plain ones of the same kind, so none is just a weaker copy of another (Last Stand doubles damage, your flagship gets +75%, all your weapons +50%).
+- Golden levels of rules about other mods open with new Achievements - Renewed 1.2.0 achievements: Red Tape and Open Archives (research 10 technologies with AoTD - Vaults of Knowledge), Peerless (earn 5 Peerless points), Lucky Streak (win 1,000,000 credits in gambling dens). With an older Achievements - Renewed they open together with the rule.
+- Lucky Streak's golden level makes every Gambling Den game free. It needs Gambling Den 1.8.0.
+- Pilgrim's Blessing's golden level: in hyperspace your fleet cannot be detected. It was the same as Shadow Fleet's level III.
+- Make an Exception level III: AI inspections are never sent against you.
+- Thin Patrols now makes only hostile markets' fleets smaller.
+- Renamed: Bargain Yards is now It's Free Real Estate, Black in Black is now Crime Lord, Short-Staffed is now Sigma Male, with a new icon.
+- Omega Shard and Peerless give the rest of their cores or points when raised to a higher level later.
+
 Version 1.6.0 (2026-12-07)
 - A rule's icon turns gold while it is at its golden level, and back to green or red below it.
 - Cheat mode has a No golden limit switch: with it on, a category can hold more than one golden level.

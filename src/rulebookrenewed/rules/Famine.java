@@ -21,7 +21,7 @@ public final class Famine implements RuleEffect {
 
     private static final String MONTH_KEY = "rbr_famineMonth";
     /** Share of crew and marines that leave when the fleet has no food at all. */
-    private static final float LEAVE_FRACTION = 0.1f;
+    private static final float LEAVE_FRACTION = 0.1f, GOLDEN_LEAVE_FRACTION = 0.25f;
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
@@ -30,7 +30,7 @@ public final class Famine implements RuleEffect {
         Map<String, Object> data = Global.getSector().getPersistentData();
         Object last = data.get(MONTH_KEY);
         data.put(MONTH_KEY, month);
-        if (last instanceof Integer && (Integer) last != month) feed(value);
+        if (last instanceof Integer && (Integer) last != month) feed(value, rule.isGolden(level) ? GOLDEN_LEAVE_FRACTION : LEAVE_FRACTION);
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class Famine implements RuleEffect {
         if (RuleEffect.isOff(rule)) Global.getSector().getPersistentData().remove(MONTH_KEY);
     }
 
-    private static void feed(float perHundred) {
+    private static void feed(float perHundred, float leaveFraction) {
         CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
         if (fleet == null) return;
         CargoAPI cargo = fleet.getCargo();
@@ -53,8 +53,8 @@ public final class Famine implements RuleEffect {
         }
         if (food > 0f) cargo.removeCommodity(Commodities.FOOD, food);
         float shortfall = (need - food) / need;
-        int crewLost = Math.round(cargo.getCrew() * LEAVE_FRACTION * shortfall);
-        int marinesLost = Math.round(cargo.getMarines() * LEAVE_FRACTION * shortfall);
+        int crewLost = Math.round(cargo.getCrew() * leaveFraction * shortfall);
+        int marinesLost = Math.round(cargo.getMarines() * leaveFraction * shortfall);
         if (crewLost > 0) cargo.removeCrew(crewLost);
         if (marinesLost > 0) cargo.removeMarines(marinesLost);
         message("Not enough food: " + crewLost + " crew and " + marinesLost + " marines left the fleet.",

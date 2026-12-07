@@ -31,7 +31,7 @@ public final class StillGrowingUp implements RuleEffect {
         int elapsed = number(data.get(ELAPSED_KEY), 0) + 1;
         int wait = number(data.get(WAIT_KEY), STEP_MONTHS);
         if (elapsed >= wait) {
-            grow(rule);
+            grow(rule, rule.isGolden(level));
             elapsed = 0;
             wait += STEP_MONTHS;
         }
@@ -44,7 +44,7 @@ public final class StillGrowingUp implements RuleEffect {
         if (RuleEffect.isOff(rule)) Tools.forget(MONTH_KEY);
     }
 
-    private static void grow(RuleSpec self) {
+    private static void grow(RuleSpec self, boolean golden) {
         WeightedRandomPicker<RuleSpec> picker = new WeightedRandomPicker<>(Tools.RANDOM);
         for (RuleSpec rule : RuleCatalog.all()) {
             if (rule.hard || !rule.unlock.isEmpty() || rule.points(1) <= 0) continue;
@@ -53,7 +53,7 @@ public final class StillGrowingUp implements RuleEffect {
         }
         RuleSpec gained = picker.pick();
         if (gained == null) return;
-        RuleManager.setLevel(gained, 1);
+        RuleManager.setLevel(gained, golden ? gained.levels : 1);
         Tools.note(self.name + ": " + gained.name + " switched on.", Misc.getPositiveHighlightColor());
         Tools.uiSound("rbr_still_growing_up");
     }

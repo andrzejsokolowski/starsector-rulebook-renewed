@@ -48,6 +48,7 @@ public final class PhasingGhost implements RuleEffect {
         float wait = Tools.between(MIN_WAIT, MAX_WAIT);
         float chance;
         String lastHull;
+        boolean golden;
         final List<Arrival> arrivals = new ArrayList<>();
     }
 
@@ -57,6 +58,7 @@ public final class PhasingGhost implements RuleEffect {
         if (state == null) {
             state = new State();
             state.chance = value / 100f;
+            state.golden = rule.isGolden(level);
             engine.getCustomData().put(KEY, state);
         }
         fadeIn(state, amount);
@@ -64,13 +66,13 @@ public final class PhasingGhost implements RuleEffect {
         if (state.wait > 0f) return;
         state.wait = Tools.between(MIN_WAIT, MAX_WAIT);
         if (engine.isCombatOver()) return;
-        if (!Tools.roll(state.chance)) {
+        if (!state.golden && !Tools.roll(state.chance)) {
             state.chance *= 2f;
             return;
         }
         ShipAPI ghost = spawn(engine, state);
         if (ghost == null) return;
-        state.chance *= 0.45f;
+        if (!state.golden) state.chance *= 0.45f;
         state.arrivals.add(new Arrival(ghost));
         ghost.setAlphaMult(0f);
         try {

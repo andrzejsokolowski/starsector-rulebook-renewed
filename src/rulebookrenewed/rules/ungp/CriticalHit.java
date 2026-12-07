@@ -25,18 +25,20 @@ public final class CriticalHit implements RuleEffect {
     @Override
     public void applyToShip(RuleSpec rule, ShipAPI ship, boolean enemy, int level, float value) {
         if (enemy || ship.isFighter() || ship.hasListenerOfClass(Crit.class)) return;
-        ship.addListener(new Crit(ship, RuleEffect.modId(rule), value / 100f));
+        ship.addListener(new Crit(ship, RuleEffect.modId(rule), value / 100f, rule.isGolden(level) ? 3f : 2f));
     }
 
     private static final class Crit implements DamageDealtModifier {
         private final ShipAPI ship;
         private final String id;
         private final float chance;
+        private final float mult;
 
-        Crit(ShipAPI ship, String id, float chance) {
+        Crit(ShipAPI ship, String id, float chance, float mult) {
             this.ship = ship;
             this.id = id;
             this.chance = chance;
+            this.mult = mult;
         }
 
         @Override
@@ -46,7 +48,7 @@ public final class CriticalHit implements RuleEffect {
             if (damage.getDamage() >= 100f && point != null) {
                 engine.addFloatingText(point, "Critical hit", 30f, Color.red, target, 1f, 0f);
             }
-            damage.getModifier().modifyMult(id, 2f);
+            damage.getModifier().modifyMult(id, mult);
             return id;
         }
     }

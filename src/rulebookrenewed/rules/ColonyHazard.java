@@ -16,6 +16,8 @@ public final class ColonyHazard implements RuleEffect {
     public void applyCampaign(RuleSpec rule, int level, float value) {
         String id = RuleEffect.modId(rule);
         boolean fixed = rule.isGolden(level) && !rule.hard;
+        // Harsh Worlds' golden level (1.7.0, the author's alternative): at least the value, more if the planet has it.
+        boolean floor = rule.isGolden(level) && rule.hard;
         float flat = -RuleEffect.playerSign(rule) * value / 100f;
         for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
             if (!market.isPlayerOwned()) {
@@ -25,6 +27,9 @@ public final class ColonyHazard implements RuleEffect {
             if (fixed) {
                 market.getHazard().unmodifyFlat(id);
                 flat = value / 100f - market.getHazardValue();
+            } else if (floor) {
+                market.getHazard().unmodifyFlat(id);
+                flat = Math.max(0f, value / 100f - market.getHazardValue());
             }
             market.getHazard().modifyFlat(id, flat, rule.name);
         }

@@ -16,7 +16,7 @@ import rulebookrenewed.RuleSpec;
  */
 public final class ArmsTreaty extends ConditionalMemberRule {
 
-    private static final int FREE_TYPES = 2;
+    private static final int FREE_TYPES = 2, GOLDEN_FREE_TYPES = 1;
 
     @Override
     protected float fleetFactor(RuleSpec rule, CampaignFleetAPI fleet, int level, float value) {
@@ -25,8 +25,9 @@ public final class ArmsTreaty extends ConditionalMemberRule {
             if (member.isMothballed() || BaseSkillEffectDescription.isCivilian(member)) continue;
             types.add(member.getHullSpec().getManufacturer());
         }
-        if (types.size() <= FREE_TYPES) return 0f;
-        return value * (1f - (float) FREE_TYPES / types.size());
+        int free = rule.isGolden(level) ? GOLDEN_FREE_TYPES : FREE_TYPES;
+        if (types.size() <= free) return 0f;
+        return value * (1f - (float) free / types.size());
     }
 
     @Override

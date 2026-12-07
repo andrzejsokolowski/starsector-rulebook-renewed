@@ -716,7 +716,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
                 int golden = rule.topLevel(), goldenCost = -rule.points(golden);
                 tip.addPara("Golden level (" + (goldenCost < 0 ? "costs " : "gives ") + Math.abs(goldenCost) + "): " + rule.describe(golden), GOLD, 10f);
             } else if (!goldenOpen(rule)) {
-                String goldenSource = Unlocks.sourceOf(rule.goldenUnlock);
+                String goldenSource = Unlocks.goldenSource(rule);
                 tip.addPara("Golden level: [ ? ]" + (goldenSource == null ? "" : "  Unlocked by: " + goldenSource), Misc.getGrayColor(), 10f);
             }
             RuleSpec holder = goldenHolder(rule);

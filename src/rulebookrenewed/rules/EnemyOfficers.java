@@ -27,12 +27,20 @@ public final class EnemyOfficers implements RuleEffect {
     public void prepareEnemyFleet(RuleSpec rule, CampaignFleetAPI fleet, int level, float value) {
         int change = (int) value;
         if (change <= 0) return;
+        boolean golden = rule.isGolden(level);
+        if (!rule.hard && golden) {
+            dismissOfficers(fleet);
+            return;
+        }
         for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
             PersonAPI captain = member.getCaptain();
             if (captain == null || captain.isDefault() || captain.isAICore() || captain.isPlayer()) continue;
             if (captain.getMemoryWithoutUpdate().contains(DONE_KEY)) continue;
             captain.getMemoryWithoutUpdate().set(DONE_KEY, true);
-            if (rule.hard) addSkills(captain, change);
+            if (rule.hard) {
+                addSkills(captain, change);
+                if (golden) makeElite(captain);
+            }
             else removeSkills(captain, change);
         }
     }
@@ -76,5 +84,49 @@ public final class EnemyOfficers implements RuleEffect {
             removed++;
         }
         if (removed > 0) stats.setLevel(Math.max(1, stats.getLevel() - removed));
+    }
+
+    /** Seasoned Officers' golden level (1.7.0): every combat skill of the officer is elite. */
+    private static void makeElite(PersonAPI captain) {
+        MutableCharacterStatsAPI stats = captain.getStats();
+        for (MutableCharacterStatsAPI.SkillLevelAPI skill : stats.getSkillsCopy()) {
+            if (skill.getLevel() > 0f && skill.getSkill().isCombatOfficerSkill() && !skill.getSkill().isAptitudeEffect()) {
+                stats.setSkillLevel(skill.getSkill().getId(), 2f);
+            }
+        }
+    }
+
+    /**
+     * Raw Officers' golden level (1.7.0, the author's alternative): the fleet's officers leave it. Its commander,
+     * AI cores and important people (story characters) stay, without any skill, fleet skills included.
+     */
+    private static void dismissOfficers(CampaignFleetAPI fleet) {
+        PersonAPI commander = fleet.getCommander();
+        for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
+            PersonAPI captain = member.getCaptain();
+            if (captain == null || captain.isDefault() || captain.isPlayer()) continue;
+            if (captain.getMemoryWithoutUpdate().contains(DONE_KEY)) continue;
+            captain.getMemoryWithoutUpdate().set(DONE_KEY, true);
+            boolean stays = captain == commander || captain.isAICore()
+                    || Global.getSector().getImportantPeople().getPerson(captain.getId()) != null;
+            if (stays) {
+                clearSkills(captain);
+            } else {
+                member.setCaptain(null);
+                fleet.getFleetData().removeOfficer(captain);
+            }
+        }
+        if (commander != null && !commander.isPlayer() && !commander.getMemoryWithoutUpdate().contains(DONE_KEY)) {
+            commander.getMemoryWithoutUpdate().set(DONE_KEY, true);
+            clearSkills(commander);
+        }
+    }
+
+    private static void clearSkills(PersonAPI person) {
+        MutableCharacterStatsAPI stats = person.getStats();
+        for (MutableCharacterStatsAPI.SkillLevelAPI skill : stats.getSkillsCopy()) {
+            if (skill.getLevel() > 0f && !skill.getSkill().isAptitudeEffect()) stats.setSkillLevel(skill.getSkill().getId(), 0f);
+        }
+        stats.setLevel(1);
     }
 }

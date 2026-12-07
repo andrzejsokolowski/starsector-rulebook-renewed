@@ -19,28 +19,30 @@ import rulebookrenewed.rules.RuleEffect;
  */
 public final class Dogfighting implements RuleEffect {
 
-    private static final float MAX_BASE_RANGE = 500f;
+    private static final float MAX_BASE_RANGE = 500f, GOLDEN_MAX_BASE_RANGE = 750f;
 
     @Override
     public void applyToShip(RuleSpec rule, ShipAPI ship, boolean enemy, int level, float value) {
         if (enemy || ship.isAlly() || ship.hasListenerOfClass(ShortRange.class)) return;
-        ship.addListener(new ShortRange(RuleEffect.modId(rule), value));
+        ship.addListener(new ShortRange(RuleEffect.modId(rule), value, rule.isGolden(level) ? GOLDEN_MAX_BASE_RANGE : MAX_BASE_RANGE));
     }
 
     private static final class ShortRange implements DamageDealtModifier {
         private final String id;
         private final float percent;
+        private final float maxRange;
 
-        ShortRange(String id, float percent) {
+        ShortRange(String id, float percent, float maxRange) {
             this.id = id;
             this.percent = percent;
+            this.maxRange = maxRange;
         }
 
         @Override
         public String modifyDamageDealt(Object param, CombatEntityAPI target, DamageAPI damage, Vector2f point, boolean shieldHit) {
             if (!(param instanceof DamagingProjectileAPI)) return null;
             WeaponAPI weapon = ((DamagingProjectileAPI) param).getWeapon();
-            if (weapon == null || weapon.getSpec() == null || weapon.getSpec().getMaxRange() > MAX_BASE_RANGE) return null;
+            if (weapon == null || weapon.getSpec() == null || weapon.getSpec().getMaxRange() > maxRange) return null;
             damage.getModifier().modifyMult(id, 1f + percent / 100f);
             return id;
         }

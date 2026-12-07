@@ -19,6 +19,11 @@ public final class SameOldStory implements RuleEffect {
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
+        if (rule.isGolden(level)) {
+            // Golden level (1.7.0, the author's alternative): no bonus experience at all, ever.
+            Global.getSector().getPlayerStats().setBonusXp(0L);
+            return;
+        }
         Map<String, Object> data = Global.getSector().getPersistentData();
         CampaignClockAPI clock = Global.getSector().getClock();
         Object last = data.get(LAST_KEY);
@@ -43,5 +48,12 @@ public final class SameOldStory implements RuleEffect {
     @Override
     public void unapplyCampaign(RuleSpec rule) {
         if (RuleEffect.isOff(rule)) Global.getSector().getPersistentData().remove(LAST_KEY);
+    }
+
+    @Override
+    public void advanceCampaign(RuleSpec rule, float amount, int level, float value) {
+        if (!rule.isGolden(level)) return;
+        MutableCharacterStatsAPI stats = Global.getSector().getPlayerStats();
+        if (stats != null && stats.getBonusXp() > 0L) stats.setBonusXp(0L);
     }
 }

@@ -33,6 +33,7 @@ public final class Celebrity implements RuleEffect {
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
         sync(true);
+        everyoneSees(rule, level);
     }
 
     @Override
@@ -41,10 +42,13 @@ public final class Celebrity implements RuleEffect {
         if (sinceCheck < CHECK_SECONDS) return;
         sinceCheck = 0f;
         sync(true);
+        everyoneSees(rule, level);
     }
 
     @Override
     public void unapplyCampaign(RuleSpec rule) {
+        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
+        if (player != null) player.getStats().getDetectedRangeMod().unmodify(RuleEffect.modId(rule));
         if (!Global.getSector().getPersistentData().containsKey(TAGGED_KEY)) return;
         sync(false);
         Global.getSector().getPersistentData().remove(TAGGED_KEY);
@@ -101,4 +105,18 @@ public final class Celebrity implements RuleEffect {
         }
         return variant;
     }
+
+    /**
+     * Golden level (1.7.0): in a star system the fleet can be seen from any distance, so every fleet there,
+     * hostile ones included, knows where it is. Hyperspace is not a system: no change there.
+     */
+    private static void everyoneSees(RuleSpec rule, int level) {
+        CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
+        if (fleet == null) return;
+        String id = RuleEffect.modId(rule);
+        if (rule.isGolden(level) && !fleet.isInHyperspace()) fleet.getStats().getDetectedRangeMod().modifyFlat(id, SEEN_FROM, rule.name);
+        else fleet.getStats().getDetectedRangeMod().unmodify(id);
+    }
+
+    private static final float SEEN_FROM = 100000f;
 }

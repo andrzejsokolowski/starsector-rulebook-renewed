@@ -33,7 +33,7 @@ public final class WeepingFungus extends ConditionalMemberRule {
             if (fleet.getCurrBurnLevel() > BURN) {
                 float before = days;
                 days += Global.getSector().getClock().convertToDays(amount);
-                if (before < DAYS && days >= DAYS) fleet.addFloatingText(rule.name, Misc.getPositiveHighlightColor(), 1f);
+                if (before < DAYS && days >= DAYS && !rule.isGolden(level)) fleet.addFloatingText(rule.name, Misc.getPositiveHighlightColor(), 1f);
             } else {
                 days = 0f;
             }
@@ -50,6 +50,8 @@ public final class WeepingFungus extends ConditionalMemberRule {
 
     @Override
     protected float fleetFactor(RuleSpec rule, CampaignFleetAPI fleet, int level, float value) {
+        // Golden level (1.7.0, the author's alternative): at burn 15 or more, no wait, no maintenance at all.
+        if (rule.isGolden(level)) return fleet.getCurrBurnLevel() >= BURN ? value : 0f;
         Object stored = Global.getSector().getPersistentData().get(DAYS_KEY);
         return stored instanceof Float && (Float) stored >= DAYS ? value : 0f;
     }
@@ -57,6 +59,6 @@ public final class WeepingFungus extends ConditionalMemberRule {
     @Override
     protected void modify(FleetMemberAPI member, String id, float strength, RuleSpec rule) {
         MutableShipStatsAPI stats = member.getStats();
-        stats.getSuppliesPerMonth().modifyMult(id, Math.max(0.05f, 1f - strength / 100f), rule.name);
+        stats.getSuppliesPerMonth().modifyMult(id, Scale.cut(strength), rule.name);
     }
 }

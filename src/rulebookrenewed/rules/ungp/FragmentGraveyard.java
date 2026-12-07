@@ -13,11 +13,11 @@ import rulebookrenewed.rules.RuleEffect;
  */
 public final class FragmentGraveyard implements RuleEffect {
 
-    private static final float BREAK_PERCENT = 100f;
+    private static final float BREAK_PERCENT = 100f, GOLDEN_BREAK_PERCENT = 300f;
 
     @Override
     public void applyToShip(RuleSpec rule, ShipAPI ship, boolean enemy, int level, float value) {
-        ship.getMutableStats().getBreakProb().modifyPercent(RuleEffect.modId(rule), BREAK_PERCENT);
+        ship.getMutableStats().getBreakProb().modifyPercent(RuleEffect.modId(rule), rule.isGolden(level) ? GOLDEN_BREAK_PERCENT : BREAK_PERCENT);
     }
 
     @Override
