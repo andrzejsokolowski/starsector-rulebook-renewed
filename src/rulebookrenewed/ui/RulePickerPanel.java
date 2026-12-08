@@ -186,11 +186,16 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         return Balance.left(cat, levels, activeCheatPoints());
     }
 
-    /** Another rule of this rule's category picked at its golden level, or null. */
-    private RuleSpec goldenHolder(RuleSpec rule) {
-        if (cheatOn && cheatNoGoldenLimit) return null;
-        for (RuleSpec other : working.keySet()) if (RuleManager.takesGoldenSlot(rule, other, levels)) return other;
-        return null;
+    /** The other rules of this rule's category picked at their golden level. */
+    private List<RuleSpec> goldenHolders(RuleSpec rule) {
+        List<RuleSpec> out = new ArrayList<>();
+        for (RuleSpec other : working.keySet()) if (RuleManager.takesGoldenSlot(rule, other, levels)) out.add(other);
+        return out;
+    }
+
+    /** True when the category has no free golden slot left for this rule (never with "No golden limit"). */
+    private boolean goldenFull(RuleSpec rule) {
+        return !(cheatOn && cheatNoGoldenLimit) && goldenHolders(rule).size() >= RuleManager.GOLDEN_SLOTS;
     }
 
     /** Whether the golden level can be picked here: earned, opened by cheat mode, or already picked. */
@@ -403,7 +408,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             if (level == null || level <= 0 || !unlocked(rule)) continue;
             if (blocker(rule) != null) continue;
             int capped = Math.min(level, maxLevel(rule));
-            if (rule.isGolden(capped) && goldenHolder(rule) != null) capped = rule.levels;
+            if (rule.isGolden(capped) && goldenFull(rule)) capped = rule.levels;
             working.put(rule, capped);
         }
         tracked = null;
@@ -432,8 +437,13 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         for (RuleSpec rule : RuleCatalog.all()) {
             if (rule.section.equals(cat)) (rule.hard ? negative : positive).add(rule);
         }
-        // Golden rules first, then the dearest: the highest cost among positive rules, the most points given among negative ones.
-        java.util.Comparator<RuleSpec> byCost = (a, b) -> Integer.compare(Math.abs(b.points(b.levels)), Math.abs(a.points(a.levels)));
+        // The dearest first: the highest cost among positive rules, the most points given among negative ones (top normal
+        // level), then the golden level's points, then the name (1.8.0, author, 2026-12-08: "Hardest rules go first in the
+        // negatives, and the most expensive positives also go first").
+        java.util.Comparator<RuleSpec> byCost = java.util.Comparator
+                .comparingInt((RuleSpec r) -> -Math.abs(r.points(r.levels)))
+                .thenComparingInt(r -> -Math.abs(r.points(r.topLevel())))
+                .thenComparing(r -> r.name);
         positive.sort(byCost);
         negative.sort(byCost);
 
@@ -535,6 +545,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     // ---- state ----
 
     private void refresh() {
+        keepPermanent();
         int total = 0;
         for (RuleTile tile : tiles) {
             RuleSpec rule = tile.rule;
@@ -710,6 +721,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
 
         RuleSpec blocked = blocker(rule);
         if (blocked != null) tip.addPara("Conflict with " + blocked.name, Misc.getNegativeHighlightColor(), 10f);
+        if (rule.isPermanent()) tip.addPara(RuleState.level(rule) > 0 ? "Kept for the whole game: it cannot be lowered or switched off."
+                : "Once confirmed, it stays for the whole game.", Misc.getHighlightColor(), 10f);
         if (rule.hasGolden()) {
             // The golden level: shown once it is open, otherwise only what opens it.
             if (goldenOpen(rule) && !rule.isGolden(shown)) {
@@ -719,8 +732,12 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
                 String goldenSource = Unlocks.goldenSource(rule);
                 tip.addPara("Golden level: [ ? ]" + (goldenSource == null ? "" : "  Unlocked by: " + goldenSource), Misc.getGrayColor(), 10f);
             }
-            RuleSpec holder = goldenHolder(rule);
-            if (holder != null && goldenOpen(rule)) tip.addPara("Only one golden level in " + rule.section + ". Picked: " + holder.name, Misc.getNegativeHighlightColor(), 4f);
+            if (goldenFull(rule) && goldenOpen(rule) && !rule.isGolden(level(rule))) {
+                StringBuilder names = new StringBuilder();
+                for (RuleSpec holder : goldenHolders(rule)) names.append(names.length() == 0 ? "" : ", ").append(holder.name);
+                tip.addPara("Only " + RuleManager.GOLDEN_SLOTS + " golden levels in " + rule.section + ". Picked: " + names
+                        + ". Picking this one drops the first.", Misc.getNegativeHighlightColor(), 4f);
+            }
         }
         if (source != null) tip.addPara("Unlocked by: " + source, Misc.getGrayColor(), 10f);
         sub.addUIElement(tip);
@@ -733,10 +750,9 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         if (next <= 0) working.remove(rule);
         else {
             if (rule.isGolden(next) && !(cheatOn && cheatNoGoldenLimit)) {
-                // One golden level per category: another one drops to its top normal level.
-                for (RuleSpec other : new ArrayList<>(working.keySet())) {
-                    if (RuleManager.takesGoldenSlot(rule, other, levels)) working.put(other, other.levels);
-                }
+                // GOLDEN_SLOTS golden levels per category: past that, the first one drops to its top normal level.
+                List<RuleSpec> holders = goldenHolders(rule);
+                for (int i = 0; i <= holders.size() - RuleManager.GOLDEN_SLOTS; i++) working.put(holders.get(i), holders.get(i).levels);
             }
             working.put(rule, next);
             for (RuleSpec other : new ArrayList<>(working.keySet())) if (RuleManager.excludes(rule, other)) working.remove(other);
@@ -816,7 +832,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         cheatToggle.setOn(cheatOn);
         if (!cheatOn) {
             dropUnearned();
-            keepOneGoldenPerCategory();
+            keepGoldenLimit();
         }
         showTab(tab);
         refresh();
@@ -833,19 +849,20 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     }
 
     /**
-     * Back to one golden level per category once "No golden limit" stops counting: the one that was golden
-     * before the picker opened stays, else the first in the book; the others drop to their top normal level.
+     * Back to GOLDEN_SLOTS golden levels per category once "No golden limit" stops counting: the ones that were
+     * golden before the picker opened stay first, then the first in the book; the others drop to their top level.
      */
-    private void keepOneGoldenPerCategory() {
-        Map<String, RuleSpec> kept = new HashMap<>();
+    private void keepGoldenLimit() {
+        Map<String, Set<RuleSpec>> kept = new HashMap<>();
         for (int pass = 0; pass < 2; pass++) {
             for (RuleSpec rule : RuleCatalog.all()) {
                 if (!rule.isGolden(level(rule))) continue;
                 boolean before = rule.isGolden(RuleState.level(rule));
                 if (pass == 0 && !before) continue;
-                RuleSpec holder = kept.get(rule.section);
-                if (holder == null) kept.put(rule.section, rule);
-                else if (holder != rule) working.put(rule, rule.levels);
+                Set<RuleSpec> holders = kept.computeIfAbsent(rule.section, k -> new HashSet<>());
+                if (holders.contains(rule)) continue;
+                if (holders.size() < RuleManager.GOLDEN_SLOTS) holders.add(rule);
+                else working.put(rule, rule.levels);
             }
         }
     }
@@ -878,7 +895,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             case "cheat_golden":
                 cheatNoGoldenLimit = !cheatNoGoldenLimit;
                 goldenLimitBtn.setChecked(cheatNoGoldenLimit);
-                if (!cheatNoGoldenLimit) keepOneGoldenPerCategory();
+                if (!cheatNoGoldenLimit) keepGoldenLimit();
                 refresh();
                 break;
             case "preset_save":
@@ -1014,5 +1031,18 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         GL11.glVertex2f(pos.getX(), pos.getY());
         GL11.glEnd();
         GL11.glPopAttrib();
+    }
+
+    /**
+     * One-time rules (RuleSpec.isPermanent, 1.8.0): back up to their confirmed level after any change in the picker
+     * (a click, a cleared grid, a preset, a challenge's "Enable required rules").
+     */
+    private void keepPermanent() {
+        for (RuleSpec rule : RuleCatalog.all()) {
+            int confirmed = RuleState.level(rule);
+            if (!rule.isPermanent() || confirmed <= 0 || level(rule) >= confirmed) continue;
+            working.put(rule, confirmed);
+            for (RuleSpec other : new ArrayList<>(working.keySet())) if (RuleManager.excludes(rule, other)) working.remove(other);
+        }
     }
 }

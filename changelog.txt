@@ -1,3 +1,15 @@
+Version 1.8.0 (2026-12-08)
+- Each category now takes two golden levels instead of one. Cheat mode's No golden limit still lifts the limit.
+- Rules are sorted by points: the hardest negative rules and the most expensive positive rules come first in every grid.
+- One-time rules (Peerless, Omega Shard, Super Sol, Tachyon Labour, Full of Company, Delayed Potential, Birthday Present) cannot be lowered or switched off after you confirm them, and random rule effects never pick them.
+- Booming Trade and Skimming Clerks now change the colony income of the month's income report, so they also work with AoTD - Theory of Toolbox. The difference shows as its own line under Colonies.
+- New Exploration rules for raids and marines, each with a golden level: Paper Soldiers and Shock Troops (raid strength), Slim Pickings and Plunderers (commodities and credits from raids), Meat Grinder and Body Armor (marines lost in raids), Rookie Marines and Drill Sergeant (marine experience from raids), Hazard Pay and Volunteer Corps (marine wages).
+- Mentor's Legacy golden level: your officers can have 2 more elite skills (instead of picking any combat skill).
+- Busy Lanes golden level: accessibility of your colonies +100%, and it never falls below 100%. Harsh Worlds golden level: hazard rating +100%, and it is always at least 200%.
+- Loyal Hands and Veteran Crews golden levels add +500% maximum combat readiness, so a penalty can no longer pull it below 100%.
+- Charter of Governors golden level: every administrator who is not an AI core gets every administrator skill of every installed mod, without AI-only skills and without repeats.
+- No two golden levels open with the same achievement any more. Many open with an achievement of another installed mod, with a base game achievement when that mod is missing. Gravity Disruptor opens by beating an Omega fleet, Tachyon Labour by finishing Nexerelin's Remnant storyline.
+
 Version 1.7.0 (2026-12-07)
 - 135 more rules have a golden level, from the golden level review: 181 of the 188 rules have one now. The README and the Rule Book show each one with its cost and what opens it.
 - Golden levels with a condition or a narrower target have bigger numbers than the plain ones of the same kind, so none is just a weaker copy of another (Last Stand doubles damage, your flagship gets +75%, all your weapons +50%).

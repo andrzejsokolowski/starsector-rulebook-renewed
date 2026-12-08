@@ -12,6 +12,8 @@ import rulebookrenewed.RuleSpec;
 public final class LoyalHands extends CrewPay {
 
     private static final float NO_PAY = 100f, READINESS_LOST = 0.1f;
+    /** Golden level: +500% maximum combat readiness, so even a big penalty leaves it at the game's 100% cap (1.8.0, author). */
+    static final float ALWAYS_FULL = 5f;
 
     @Override
     protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
@@ -30,6 +32,6 @@ public final class LoyalHands extends CrewPay {
         MutableShipStatsAPI stats = member.getStats();
         super.modify(stats, id, NO_PAY, RuleEffect.playerSign(rule), rule.name);
         // The game caps combat readiness at 100%, so a full point lifts every ship to the cap.
-        stats.getMaxCombatReadiness().modifyFlat(id, 1f, rule.name);
+        stats.getMaxCombatReadiness().modifyFlat(id, ALWAYS_FULL, rule.name);
     }
 }

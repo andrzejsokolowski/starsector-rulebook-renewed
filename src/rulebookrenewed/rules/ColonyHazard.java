@@ -28,8 +28,10 @@ public final class ColonyHazard implements RuleEffect {
                 market.getHazard().unmodifyFlat(id);
                 flat = value / 100f - market.getHazardValue();
             } else if (floor) {
+                // Since 1.8.0 level III's rise too, then at least the value (the same pattern as Busy Lanes).
                 market.getHazard().unmodifyFlat(id);
-                flat = Math.max(0f, value / 100f - market.getHazardValue());
+                float now = market.getHazardValue();
+                flat = Math.max(now + rule.value(rule.levels) / 100f, value / 100f) - now;
             }
             market.getHazard().modifyFlat(id, flat, rule.name);
         }

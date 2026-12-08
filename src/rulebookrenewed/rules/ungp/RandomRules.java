@@ -24,7 +24,7 @@ final class RandomRules {
 
     /** True for a rule that is off, open to the player and not on the list above. */
     static boolean canRoll(RuleSpec rule) {
-        return RuleState.level(rule) == 0 && !NEVER.contains(rule.id) && Unlocks.isUnlocked(rule);
+        return RuleState.level(rule) == 0 && !NEVER.contains(rule.id) && !rule.isPermanent() && Unlocks.isUnlocked(rule);
     }
 
     /** True when the rule's mirror or a rule it conflicts with is on: switching it on would switch that one off. */

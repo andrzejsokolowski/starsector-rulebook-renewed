@@ -30,7 +30,7 @@ public final class EntropiusMind implements RuleEffect {
         if (Tools.daysSince(SINCE_KEY) < DAYS) return;
         Tools.restart(SINCE_KEY);
         for (RuleSpec other : RuleCatalog.all()) {
-            if (other != rule && RuleState.level(other) > 0) RuleManager.setLevel(other, 0);
+            if (other != rule && !other.isPermanent() && RuleState.level(other) > 0) RuleManager.setLevel(other, 0);
         }
         List<RuleSpec> pool = new ArrayList<>();
         for (RuleSpec other : RuleCatalog.all()) {

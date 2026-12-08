@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Volunteer Corps (rbr_volunteer_corps), 1.8.0 raid and marine rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<ellipse cx="58" cy="96" rx="38" ry="14" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<ellipse cx="58" cy="80" rx="38" ry="14" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<circle cx="58" cy="46" r="28" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
+<path d="M68 36 Q58 28 50 36 Q44 46 50 56 Q58 64 68 56" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Rookie Marines (rbr_rookie_marines), 1.8.0 raid and marine rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<path d="M20 52 L62 30 L104 52 L104 66 L62 44 L20 66 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M20 76 L62 54 L104 76 L104 90 L62 68 L20 90 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M20 100 L62 78 L104 100 L104 114 L62 92 L20 114 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+</svg>

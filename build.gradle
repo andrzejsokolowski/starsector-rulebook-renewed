@@ -189,7 +189,7 @@ tasks.register('checkReleaseFiles') {
         def rulesFile = file('data/config/rulebook/rules.csv')
         def lines = rulesFile.readLines('UTF-8')
         def header = lines[0].split(',', -1) as List
-        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'retired'].each {
+        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'permanent', 'retired'].each {
             if (!header.contains(it)) problems << "rules.csv has no ${it} column"
         }
         def parseCsv = { String line ->
@@ -319,13 +319,16 @@ tasks.register('checkReleaseFiles') {
             }
             if (challengeHeader.contains('deadlineDays')) problems << "challenges.csv: challenges have no time limit (Andrzej, 2026-11-12); drop deadlineDays"
             def opens = "challenge:${row.id}".toString()
-            if (!ruleUnlocks.values().contains(opens) && !ruleGoldenUnlocks.values().contains(opens)) problems << "challenges.csv ${row.id}: no rule or golden level unlocks from it"
+            if (!ruleUnlocks.values().contains(opens) && !ruleGoldenUnlocks.values().any { it.split(/\|/).contains(opens) }) problems << "challenges.csv ${row.id}: no rule or golden level unlocks from it"
         }
         // Golden levels open like rules do; a challenge's required rules are always at their normal top level.
-        ruleGoldenUnlocks.each { id, unlock ->
-            if (unlock.startsWith('challenge:') && !(unlock.substring(10) in challengeIds)) problems << "rules.csv ${id}: unknown challenge ${unlock} for the golden level"
-            else if (unlock.startsWith('achievement:') && !(unlock.substring(12) in baseAchievementIds)) problems << "rules.csv ${id}: Achievements - Renewed has no ${unlock.substring(12)} (golden level)"
-            else if (!unlock.startsWith('achievement:') && !unlock.startsWith('challenge:')) problems << "rules.csv ${id}: goldenUnlock must be achievement:<id> or challenge:<id>"
+        // Since 1.8.0 a golden unlock lists options with | between them: the first one Achievements - Renewed has counts.
+        ruleGoldenUnlocks.each { id, options ->
+            options.split(/\|/).each { unlock ->
+                if (unlock.startsWith('challenge:') && !(unlock.substring(10) in challengeIds)) problems << "rules.csv ${id}: unknown challenge ${unlock} for the golden level"
+                else if (unlock.startsWith('achievement:') && !(unlock.substring(12) in baseAchievementIds)) problems << "rules.csv ${id}: Achievements - Renewed has no ${unlock.substring(12)} (golden level)"
+                else if (!unlock.startsWith('achievement:') && !unlock.startsWith('challenge:')) problems << "rules.csv ${id}: goldenUnlock options must be achievement:<id> or challenge:<id>"
+            }
         }
         // conflicts: rules that cannot be on together although they are not mirrors (Rescue Tugs and Ironman).
         ruleConflicts.each { id, others ->

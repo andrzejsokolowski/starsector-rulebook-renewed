@@ -35,7 +35,7 @@ public final class PlayerMaxCR extends MemberStatRule {
             super.applyToMember(rule, member, level, value);
             return;
         }
-        member.getStats().getMaxCombatReadiness().modifyFlat(RuleEffect.modId(rule), 1f, rule.name);
+        member.getStats().getMaxCombatReadiness().modifyFlat(RuleEffect.modId(rule), LoyalHands.ALWAYS_FULL, rule.name);
     }
 
     @Override

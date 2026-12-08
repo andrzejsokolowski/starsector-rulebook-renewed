@@ -18,8 +18,7 @@ import rulebookrenewed.RuleSpec;
  * Helpful, unlocked by growing a colony to size 6: the player can employ more administrators.
  *
  * Golden level (1.7.0, the author's alternative): any number of administrators (the value, 100), and every
- * administrator who is not an AI core has every administrator skill (skills marked as administrator skills,
- * not deprecated, not for AI cores or NPCs only: Industrial Planning in the base game). The skills given are
+ * administrator who is not an AI core has every administrator skill of every installed mod (adminSkills). The skills given are
  * kept in the save ("person id|skill id") and taken back when the rule is below its golden level or off.
  */
 public final class CharterOfGovernors extends CharacterStatRule {
@@ -98,14 +97,36 @@ public final class CharterOfGovernors extends CharacterStatRule {
         return out;
     }
 
-    private static List<String> adminSkills() {
+    /**
+     * Every administrator skill the game knows, from every mod (1.8.0, author, 2026-12-08: "there are way more in the
+     * modiverse and I want them all [...] I don't want repeats as well as AI-only skills like hypercognition"). Most
+     * modded ones are marked npc_only, which only keeps them out of the player's own skill tree, so they count.
+     * Left out: AI-core-only, deprecated and marker skills, and repeats: the same name, or another mod's copy of
+     * Planetary Operations, Space Operations or Fleet Logistics (first in id order wins).
+     */
+    static List<String> adminSkills() {
+        List<String> ids = new ArrayList<>(Global.getSettings().getSkillIds());
+        java.util.Collections.sort(ids);
+        java.util.Set<String> seen = new java.util.HashSet<>();
         List<String> out = new ArrayList<>();
-        for (String id : Global.getSettings().getSkillIds()) {
+        for (String id : ids) {
             SkillSpecAPI spec = Global.getSettings().getSkillSpec(id);
             if (spec == null || !spec.isAdminSkill()) continue;
-            if (spec.hasTag("deprecated") || spec.hasTag("ai_core_only") || spec.hasTag("npc_only")) continue;
+            if (spec.hasTag("ai_core_only") || spec.hasTag("deprecated")) continue;
+            boolean marker = false;
+            for (String tag : spec.getTags()) if (tag != null && tag.contains("marker")) marker = true;
+            if (marker) continue;
+            if (!seen.add(repeatKey(id, spec.getName()))) continue;
             out.add(id);
         }
         return out;
+    }
+
+    private static final String[] SAME_SKILL = {"planetary_operations", "space_operations", "fleet_logistics"};
+
+    private static String repeatKey(String id, String name) {
+        String lower = id.toLowerCase();
+        for (String same : SAME_SKILL) if (lower.endsWith(same)) return same;
+        return name == null ? lower : name.trim().toLowerCase();
     }
 }

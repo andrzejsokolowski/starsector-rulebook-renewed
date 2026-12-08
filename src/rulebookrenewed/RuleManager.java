@@ -29,13 +29,15 @@ public final class RuleManager {
     }
 
     /**
-     * Golden levels (1.5.0): one rule per category at its golden level, positive or negative, as in
-     * Unofficial New Game Plus. True when b is another rule of a's category that is at its golden level
-     * in these levels.
+     * Golden levels: GOLDEN_SLOTS rules per category at their golden level, positive or negative (1.5.0 one, as in
+     * Unofficial New Game Plus; since 1.8.0 two, author, 2026-12-08: "make it possible to have 2 golden rules on per
+     * category by default"). True when b is another rule of a's category that is at its golden level in these levels.
      */
     public static boolean takesGoldenSlot(RuleSpec a, RuleSpec b, Challenges.Levels levels) {
         return b != a && b.section.equals(a.section) && b.isGolden(levels.level(b));
     }
+
+    public static final int GOLDEN_SLOTS = 2;
 
     /** True when the two rules can never be on together: mirrors, or named in the conflicts column. */
     public static boolean excludes(RuleSpec a, RuleSpec b) {
@@ -63,8 +65,8 @@ public final class RuleManager {
     /**
      * The picker's one entry point: sets a level (0 = off) and applies it at once. A rule and its mirror, or
      * a rule it conflicts with, cannot both be on, so switching one on switches the other off; a golden level
-     * lowers another golden level of the same category to its top normal level, unless cheat mode's "No
-     * golden limit" is on.
+     * past the category's GOLDEN_SLOTS lowers another golden level of the same category to its top normal level,
+     * unless cheat mode's "No golden limit" is on.
      */
     public static void setLevel(RuleSpec rule, int level) {
         int old = RuleState.level(rule);
@@ -72,8 +74,11 @@ public final class RuleManager {
         // The golden level needs its unlock, unless the rule is already there.
         if (rule.isGolden(level) && old < level && !Unlocks.isGoldenUnlocked(rule)) level = rule.levels;
         if (rule.isGolden(level) && !RuleState.noGoldenLimit()) {
+            // Room for this one: the other golden levels of the category past GOLDEN_SLOTS - 1 drop to their top level.
+            int kept = 0;
             for (RuleSpec other : RuleCatalog.all()) {
-                if (takesGoldenSlot(rule, other, Challenges.LIVE)) setLevel(other, other.levels);
+                if (!takesGoldenSlot(rule, other, Challenges.LIVE)) continue;
+                if (++kept >= GOLDEN_SLOTS) setLevel(other, other.levels);
             }
         }
         if (level > 0) {

@@ -3,13 +3,13 @@
 These instructions apply to this repository, including when it is opened without the parent mod workspace.
 The workspace `AGENTS.md` one folder up still governs releases, packaging, Git identity and communication.
 
-## Notion
+## Venolio
 
-Tasks, history and test lists: the **Rule Book - Renewed board** in Andrzej's Notion, under **Starsector mods**
-(`collection://f990341a-1237-40df-94d1-81f721238d4c`). Ticket ids start with RBR. Read the board with
-`notion-query-data-sources` mode `view` on `view://41320ca7-5d20-81cc-887f-000cc352a0bd`. Design decisions:
-the page "Rule Book - Renewed: design" (`41320ca75d2081c0ba48d8f8e3dc4b50`) in Claude Information. Update the
-board during the work, not only at release time.
+Tasks, history and test lists: the **Rule Book - Renewed board** in the author's Venolio app (space Local files,
+page Starsector mods), database `d51a5fd3-d214-47fa-8d64-f8342f5c6f86`. Ticket ids start with RBR. Notion is no
+longer used (since 2026-12-08); the workspace `AGENTS.md` one folder up says how to use the Venolio tools.
+Design decisions: the record "Rule Book - Renewed: design" in Claude Information. Update the board during the
+work, not only at release time.
 
 ## Other mods' work
 
@@ -66,6 +66,9 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   2026-12-07; `RuleManager.takesGoldenSlot`). A positive golden level costs what the top level costs (the build
   checks it); a negative one gives much more, as the incentive (Thin Plating: no armor, 20). The golden level
   is outside the step checks. A challenge's required rules are always at their normal top level.
+  Since 1.8.0 each category takes TWO golden levels ("make it possible to have 2 golden rules on per category
+  by default", author, 2026-12-08): `RuleManager.GOLDEN_SLOTS`; picking a third lowers another golden level of
+  that category to its top normal level.
 - Golden levels for almost every rule (1.7.0, RBR-32): 181 of 188 rules, from the author's review page (one
   choice per rule: accept, alternative text, none; Blight, Bustling Fungus, Idle Cores, Phase Ghosts, Short Fuses,
   Slow Hangars and Make an Exception have none). A golden level of a percent stat rule is about twice its top
@@ -82,6 +85,22 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   into that mod"). When the installed Achievements - Renewed lacks the achievement, the golden level opens with
   the rule's own unlock (`Unlocks.goldenFallsBack`, "If it's not available, unlock by default, or leave the
   default unlock criteria").
+- Golden unlocks (1.8.0): `goldenUnlock` may list options, `achievement:a|achievement:b`; the first one the
+  installed Achievements - Renewed has counts (`Unlocks.goldenUnlockInUse`), so a golden level opens with an
+  achievement of another installed mod and falls back to a base game one. No two rules share their first option,
+  and none uses a rule's own unlock ("I really don't want repeat unlocks", author, 2026-12-08; the fallbacks may
+  repeat). Pick thematic ones: beating an Omega fleet opens Gravity Disruptor (temporal shell), Nexerelin's
+  Remnant storyline opens Tachyon Labour. The build checks every option.
+- Golden texts say exactly what the author asked, never a narrower version (author, 2026-12-08: "dont twist the
+  meanings"): Busy Lanes golden is +100% accessibility AND never below 100%, not only the floor; Harsh Worlds
+  the same way. Loyal Hands and Veteran Crews golden add +500% maximum combat readiness so no penalty can pull it
+  under the game's 100% cap ("Add 500% instead. The game caps at a 100 anyway").
+- `permanent` = true marks a one-time rule (it gives something once: Peerless, Omega Shard, Super Sol, Tachyon
+  Labour, Full of Company, Delayed Potential, Birthday Present). After Confirm it can never be lowered or switched
+  off (`RulePickerPanel.keepPermanent`, author, 2026-12-08); random rule effects never pick one.
+- Order (1.8.0): the picker and the README sort each grid by top points, then golden points: the hardest
+  negative rules and the most expensive positive rules first ("sort all the rules again by point cost", author,
+  2026-12-08). The `order` column follows the same order.
 - `conflicts` names rules that can never be on with this one although they are not mirrors (Rescue Tugs and
   Ironman, Shadow Fleet and Celebrity; "make exclusions ... so they don't correlate", author, 2026-12-07).
   `RuleCatalog` makes the list symmetric; `RuleManager.excludes` covers mirrors and conflicts.
@@ -165,6 +184,16 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   since 1.7.0 `SettingScale` keeps one multiplier per rule and key and multiplies them, so two rules on one key
   add up: Work Harder's golden level pays crew like marines on top of Greedy Crews).
   Lucky Streak's golden level sets the save flag `gd_freePlay` that Gambling Den 1.8.0 reads (no tokens).
+  Booming Trade and Skimming Clerks (`ColonyIncome`, 1.8.0) do not touch markets: AoTD - Theory of Toolbox
+  counts colony income by exports, past the income multiplier ("multiply the end-of-month earnings", author,
+  2026-12-08). After the game pays the month (`CoreScript.reportEconomyMonthEnd` rolls the report over and
+  stamps it), the rule sees the new stamp on its next refresh, takes the colonies' gross income from that
+  report, pays or takes the percent and adds its own line under Colonies. A debt is paid off first; a cut the
+  player cannot pay becomes debt. 1.7.0's market income modifiers are removed from old saves once.
+  Raid and marine rules (1.8.0): `RaidStrength` (`Stats.PLANETARY_OPERATIONS_MOD`), `RaidCasualties`
+  (`PLANETARY_OPERATIONS_CASUALTIES_MULT`), `RaidLoot` (scales the commodities and credits of a raid in
+  `ColonyPlayerHostileActListener.reportRaidForValuablesFinishedBeforeCargoShown`, before the loot screen),
+  `MarineXp` (`PlayerFleetPersonnelTracker.XP_PER_RAID_MULT`), `MarinePay` (the `marineSalary` setting).
   `Scale.by` does the percent push: a rise is a percent bonus, a cut is a multiplier with a 0.05 floor.
   More hooks: `advanceCombat` (every unpaused frame of a campaign battle: Doomslayer, Last Stand),
   `processCombatInput` (the same frame's input events), `advanceCampaign` (every unpaused campaign frame),

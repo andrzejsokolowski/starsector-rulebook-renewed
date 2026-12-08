@@ -116,6 +116,7 @@ public final class RuleCatalog {
                 // A rule from another mod with a category the picker has no tab for goes to Exploration.
                 Balance.CATEGORIES.contains(section) ? section : Balance.legacyCategory(section), (RuleEffect) effect);
         for (String other : str(row, "conflicts").split("[|]")) if (!other.trim().isEmpty()) spec.conflicts.add(other.trim());
+        spec.permanent = str(row, "permanent").equalsIgnoreCase("true");
         return spec;
     }
 

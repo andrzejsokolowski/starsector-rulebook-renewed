@@ -33,7 +33,7 @@ public final class RuleSpec {
     /** The effect text; `||` separates a text per level (the last one serves the levels after it). */
     public final String description;
     private final String[] descriptions;
-    /** What opens the golden level (`challenge:<id>` or `achievement:<id>`); empty when the rule has none. */
+    /** What opens the golden level: `challenge:<id>` or `achievement:<id>` options, `|` between them (Unlocks.goldenUnlockInUse); empty when the rule has none. */
     public final String goldenUnlock;
     /** The golden level's text, with {value}. */
     public final String goldenText;
@@ -41,6 +41,17 @@ public final class RuleSpec {
     /** Shared by a negative rule and its positive mirror; the two are never on together. */
     public final String pair;
     public final String section;
+    /**
+     * A one-time rule (1.8.0, author, 2026-12-08: "one-time rules can't be unselected [...] You will keep them forever
+     * for the entire game if picked"): once confirmed, the picker never takes it below the confirmed level. Set by
+     * RuleCatalog from the permanent column.
+     */
+    boolean permanent;
+
+    public boolean isPermanent() {
+        return permanent;
+    }
+
     /** Rules that can never be on together with this one (both ways; filled in by RuleCatalog). */
     final Set<String> conflicts = new LinkedHashSet<>();
     public final RuleEffect effect;
@@ -137,10 +148,6 @@ public final class RuleSpec {
         return achievementOf(unlock);
     }
 
-    /** The achievement that opens the golden level, or null. */
-    public String goldenAchievementId() {
-        return achievementOf(goldenUnlock);
-    }
 
     static String achievementOf(String unlock) {
         if (unlock.startsWith("challenge:")) return ChallengeSpec.PREFIX + unlock.substring(10);

@@ -69,23 +69,36 @@ public final class Unlocks {
     }
 
     public static boolean isGoldenEarned(RuleSpec rule) {
-        String id = rule.goldenAchievementId();
-        if (id == null) return false;
-        // An achievement the installed Achievements - Renewed does not have (an older copy): the golden level
-        // opens with the rule's own unlock (author, 2026-12-07: "If it's not available, unlock by default, or
-        // leave the default unlock criteria").
-        if (goldenFallsBack(rule)) return isEarned(rule);
-        return Achievements.isDone(id);
+        if (!rule.hasGolden()) return false;
+        String unlock = goldenUnlockInUse(rule);
+        // No option Achievements - Renewed has (its mod is not installed, or an older copy): the golden level opens
+        // with the rule's own unlock (author, 2026-12-07: "If it's not available, unlock by default, or leave the
+        // default unlock criteria").
+        if (unlock == null) return isEarned(rule);
+        String id = RuleSpec.achievementOf(unlock);
+        return id != null && Achievements.isDone(id);
     }
 
-    /** True when the golden level's achievement is missing from Achievements - Renewed, see isGoldenEarned. */
-    static boolean goldenFallsBack(RuleSpec rule) {
-        return rule.goldenUnlock.startsWith("achievement:") && Achievements.get(rule.goldenAchievementId()) == null;
+    /**
+     * What opens the golden level now. goldenUnlock lists options with `|` between them (1.8.0, author, 2026-12-08:
+     * "spread out the conditions a lot. Especially around the modiverse [...] defaulting to (maybe even repeat) unlock
+     * conditions"): usually another mod's quest first and a base-game achievement after it. The first challenge, or
+     * the first achievement Achievements - Renewed has (rows about a missing mod are left out of it), counts; null
+     * when there is none.
+     */
+    static String goldenUnlockInUse(RuleSpec rule) {
+        for (String option : rule.goldenUnlock.split("\\|")) {
+            String unlock = option.trim();
+            if (unlock.startsWith("challenge:")) return unlock;
+            if (unlock.startsWith("achievement:") && Achievements.get(unlock.substring(12)) != null) return unlock;
+        }
+        return null;
     }
 
-    /** How the picker names what opens the golden level: its achievement, or the rule's own unlock when that is missing. */
+    /** How the picker names what opens the golden level: the option in use, or the rule's own unlock when there is none. */
     public static String goldenSource(RuleSpec rule) {
-        if (!goldenFallsBack(rule)) return sourceOf(rule.goldenUnlock);
+        String unlock = goldenUnlockInUse(rule);
+        if (unlock != null) return sourceOf(unlock);
         String own = sourceOf(rule.unlock);
         return own == null ? "nothing more: it opens with the rule" : own;
     }

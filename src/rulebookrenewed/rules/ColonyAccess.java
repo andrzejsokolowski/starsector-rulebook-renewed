@@ -11,6 +11,8 @@ import rulebookrenewed.RuleState;
  */
 public final class ColonyAccess extends MarketRule {
 
+    private static final float ACCESS_FLOOR = 1f;
+
     @Override
     protected boolean playerMarkets() {
         return true;
@@ -26,11 +28,12 @@ public final class ColonyAccess extends MarketRule {
             return;
         }
         if (!rule.hard && rule.isGolden(RuleState.level(rule))) {
-            // Busy Lanes' golden level (1.7.0, the author's alternative): never below the value (100%).
+            // Busy Lanes' golden level (1.8.0, the author: "+Accessibility 100%, but ALSO can't fall below 100. So if you
+            // had 70, you get 170 [...] if you're blockaded or embargoed, it cannot fall below 100"): +value, floor 100%.
             market.getAccessibilityMod().unmodify(id);
             float now = market.getAccessibilityMod().computeEffective(0f);
-            float floor = value / 100f;
-            if (now < floor) market.getAccessibilityMod().modifyFlat(id, floor - now, rule.name);
+            float target = Math.max(now + value / 100f, ACCESS_FLOOR);
+            market.getAccessibilityMod().modifyFlat(id, target - now, rule.name);
             return;
         }
         market.getAccessibilityMod().modifyFlat(id, RuleEffect.playerSign(rule) * value / 100f, rule.name);
