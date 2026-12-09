@@ -69,18 +69,22 @@ public final class RuleSpec {
     }
 
     /**
-     * How 1.10.0 reshaped the levels (the author's balance notes, 2026-12-09), for moving old saves and presets:
-     * "shift" (Combat: level I is the old II, II the old III, III new) or "trim" (the old level I is gone), else empty.
-     * Set by RuleCatalog from the reshape column.
+     * How the levels were reshaped, for moving old saves and presets: "shift" (Combat: level I is the old II, II the
+     * old III, III new) or "trim" (the old level I is gone), then the version that did it: shift1100 / trim1100 (1.10.0,
+     * the author's balance notes, 2026-12-09), trim1101 (1.10.1, the Landlordsector tab: "Yes, trim them"). Empty for
+     * the rest. Set by RuleCatalog from the reshape column.
      */
     String reshape = "";
 
+    /** The reshape passes in order; each runs once per save (RuleManager) and once for the presets file (Presets). */
+    public static final String[] RESHAPE_PASSES = {"1100", "1101"};
+
     /**
-     * The level a save or preset from before 1.10.0 means now. Every reshaped rule had three normal levels. The old
+     * The level a save or preset from before this pass means now. Every reshaped rule had three normal levels. The old
      * golden level stays golden. keepTop: a shifted rule that a running challenge needs at full level stays there.
      */
-    public int reshapedLevel(int old, boolean keepTop) {
-        if (old <= 0 || reshape.isEmpty()) return old;
+    public int reshapedLevel(int old, boolean keepTop, String pass) {
+        if (old <= 0 || !reshape.endsWith(pass)) return old;
         if (old > 3) return topLevel();
         if (old == 3 && keepTop) return levels;
         return Math.max(1, old - 1);

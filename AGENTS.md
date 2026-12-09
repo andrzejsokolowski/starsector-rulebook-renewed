@@ -119,11 +119,12 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   (Doomslayer 90%, Century War 90%, Phase Hunter 100%, Grounded Conduits a fifth); a negative golden level gives more
   than the new top. Economy and Exploration rules lost the small level I ("remove most levels of rules where it's a
   very small number, for example 10% in thin patrols (not for combat rules, however)"): two levels, the old II and
-  III, points 0.35 x top and top. Kept as they were: count rules (+1/+2/+3), rules with a text per level,
-  Technological Revolution (the author's 4/8/12) and the Landlordsector tab (graded on 2026-12-09). Busy Lanes is
-  20/50 (golden 100). The `reshape` column (shift / trim) moves old saves once (`RuleManager.reshapeLevels`, key
-  `rbr_reshaped1100`; a shifted rule a running challenge needs stays at full level) and the presets file
-  (`reshaped1100` in it; `RuleSpec.reshapedLevel`).
+  III, points 0.35 x top and top. Kept as they were: count rules (+1/+2/+3), rules with a text per level and
+  Technological Revolution (the author's 4/8/12). 1.10.1 trimmed the Landlordsector tab the same way ("Yes, trim
+  them", author, 2026-12-09). Busy Lanes is 20/50 (golden 100). The `reshape` column (shift or trim, then the pass:
+  shift1100 / trim1100 / trim1101) moves old saves once per pass (`RuleManager.reshapeLevels`, keys
+  `rbr_reshaped<pass>`; a shifted rule a running challenge needs stays at full level) and the presets file
+  (`reshaped<pass>` in it; `RuleSpec.reshapedLevel`, `RESHAPE_PASSES`). A later reshape adds a new pass.
 
 ## Build
 

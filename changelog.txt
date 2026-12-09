@@ -1,3 +1,7 @@
+Version 1.10.1 (2026-12-09)
+- The Landlordsector tab lost its small first levels too: most of its rules have two levels now (for example Hot Market +25/50% rent). Not a Landlord and Real Estate Empire keep their 1/2/3 homes.
+- Saves and presets keep the Landlordsector rules at the matching new level.
+
 Version 1.10.0 (2026-12-09)
 - Combat rules start stronger: level I is the old level II, level II the old level III, and a new level III goes past it (for example Sharp Gunnery 12.5/25/37.5%). The new level III costs or gives more points.
 - On the Economy and Exploration tabs most rules lost their small first level and have two levels (for example Thin Patrols 25/50%). Rules that count something (+1/+2/+3 burn level, officers, stability) keep three levels.

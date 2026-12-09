@@ -50,7 +50,7 @@ public final class RuleManager {
      * Takes retired rules out of this save: their level is dropped and their changes undone. Run once
      * per game load, before refreshAll.
      */
-    private static final String RESHAPED_KEY = "rbr_reshaped1100";
+    private static final String RESHAPED_KEY = "rbr_reshaped";
 
     /**
      * 1.10.0: moves a save's levels to the reshaped rules once (RuleSpec.reshapedLevel). Run on load before refreshAll.
@@ -59,21 +59,23 @@ public final class RuleManager {
     public static void reshapeLevels() {
         if (Global.getSector() == null) return;
         java.util.Map<String, Object> data = Global.getSector().getPersistentData();
-        if (Boolean.TRUE.equals(data.get(RESHAPED_KEY))) return;
         java.util.Set<String> needed = new java.util.HashSet<>();
         for (ChallengeSpec spec : Challenges.all()) {
             if (!Challenges.isRunning(spec)) continue;
             for (ChallengeSpec.Requirement req : spec.requirements) needed.add(req.rule.id);
         }
-        for (RuleSpec rule : RuleCatalog.all()) {
-            int old = RuleState.storedLevel(rule);
-            int now = rule.reshapedLevel(old, needed.contains(rule.id));
-            if (now != old) {
-                RuleState.setLevel(rule, now);
-                LOG.info("Rule Book: " + rule.id + " level " + old + " is level " + now + " since 1.10.0");
+        for (String pass : RuleSpec.RESHAPE_PASSES) {
+            if (Boolean.TRUE.equals(data.get(RESHAPED_KEY + pass))) continue;
+            for (RuleSpec rule : RuleCatalog.all()) {
+                int old = RuleState.storedLevel(rule);
+                int now = rule.reshapedLevel(old, needed.contains(rule.id), pass);
+                if (now != old) {
+                    RuleState.setLevel(rule, now);
+                    LOG.info("Rule Book: " + rule.id + " level " + old + " is level " + now + " (reshape " + pass + ")");
+                }
             }
+            data.put(RESHAPED_KEY + pass, Boolean.TRUE);
         }
-        data.put(RESHAPED_KEY, Boolean.TRUE);
     }
 
     public static void cleanRetired() {
