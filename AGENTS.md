@@ -114,7 +114,8 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   the old III, III the old III plus the II->III step (12.5/25/37.5, 25/50/75; counts 2/3/4, which only have to rise by
   one, the build's count exception). Points by the 1.4.0 formula with the new top rated T x 1.5^1.5, so the old
   values cost what they did and the new III costs more (up to 22 for Deathless and Dazing Pilotage: above the old
-  "10 per level" line, because the level is half again as strong). A golden level the new III would reach was raised
+  "10 per level" line, because the level is half again as strong; asked whether to cap them at 10, the author said
+  "Keep them", 2026-12-09). A golden level the new III would reach was raised
   (Doomslayer 90%, Century War 90%, Phase Hunter 100%, Grounded Conduits a fifth); a negative golden level gives more
   than the new top. Economy and Exploration rules lost the small level I ("remove most levels of rules where it's a
   very small number, for example 10% in thin patrols (not for combat rules, however)"): two levels, the old II and
