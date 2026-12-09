@@ -1,14 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Meat Grinder (rbr_meat_grinder), 1.8.0 raid and marine rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M58 14 L96 28 L96 60 Q96 96 58 114 Q20 96 20 60 L20 28 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<path d="M58 40 L58 88 M38 62 L78 62" fill="none" stroke="#FF5064" stroke-width="10" stroke-linecap="round"/>
+<!-- Meat Grinder: a hand-crank meat grinder with a marine helmet going into it (rbr_meat_grinder), 1.11.0. -->
+<path d="M32 44 L92 44 L78 60 L46 60 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<rect x="28" y="38" width="68" height="8" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
+<path d="M42 58 L92 58 L92 90 L42 90 Q34 90 34 74 Q34 58 42 58 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<rect x="92" y="52" width="11" height="44" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
+<rect x="54" y="90" width="16" height="16" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
+<path d="M38 105 L86 105 L90 117 L34 117 Z" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
+<rect x="20" y="69" width="16" height="10" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
+<path d="M52 64 L46 84" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 64 L60 84" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 64 L74 84" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21 74 L21 104" fill="none" stroke="#AEB9C8" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<rect x="7" y="98" width="19" height="12" rx="5" fill="#A9743A" stroke="#6B4720" stroke-width="2" data-accent="1"/>
+<path d="M103 58 Q118 58 118 76 L118 102" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M103 68 Q112 68 112 82 L112 104" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M103 78 Q106 78 106 90 L106 106" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M98 118 Q98 106 110 106 Q122 106 122 118 Z" fill="#FF7FA8" data-accent="1"/>
+<g transform="translate(60 25) rotate(-20)">
+<path d="M-24 8 Q-24 -16 -2 -16 Q20 -16 23 4 L27 10 L-26 10 Z" fill="#7BE04A" stroke="#3E8F22" stroke-width="2.5" stroke-linejoin="round" data-accent="1"/>
+<path d="M-21 3 L22 3" fill="none" stroke="#3E8F22" stroke-width="3" data-accent="1"/>
+<path d="M-12 11 Q-12 22 0 19" fill="none" stroke="#3E8F22" stroke-width="3" stroke-linecap="round" data-accent="1"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
 </svg>

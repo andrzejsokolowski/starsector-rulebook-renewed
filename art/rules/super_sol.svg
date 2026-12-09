@@ -1,14 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Super Sol (rbr_super_sol): One random resource deposit on every planet in the Sol system improved by one grade. Once per campaign. -->
-<g>
-<circle cx="64" cy="64" r="26" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M99.6 58.4 L116.0 64.0 L99.6 69.6 Z" fill="#3CEB8C"/>
-<path d="M93.1 85.2 L100.8 100.8 L85.2 93.1 Z" fill="#3CEB8C"/>
-<path d="M69.6 99.6 L64.0 116.0 L58.4 99.6 Z" fill="#3CEB8C"/>
-<path d="M42.8 93.1 L27.2 100.8 L34.9 85.2 Z" fill="#3CEB8C"/>
-<path d="M28.4 69.6 L12.0 64.0 L28.4 58.4 Z" fill="#3CEB8C"/>
-<path d="M34.9 42.8 L27.2 27.2 L42.8 34.9 Z" fill="#3CEB8C"/>
-<path d="M58.4 28.4 L64.0 12.0 L69.6 28.4 Z" fill="#3CEB8C"/>
-<path d="M85.2 34.9 L100.8 27.2 L93.1 42.8 Z" fill="#3CEB8C"/>
-</g>
+<!-- Super Sol: the sun with a pickaxe struck into it and nuggets breaking off (rbr_super_sol), 1.11.0. -->
+<circle cx="56" cy="70" r="27" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<path d="M50.4 37.5 L56.0 20.0 L61.6 37.5 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M70.6 40.4 L85.4 29.5 L79.6 47.0 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M85.2 54.6 L103.6 54.5 L88.7 65.3 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M88.7 74.7 L103.6 85.5 L85.2 85.4 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M79.6 93.0 L85.4 110.5 L70.6 99.6 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M61.6 102.5 L56.0 120.0 L50.4 102.5 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M41.4 99.6 L26.6 110.5 L32.4 93.0 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M26.8 85.4 L8.4 85.5 L23.3 74.7 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M23.3 65.3 L8.4 54.5 L26.8 54.6 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<path d="M32.4 47.0 L26.6 29.5 L41.4 40.4 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="3" stroke-linejoin="round" />
+<circle cx="56" cy="70" r="25" fill="#FFD84A" data-accent="1"/>
+<path d="M16 118 L86 34" fill="none" stroke="#A9743A" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<path d="M50.8 19.7 Q101.6 15.7 105.6 66.5 Q87.4 32.5 50.8 19.7 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="2" data-accent="1"/>
+<path d="M98 92 L108 86 L116 94 L112 106 L100 106 Z" fill="#FFD84A" stroke="#C8901A" stroke-width="2" data-accent="1"/>
+<path d="M84 108 L92 104 L96 112 L90 118 L82 116 Z" fill="#FFD84A" stroke="#C8901A" stroke-width="2" data-accent="1"/>
 </svg>

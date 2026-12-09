@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Short Reach (rbr_short_reach): Range of your ballistic and energy weapons decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="20" cy="72" r="6" fill="#FF5064"/>
-<circle cx="38" cy="72" r="6" fill="#FF5064"/>
-<circle cx="56" cy="72" r="6" fill="#FF5064"/>
-<circle cx="90" cy="72" r="20" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="90" cy="72" r="7" fill="#FF5064"/>
-<path d="M90 40 L90 46 M90 98 L90 104 M116 72 L110 72" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Short Reach: a sawed-off stub of a cannon whose shot drops short of the target flag (rbr_short_reach), 1.11.0. -->
+<path d="M6 120 L120 120" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 118 L31 90 L49 90 L58 118 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(40 78) rotate(-40)">
+<path d="M-26 -12 Q-36 0 -26 12 L28 12 L23 6 L31 0 L23 -6 L29 -12 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-14 -12 L-14 12" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<circle cx="70.6" cy="52.4" r="4" fill="#FFE95C" data-accent="1"/>
+<circle cx="76.3" cy="52.9" r="4" fill="#FFE95C" data-accent="1"/>
+<circle cx="82.1" cy="59.0" r="4" fill="#FFE95C" data-accent="1"/>
+<circle cx="87.5" cy="69.9" r="4" fill="#FFE95C" data-accent="1"/>
+<circle cx="93.0" cy="85.9" r="4" fill="#FFE95C" data-accent="1"/>
+<circle cx="97.8" cy="104.1" r="4" fill="#FFE95C" data-accent="1"/>
+<path d="M100.0 102.0 L102.0 108.5 L108.7 107.0 L104.0 112.0 L108.7 117.0 L102.0 115.5 L100.0 122.0 L98.0 115.5 L91.3 117.0 L96.0 112.0 L91.3 107.0 L98.0 108.5 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M116 120 L116 52" fill="none" stroke="#F2F5FA" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<path d="M116 52 L116 74 L97 63 Z" fill="#FFD84A" data-accent="1"/>
 </svg>

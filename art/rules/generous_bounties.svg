@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Generous Bounties (rbr_generous_bounties): Payment for bounties posted from now on increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M50 24 L78 24 L70 42 C92 52 106 70 104 88 C102 102 90 108 64 108 C38 108 26 102 24 88 C22 70 36 52 58 42 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M54 42 L74 42" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="80" r="14" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="80" r="5.88" fill="#3CEB8C"/>
+<!-- Generous Bounties: a wanted poster and a fat stack of coins (rbr_generous_bounties), 1.11.0. -->
+<g transform="rotate(-5 50 64)">
+<rect x="14" y="10" width="72" height="108" rx="3" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<path d="M28 31 L72 31" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="50" cy="55" r="12" fill="#3CEB8C"/>
+<path d="M28 90 Q28 71 50 71 Q72 71 72 90 Z" fill="#3CEB8C"/>
+<path d="M28 101 L72 101 M36 110 L64 110" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="50" cy="17" r="5" fill="#FF5A5A" data-accent="1"/>
 </g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<ellipse cx="100" cy="112" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
+<ellipse cx="100" cy="103" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
+<ellipse cx="100" cy="94" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
+<ellipse cx="100" cy="85" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
+<ellipse cx="100" cy="76" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
+<ellipse cx="100" cy="67" rx="19" ry="7" fill="#FFD84A" stroke="#C8901A" stroke-width="3" data-accent="1"/>
 </svg>

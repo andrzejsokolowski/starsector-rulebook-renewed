@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Real Estate Empire (rbr_lls_real_estate_empire), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M6 86 L21 71 L36 86 L36 116 L6 116 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
-<path d="M44 76 L62 54 L80 76 L80 116 L44 116 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
-<path d="M88 86 L103 71 L118 86 L118 116 L88 116 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
-<path d="M62 94 L62 116 M21 100 L21 116 M103 100 L103 116" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Real Estate Empire: a row of homes under a crown (rbr_lls_real_estate_empire), 1.11.0. -->
+<path d="M0 86 L22.0 66 L44 86 L36 86 L36 114 L8 114 L8 86 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M84 86 L106.0 66 L128 86 L120 86 L120 114 L92 114 L92 86 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M36 66 L64.0 40 L92 66 L84 66 L84 114 L44 114 L44 66 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<rect x="58" y="88" width="12" height="26" fill="#3CEB8C"/>
+<rect x="17" y="98" width="9" height="16" fill="#3CEB8C"/>
+<rect x="102" y="98" width="9" height="16" fill="#3CEB8C"/>
+<path d="M2 116 L126 116" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
+<path d="M44 32 L44 8 L55 20 L64 4 L73 20 L84 8 L84 32 Z" fill="#FFD84A" stroke="#8A6A10" stroke-width="3" stroke-linejoin="round" data-accent="1"/>
 </svg>

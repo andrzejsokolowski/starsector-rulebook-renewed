@@ -1,20 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Rusted Foes (rbr_rusted_foes): Enemy armor decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-<circle cx="21" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M30 36 L44 22 L84 22 L98 36 L98 92 L84 106 L44 106 L30 92 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30 64 L98 64" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="47" cy="39" r="6" fill="#3CEB8C"/>
-<circle cx="81" cy="39" r="6" fill="#3CEB8C"/>
-<circle cx="47" cy="89" r="6" fill="#3CEB8C"/>
-<circle cx="81" cy="89" r="6" fill="#3CEB8C"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
-<path d="M8 20 A13 13 0 0 1 34 20 L34 25 Q34 29 29 30 L29 36 L13 36 L13 30 Q8 29 8 25 Z M12 22 A4.2 4.2 0 1 0 20.4 22 A4.2 4.2 0 1 0 12 22 Z M21.6 22 A4.2 4.2 0 1 0 30 22 A4.2 4.2 0 1 0 21.6 22 Z" fill="#B4F7D2" fill-rule="evenodd"/>
+<!-- Rusted Foes: an armor plate eaten through by rust (rbr_rusted_foes), 1.11.0. -->
+<path d="M22 12 L106 12 L116 22 L116 70 L106 76 L112 88 L98 94 L104 106 L90 110 L86 116 L22 116 L12 106 L12 22 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M36 46 Q44 36 54 42 Q64 46 60 58 Q58 68 46 68 Q32 66 36 46 Z" fill="#3CEB8C"/>
+<path d="M60 90 Q66 82 74 88 Q80 94 72 100 Q62 104 60 90 Z" fill="#3CEB8C"/>
+<circle cx="102" cy="26" r="5" fill="#3CEB8C"/>
+<path d="M27 44 Q40 26 60 34 Q76 42 69 62 Q64 80 44 78 Q21 74 27 44 Z M36 46 Q44 36 54 42 Q64 46 60 58 Q58 68 46 68 Q32 66 36 46 Z" fill="#C8642D" fill-rule="evenodd" data-accent="1"/>
+<path d="M56 36 Q72 42 67 60 Q64 46 56 36 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M30 60 Q32 74 44 76 Q36 70 30 60 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M53 88 Q64 72 80 82 Q90 92 77 106 Q60 112 53 88 Z M60 90 Q66 82 74 88 Q80 94 72 100 Q62 104 60 90 Z" fill="#C8642D" fill-rule="evenodd" data-accent="1"/>
+<path d="M116 62 L116 70 L106 76 L112 88 L98 94 L104 106 L90 110 L86 116 L72 116 L80 104 L92 100 L88 88 L100 84 L98 70 L108 62 Z" fill="#C8642D" data-accent="1"/>
+<path d="M100 84 L98 70 L108 62 L104 74 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M98 30 L98 48 Q102 56 106 48 L106 30 Z" fill="#C8642D" data-accent="1"/>
+<circle cx="26" cy="26" r="6" fill="#AEB9C8" data-accent="1"/>
+<circle cx="26" cy="102" r="6" fill="#AEB9C8" data-accent="1"/>
+<path d="M106 100 L116 104 L109 112 Z" fill="#C8642D" data-accent="1"/>
+<path d="M112 114 L121 116 L116 122 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M96 114 L103 118 L97 122 Z" fill="#C8642D" data-accent="1"/>
 </svg>

@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Superconductors (rbr_superconductors): Flux dissipation of your ships increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<rect x="22" y="84" width="84" height="22" rx="5" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linejoin="round"/>
-<path d="M34 84 L34 50 M52 84 L52 44 M70 84 L70 44 M88 84 L88 54" fill="none" stroke="#3CEB8C" stroke-width="10" stroke-linecap="round"/>
-<path d="M22 34 C28 28 34 40 40 34 M44 26 C50 20 56 32 62 26" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Superconductors: a coil frozen cold, a snowflake over it and icicles under it (rbr_superconductors), 1.11.0. -->
+<path d="M6 78 L122 78" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="24" cy="78" rx="9" ry="20" fill="none" stroke="#3CEB8C" stroke-width="8" transform="rotate(14 24 78)"/>
+<ellipse cx="44" cy="78" rx="9" ry="20" fill="none" stroke="#3CEB8C" stroke-width="8" transform="rotate(14 44 78)"/>
+<ellipse cx="64" cy="78" rx="9" ry="20" fill="none" stroke="#3CEB8C" stroke-width="8" transform="rotate(14 64 78)"/>
+<ellipse cx="84" cy="78" rx="9" ry="20" fill="none" stroke="#3CEB8C" stroke-width="8" transform="rotate(14 84 78)"/>
+<ellipse cx="104" cy="78" rx="9" ry="20" fill="none" stroke="#3CEB8C" stroke-width="8" transform="rotate(14 104 78)"/>
+<path d="M12 100 L19 116 L26 100 Z" fill="#7FE3FF" data-accent="1"/>
+<path d="M32 100 L39 121 L46 100 Z" fill="#7FE3FF" data-accent="1"/>
+<path d="M52 100 L59 116 L66 100 Z" fill="#7FE3FF" data-accent="1"/>
+<path d="M72 100 L79 121 L86 100 Z" fill="#7FE3FF" data-accent="1"/>
+<path d="M92 100 L99 116 L106 100 Z" fill="#7FE3FF" data-accent="1"/>
+<path d="M64 29 L64.0 7.0 M64.0 16.2 L57.5 11.7 M64.0 16.2 L70.5 11.7 M64 29 L83.1 18.0 M75.1 22.6 L75.7 14.7 M75.1 22.6 L82.2 26.0 M64 29 L83.1 40.0 M75.1 35.4 L82.2 32.0 M75.1 35.4 L75.7 43.3 M64 29 L64.0 51.0 M64.0 41.8 L70.5 46.3 M64.0 41.8 L57.5 46.3 M64 29 L44.9 40.0 M52.9 35.4 L52.3 43.3 M52.9 35.4 L45.8 32.0 M64 29 L44.9 18.0 M52.9 22.6 L45.8 26.0 M52.9 22.6 L52.3 14.7" fill="none" stroke="#7FE3FF" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="64" cy="29" r="5" fill="#F2F5FA" data-accent="1"/>
 </svg>

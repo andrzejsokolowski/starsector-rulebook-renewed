@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
 <!-- Sigma Male (rbr_short_staffed, was Short-Staffed): traced from the author's picture of a wolf howling in front of a
      full moon (2026-12-07). The wolf is a bright shape kept inside the moon, so the renderer cuts it out: a dark
-     wolf on the moon, as in the picture. -->
+     wolf on the moon, as in the picture. 1.11.0: no arrow badge. -->
 <defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
 <clipPath id="moon"><circle cx="56" cy="58" r="52"/></clipPath>
 </defs>
-<g mask="url(#cut)">
+<g transform="translate(8 6)">
 <circle cx="56" cy="58" r="52" fill="#661F28"/>
 <path clip-path="url(#moon)" d="M58 60 L69 54 L71 43 L76 52 L81 44 L86 59 Q95 75 101 86 L113 90 L109 96 Q118 108 121 124 L58 124 Q67 108 70 96 Q71 86 68 79 L63 72 L57 68 L65 64 Z" fill="#FF5064"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
 </svg>

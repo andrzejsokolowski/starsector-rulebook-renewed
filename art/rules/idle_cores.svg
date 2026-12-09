@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Idle Cores: an AI core fast asleep in a nightcap (rbr_idle_cores), 1.11.0. -->
+<path d="M100.0 80.0 L82.0 111.2 L46.0 111.2 L28.0 80.0 L46.0 48.8 L82.0 48.8 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round" />
+<path d="M43 82 Q51 90 59 82 M69 82 Q77 90 85 82" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M58 100 Q64 104 70 100" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M36 66 L16 66 M28 80 L12 80 M36 94 L16 94 M92 66 L112 66 M100 80 L116 80 M92 94 L112 94" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="15" cy="66" r="4.5" fill="#FF5064"/>
+<circle cx="11" cy="80" r="4.5" fill="#FF5064"/>
+<circle cx="15" cy="94" r="4.5" fill="#FF5064"/>
+<circle cx="113" cy="66" r="4.5" fill="#FF5064"/>
+<circle cx="117" cy="80" r="4.5" fill="#FF5064"/>
+<circle cx="113" cy="94" r="4.5" fill="#FF5064"/>
+<path d="M40 46 Q44 8 74 10 Q102 14 112 44 Q98 26 88 32 L90 46 Z" fill="#4AA8FF" data-accent="1"/>
+<rect x="36" y="40" width="58" height="12" rx="6" fill="#F2F5FA" data-accent="1"/>
+<circle cx="112" cy="48" r="8" fill="#F2F5FA" data-accent="1"/>
+</svg>

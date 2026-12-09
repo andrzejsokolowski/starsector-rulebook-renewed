@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Bad Omens (rbr_lls_bad_omens), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M24 66 Q12 66 12 54 Q12 42 26 40 Q30 22 50 22 Q66 22 72 34 Q86 32 90 46 Q100 48 100 58 Q100 68 88 68 L30 68 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<path d="M58 72 L38 100 L54 100 L44 122 L80 88 L63 88 L74 72 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
-<path d="M30 52 Q40 44 50 50" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Bad Omens: a raven on the roof in front of the moon (rbr_lls_bad_omens), 1.11.0. -->
+<circle cx="78" cy="44" r="36" fill="#F5E9A8" data-accent="1"/>
+<path d="M2 124 L46 88 L90 124 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<rect x="64" y="96" width="12" height="18" fill="#661F28" stroke="#FF5064" stroke-width="4"/>
+<path d="M40 88 C34 72 44 56 60 54 C66 42 82 42 86 52 L100 56 L87 62 C86 76 72 88 56 88 Z" fill="#232838" data-accent="1"/>
+<path d="M44 80 L22 96 L44 90 Z" fill="#232838" data-accent="1"/>
+<circle cx="78" cy="52" r="3.5" fill="#FFE95C" data-accent="1"/>
 </svg>

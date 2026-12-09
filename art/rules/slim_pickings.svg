@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Slim Pickings (rbr_slim_pickings), 1.8.0 raid and marine rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M20 54 L102 54 L102 110 L20 110 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<path d="M14 40 L108 40 L104 54 L18 54 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
-<path d="M28 62 L94 102 M94 62 L28 102" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
-<path d="M50 22 Q61 12 72 22 Q61 32 50 22 Z" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Slim Pickings: an open, empty crate with a cobweb and one lonely coin (rbr_slim_pickings), 1.11.0. -->
+<path d="M10 76 L21 16 L107 16 L118 76 L118 118 L10 118 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M21 70 L29 25 L99 25 L107 70 Z" fill="#FF5064"/>
+<path d="M22 86 L106 86 L106 110 L22 110 Z" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27 89 L101 107" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M101 89 L27 107" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M30 26 L76 27 M30 26 L72 42 M30 26 L60 56 M30 26 L42 64 M48.4 26.4 Q43.7 28.7 46.8 32.4 Q41.2 33.2 42.0 38.0 Q36.6 36.6 34.8 41.2 M63.1 26.7 Q54.7 30.8 60.2 37.5 Q50.2 38.9 51.6 47.6 Q41.8 45.1 38.6 53.4 M76.0 27.0 Q64.3 32.6 72.0 42.0 Q58.1 43.9 60.0 56.0 Q46.4 52.5 42.0 64.0" fill="none" stroke="#F2F5FA" stroke-width="3" stroke-linecap="round" data-accent="1"/>
+<ellipse cx="83" cy="58" rx="14" ry="8" fill="#FFD84A" stroke="#B8801A" stroke-width="3" data-accent="1"/>
+<ellipse cx="83" cy="55" rx="14" ry="8" fill="#FFD84A" stroke="#B8801A" stroke-width="3" data-accent="1"/>
+<path d="M75 53 Q83 48 91 52" fill="none" stroke="#F2F5FA" stroke-width="2.5" stroke-linecap="round" data-accent="1"/>
 </svg>

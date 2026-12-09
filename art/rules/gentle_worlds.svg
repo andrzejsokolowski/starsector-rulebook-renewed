@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Gentle Worlds (rbr_gentle_worlds): Hazard rating of your colonies decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M56.0 50.1 L41.0 24.2 A46 46 0 0 1 87.0 24.2 L72.0 50.1 A16 16 0 0 0 56.0 50.1 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M80.0 64.0 L110.0 64.0 A46 46 0 0 1 87.0 103.8 L72.0 77.9 A16 16 0 0 0 80.0 64.0 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M56.0 77.9 L41.0 103.8 A46 46 0 0 1 18.0 64.0 L48.0 64.0 A16 16 0 0 0 56.0 77.9 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="64" r="8" fill="#3CEB8C"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
+<!-- Gentle Worlds: a calm little planet with a leafy tree, a small sun (rbr_gentle_worlds), 1.11.0. -->
+<circle cx="52" cy="88" r="30" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<circle cx="52" cy="24" r="15" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<circle cx="39" cy="33" r="12" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<circle cx="65" cy="33" r="12" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<path d="M46 60 L49 42 L55 42 L58 60 Z" fill="#A9743A" data-accent="1"/>
+<path d="M32 82 Q42 72 52 80 Q58 88 48 94 Q36 96 32 88 Z" fill="#4AA8FF" data-accent="1"/>
+<path d="M60 100 Q70 94 78 100 Q76 110 66 110 Q58 108 60 100 Z" fill="#4AA8FF" data-accent="1"/>
+<circle cx="100" cy="28" r="9.5" fill="#FFD84A" data-accent="1"/>
+<path d="M114.0 28.0 L119.0 28.0 M109.9 37.9 L113.4 41.4 M100.0 42.0 L100.0 47.0 M90.1 37.9 L86.6 41.4 M86.0 28.0 L81.0 28.0 M90.1 18.1 L86.6 14.6 M100.0 14.0 L100.0 9.0 M109.9 18.1 L113.4 14.6" fill="none" stroke="#FFD84A" stroke-width="4" stroke-linecap="round" data-accent="1"/>
 </svg>

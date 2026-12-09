@@ -1,19 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Costly Deployments (rbr_costly_deployments): Deployment cost of your ships, in combat readiness and supplies, increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<g transform="translate(64 64) scale(0.62) translate(-64 -64)">
-<path d="M64 18 L76 46 L76 60 L102 80 L102 94 L76 88 L72 106 L56 106 L52 88 L26 94 L26 80 L52 60 L52 46 Z" fill="#661F28" stroke="#FF5064" stroke-width="12.9" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M26 42 L26 26 L42 26" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M102 42 L102 26 L86 26" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M26 86 L26 102 L42 102" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M102 86 L102 102 L86 102" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+<!-- Costly Deployments: a ship behind a coin slot, coins dropping in (rbr_costly_deployments), 1.11.0. -->
+<g transform="translate(46 48) rotate(0) scale(0.98)"><path d="M0 -40 L7 -28 L9 -10 L20 0 L26 18 L26 28 L14 26 L14 36 L5 36 L4 30 L-4 30 L-5 36 L-14 36 L-14 26 L-26 28 L-26 18 L-20 0 L-9 -10 L-7 -28 Z" fill="#661F28" stroke="#FF5064" stroke-width="5.1" stroke-linejoin="round"/><ellipse cx="0" cy="-8" rx="4.5" ry="9" fill="#FF5064"/></g>
+<rect x="8" y="86" width="112" height="34" rx="6" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="4" data-accent="1"/>
+<path d="M80 97 A16 16 0 0 1 112 97 Z" fill="#FFD84A" data-accent="1"/>
+<rect x="72" y="95" width="48" height="8" rx="4" fill="#232838" data-accent="1"/>
+<circle cx="20" cy="103" r="4" fill="#6E7A8C" data-accent="1"/>
+<circle cx="40" cy="103" r="4" fill="#6E7A8C" data-accent="1"/>
+<circle cx="100" cy="54" r="14" fill="#FFD84A" data-accent="1"/>
+<circle cx="100" cy="54" r="8" fill="none" stroke="#C99A1E" stroke-width="3" data-accent="1"/>
+<circle cx="92" cy="20" r="12" fill="#FFD84A" data-accent="1"/>
+<circle cx="92" cy="20" r="6.5" fill="none" stroke="#C99A1E" stroke-width="3" data-accent="1"/>
 </svg>

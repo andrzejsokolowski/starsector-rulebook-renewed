@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Lean Logistics (rbr_lean_logistics): Maintenance supply use of your ships decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<rect x="22" y="26" width="84" height="80" rx="4" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="32" y="36" width="64" height="60" rx="2" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 36 L96 96 M96 36 L32 96" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
+<!-- Lean Logistics: a supply crate with a belt pulled tight around it (rbr_lean_logistics), 1.11.0. -->
+<path d="M12 12 L104 12 L104 42 Q78 64 104 86 L104 116 L12 116 L12 86 Q38 64 12 42 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M18 25 L98 25 M18 103 L98 103" fill="none" stroke="#3CEB8C" stroke-width="6"/>
+<path d="M40 29 L48 47 M76 29 L68 47 M48 81 L40 99 M68 81 L76 99" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round"/>
+<rect x="22" y="54" width="72" height="20" fill="#A9743A" data-accent="1"/>
+<path d="M92 64 Q114 60 112 90" fill="none" stroke="#A9743A" stroke-width="12" stroke-linecap="round" data-accent="1"/>
+<circle cx="80" cy="64" r="3" fill="#5E3B1A" data-accent="1"/>
+<circle cx="92" cy="64" r="3" fill="#5E3B1A" data-accent="1"/>
+<circle cx="110" cy="76" r="3" fill="#5E3B1A" data-accent="1"/>
+<rect x="41" y="47" width="28" height="34" rx="4" fill="none" stroke="#FFD84A" stroke-width="6" data-accent="1"/>
+<path d="M55 64 L72 64" fill="none" stroke="#FFD84A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
 </svg>

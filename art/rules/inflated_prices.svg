@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Inflated Prices (rbr_inflated_prices): Purchase price of ships, weapons and fighter wings increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M12 26 L26 26 L40 84 L96 84" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30 40 L108 40 L98 72 L38 72 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="46" cy="100" r="9" fill="#FF5064"/>
-<circle cx="90" cy="100" r="9" fill="#FF5064"/>
+<!-- Inflated Prices: a balloon blown up huge, a price tag on its string (rbr_inflated_prices), 1.11.0. -->
+<ellipse cx="53" cy="49" rx="43" ry="40" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<path d="M46 88 L60 88 L65 100 L41 100 Z" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round" />
+<path d="M22 45 Q26 24 45 15" fill="none" stroke="#FF5064" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M53 101 C49 118 72 114 82 97" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(72 93) rotate(14)">
+<path d="M0 0 L11 -14 L48 -14 L48 14 L11 14 Z" fill="#FFD84A" stroke="#C8901A" stroke-width="2" data-accent="1"/>
+<circle cx="11" cy="0" r="4" fill="#232838" data-accent="1"/>
+<path d="M22 -5 L41 -5 M22 5 L34 5" fill="none" stroke="#232838" stroke-width="4" stroke-linecap="round" data-accent="1"/>
 </g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
 </svg>

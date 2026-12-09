@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Giant Killer (rbr_giant_killer): Damage taken by enemy capital ships increased by {value}%. -->
-<g>
-<path d="M56 110 L56 72 L26 32 L40 22 L64 54 L88 22 L102 32 L72 72 L72 110 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M33 27 Q64 62 95 27" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="44" r="9" fill="#3CEB8C"/>
+<!-- Giant Killer: a loaded slingshot under a huge enemy ship (rbr_giant_killer), 1.11.0. -->
+<path d="M63.8 64.2 L77.1 59.0 L80.0 61.9 L89.3 52.6 L97.4 56.1 L107.9 45.6 L105.6 38.7 L112.5 31.7 L117.2 31.7 L120.6 28.2 L99.8 7.4 L96.3 10.8 L96.3 15.5 L89.3 22.4 L82.4 20.1 L71.9 30.6 L75.4 38.7 L66.1 48.0 L69.0 50.9 Z" fill="#FF5A5A" stroke="#FF5A5A" stroke-width="3" stroke-linejoin="round" data-accent="1"/>
+<path d="M91.1 31.1 L96.9 36.9 L88.7 45.1 L82.9 39.3 Z" fill="#232838" data-accent="1"/>
+<path d="M78.9 44.5 L83.5 49.1 L78.9 53.8 L74.2 49.1 Z" fill="#232838" data-accent="1"/>
+<g transform="translate(38 84) rotate(8)">
+<path d="M0 0 L0 30 M0 0 Q-24 -10 -24 -42 M0 0 Q24 -10 24 -42" fill="none" stroke="#3CEB8C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-24 -40 L0 -8 L24 -40" fill="none" stroke="#A9743A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" data-accent="1"/>
+<circle cx="0" cy="-15" r="10" fill="#AEB9C8" data-accent="1"/>
 </g>
 </svg>

@@ -1,30 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Fireworks (rbr_fireworks): Destroyed ships explode with fireworks. No other effect. -->
-<g>
-<circle cx="64" cy="64" r="7" fill="#3CEB8C"/>
-<path d="M82.0 64.0 L104.0 64.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="113" cy="64" r="4.5" fill="#3CEB8C"/>
-<path d="M79.6 73.0 L93.4 81.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="101.239" cy="85.5" r="4.5" fill="#3CEB8C"/>
-<path d="M73.0 79.6 L84.0 98.6" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="88.5" cy="106.435" r="4.5" fill="#3CEB8C"/>
-<path d="M64.0 82.0 L64.0 98.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="107" r="4.5" fill="#3CEB8C"/>
-<path d="M55.0 79.6 L44.0 98.6" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="39.5" cy="106.435" r="4.5" fill="#3CEB8C"/>
-<path d="M48.4 73.0 L34.6 81.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="26.7609" cy="85.5" r="4.5" fill="#3CEB8C"/>
-<path d="M46.0 64.0 L24.0 64.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="15" cy="64" r="4.5" fill="#3CEB8C"/>
-<path d="M48.4 55.0 L34.6 47.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="26.7609" cy="42.5" r="4.5" fill="#3CEB8C"/>
-<path d="M55.0 48.4 L44.0 29.4" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="39.5" cy="21.5648" r="4.5" fill="#3CEB8C"/>
-<path d="M64.0 46.0 L64.0 30.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="21" r="4.5" fill="#3CEB8C"/>
-<path d="M73.0 48.4 L84.0 29.4" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="88.5" cy="21.5648" r="4.5" fill="#3CEB8C"/>
-<path d="M79.6 55.0 L93.4 47.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="101.239" cy="42.5" r="4.5" fill="#3CEB8C"/>
-</g>
+<!-- Fireworks: bursts in several colours (rbr_fireworks), 1.11.0. -->
+<path d="M62.6 53.4 L80.9 58.3 M59.2 59.2 L72.6 72.6 M53.4 62.6 L58.3 80.9 M46.6 62.6 L41.7 80.9 M40.8 59.2 L27.4 72.6 M37.4 53.4 L19.1 58.3 M37.4 46.6 L19.1 41.7 M40.8 40.8 L27.4 27.4 M46.6 37.4 L41.7 19.1 M53.4 37.4 L58.3 19.1 M59.2 40.8 L72.6 27.4 M62.6 46.6 L80.9 41.7" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88.6" cy="60.4" r="3.5" fill="#3CEB8C"/>
+<circle cx="78.3" cy="78.3" r="3.5" fill="#3CEB8C"/>
+<circle cx="60.4" cy="88.6" r="3.5" fill="#3CEB8C"/>
+<circle cx="39.6" cy="88.6" r="3.5" fill="#3CEB8C"/>
+<circle cx="21.7" cy="78.3" r="3.5" fill="#3CEB8C"/>
+<circle cx="11.4" cy="60.4" r="3.5" fill="#3CEB8C"/>
+<circle cx="11.4" cy="39.6" r="3.5" fill="#3CEB8C"/>
+<circle cx="21.7" cy="21.7" r="3.5" fill="#3CEB8C"/>
+<circle cx="39.6" cy="11.4" r="3.5" fill="#3CEB8C"/>
+<circle cx="60.4" cy="11.4" r="3.5" fill="#3CEB8C"/>
+<circle cx="78.3" cy="21.7" r="3.5" fill="#3CEB8C"/>
+<circle cx="88.6" cy="39.6" r="3.5" fill="#3CEB8C"/>
+<circle cx="50" cy="50" r="6" fill="#3CEB8C"/>
+<path d="M101.0 91.0 L113.0 91.0 M99.5 95.7 L109.2 102.8 M95.5 98.6 L99.2 110.0 M90.5 98.6 L86.8 110.0 M86.5 95.7 L76.8 102.8 M85.0 91.0 L73.0 91.0 M86.5 86.3 L76.8 79.2 M90.5 83.4 L86.8 72.0 M95.5 83.4 L99.2 72.0 M99.5 86.3 L109.2 79.2" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="119.0" cy="91.0" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="114.0" cy="106.3" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="101.0" cy="115.7" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="85.0" cy="115.7" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="72.0" cy="106.3" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="67.0" cy="91.0" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="72.0" cy="75.7" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="85.0" cy="66.3" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="101.0" cy="66.3" r="3" fill="#FF7FA8" data-accent="1"/>
+<circle cx="114.0" cy="75.7" r="3" fill="#FF7FA8" data-accent="1"/>
+<path d="M106.5 29.3 L113.0 32.0 M103.3 32.5 L106.0 39.0 M98.7 32.5 L96.0 39.0 M95.5 29.3 L89.0 32.0 M95.5 24.7 L89.0 22.0 M98.7 21.5 L96.0 15.0 M103.3 21.5 L106.0 15.0 M106.5 24.7 L113.0 22.0" fill="none" stroke="#FFD84A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="117.6" cy="33.9" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="107.9" cy="43.6" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="94.1" cy="43.6" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="84.4" cy="33.9" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="84.4" cy="20.1" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="94.1" cy="10.4" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="107.9" cy="10.4" r="2.5" fill="#FFD84A" data-accent="1"/>
+<circle cx="117.6" cy="20.1" r="2.5" fill="#FFD84A" data-accent="1"/>
+<path d="M29.0 104.0 L35.0 104.0 M27.5 107.5 L31.8 111.8 M24.0 109.0 L24.0 115.0 M20.5 107.5 L16.2 111.8 M19.0 104.0 L13.0 104.0 M20.5 100.5 L16.2 96.2 M24.0 99.0 L24.0 93.0 M27.5 100.5 L31.8 96.2" fill="none" stroke="#7FE3FF" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<circle cx="39.0" cy="104.0" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="34.6" cy="114.6" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="24.0" cy="119.0" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="13.4" cy="114.6" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="9.0" cy="104.0" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="13.4" cy="93.4" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="24.0" cy="89.0" r="2.5" fill="#7FE3FF" data-accent="1"/>
+<circle cx="34.6" cy="93.4" r="2.5" fill="#7FE3FF" data-accent="1"/>
 </svg>

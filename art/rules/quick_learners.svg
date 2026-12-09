@@ -1,16 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Quick Learners (rbr_quick_learners): Experience gained from battles increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M38 58 L38 84 Q64 100 90 84 L90 58 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M12 48 L64 26 L116 48 L64 70 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M104 54 L104 86" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="104" cy="90" r="6" fill="#3CEB8C"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Quick Learners: a graduation cap with a gold tassel and a spark (rbr_quick_learners), 1.11.0. -->
+<path d="M34 66 L64 80 L94 66 L94 92 Q64 112 34 92 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M64 16 L118 42 L64 68 L10 42 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M64 42 L106 52 L106 86" fill="none" stroke="#FFD84A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
+<circle cx="64" cy="42" r="5" fill="#FFD84A" data-accent="1"/>
+<path d="M101 86 L111 86 L115 112 L97 112 Z" fill="#FFD84A" stroke="#FFD84A" stroke-width="2" stroke-linejoin="round" data-accent="1"/>
+<path d="M22.0 71.0 L25.2 82.8 L37.0 86.0 L25.2 89.2 L22.0 101.0 L18.8 89.2 L7.0 86.0 L18.8 82.8 Z" fill="#FFE95C" data-accent="1"/>
+<path d="M110.0 7.0 L111.9 14.1 L119.0 16.0 L111.9 17.9 L110.0 25.0 L108.1 17.9 L101.0 16.0 L108.1 14.1 Z" fill="#F2F5FA" data-accent="1"/>
 </svg>

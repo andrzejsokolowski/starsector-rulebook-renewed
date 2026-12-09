@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Living Plating (rbr_living_plating): In combat, the ship you fly repairs {value}% of its maximum armor per second. -->
-<g>
-<path d="M30 36 L44 22 L84 22 L98 36 L98 92 L84 106 L44 106 L30 92 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 92 C40 86 40 56 72 40 C82 66 78 86 64 92 Z" fill="#3CEB8C"/>
-<path d="M64 92 Q62 72 70 56" fill="none" stroke="#175A36" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<!-- Living Plating: an armor plate with a plaster over its crack and a sprout growing from it (rbr_living_plating), 1.11.0. -->
+<path d="M24 48 L104 48 L118 62 L118 104 L104 118 L24 118 L10 104 L10 62 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M60 50 L68 66 L56 82 L68 98 L62 116" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24" cy="62" r="4.5" fill="#3CEB8C"/>
+<circle cx="104" cy="62" r="4.5" fill="#3CEB8C"/>
+<circle cx="24" cy="104" r="4.5" fill="#3CEB8C"/>
+<circle cx="104" cy="104" r="4.5" fill="#3CEB8C"/>
+<rect x="32" y="72" width="60" height="22" rx="11" fill="#F2C9A0" transform="rotate(-18 62 83)" data-accent="1"/>
+<rect x="52" y="74" width="20" height="18" fill="#F2F5FA" transform="rotate(-18 62 83)" data-accent="1"/>
+<path d="M60 50 Q56 36 62 22" fill="none" stroke="#B4F03C" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M60 30 Q38 32 34 12 Q56 10 60 30 Z" fill="#B4F03C" data-accent="1"/>
+<path d="M62 24 Q86 24 90 6 Q66 4 62 24 Z" fill="#B4F03C" data-accent="1"/>
 </svg>

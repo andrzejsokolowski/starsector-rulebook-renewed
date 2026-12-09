@@ -1,16 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Happy Tenants (rbr_lls_happy_tenants), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="58" cy="68" r="42" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
-<circle cx="44" cy="56" r="6" fill="#3CEB8C"/>
-<circle cx="72" cy="56" r="6" fill="#3CEB8C"/>
-<path d="M36 78 Q58 100 80 78" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Happy Tenants: a smiling face (rbr_lls_happy_tenants), 1.11.0. -->
+<circle cx="64" cy="66" r="46" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
+<path d="M42 58 Q50 44 58 58" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
+<path d="M70 58 Q78 44 86 58" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
+<path d="M38 74 Q64 106 90 74" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round"/>
+<circle cx="31" cy="76" r="8" fill="#FF7FA8" data-accent="1"/>
+<circle cx="97" cy="76" r="8" fill="#FF7FA8" data-accent="1"/>
+<path d="M104 40 C86 26 92 6 104 16 C116 6 122 26 104 40 Z" fill="#FF7FA8" data-accent="1"/>
 </svg>

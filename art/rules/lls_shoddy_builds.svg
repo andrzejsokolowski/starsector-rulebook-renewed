@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Shoddy Builds (rbr_lls_shoddy_builds), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M12 64 L58 24 L104 64 L94 64 L94 114 L22 114 L22 64 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<path d="M60 42 L48 62 L64 76 L50 94 L58 114" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Shoddy Builds: a leaning, cracked house held up by a plank (rbr_lls_shoddy_builds), 1.11.0. -->
+<g transform="rotate(-10 64 110)">
+<path d="M28 58 L63.0 26 L98 58 L90 58 L90 110 L36 110 L36 58 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M70 34 L62 54 L73 66 L60 86 L68 110" fill="none" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M42 68 L56 84 M56 68 L42 84" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<path d="M6 118 L122 118" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
+<path d="M112 116 L92 66" fill="none" stroke="#A9743A" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<rect x="10" y="104" width="16" height="9" fill="#C8642D" transform="rotate(-18 18 108)" data-accent="1"/>
 </svg>

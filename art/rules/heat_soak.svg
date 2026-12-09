@@ -1,15 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Heat Soak (rbr_heat_soak): Flux dissipation of your ships decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<rect x="22" y="84" width="84" height="22" rx="5" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linejoin="round"/>
-<path d="M34 84 L34 50 M52 84 L52 44 M70 84 L70 44 M88 84 L88 54" fill="none" stroke="#FF5064" stroke-width="10" stroke-linecap="round"/>
-<path d="M22 34 C28 28 34 40 40 34 M44 26 C50 20 56 32 62 26" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Heat Soak: a thermometer at its maximum, heat rising around it (rbr_heat_soak), 1.11.0. -->
+<rect x="50" y="8" width="28" height="86" rx="14" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round" />
+<circle cx="64" cy="96" r="22" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<path d="M84 24 L94 24 M84 40 L92 40 M84 56 L94 56" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="57" y="15" width="14" height="76" rx="7" fill="#F2F5FA" data-accent="1"/>
+<circle cx="64" cy="96" r="15" fill="#F2F5FA" data-accent="1"/>
+<rect x="60" y="18" width="8" height="76" rx="4" fill="#FF9A3C" data-accent="1"/>
+<circle cx="64" cy="96" r="11" fill="#FF9A3C" data-accent="1"/>
+<path d="M24 108 Q12 96 24 84 Q36 72 24 60 Q12 48 24 36 Q32 28 26 20" fill="none" stroke="#FFE95C" stroke-width="6" stroke-linecap="round" data-accent="1"/>
+<path d="M106 108 Q94 96 106 84 Q118 72 106 60" fill="none" stroke="#FFE95C" stroke-width="6" stroke-linecap="round" data-accent="1"/>
 </svg>

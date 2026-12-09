@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Thin Plating (rbr_thin_plating): Armor of your ships decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M30 36 L44 22 L84 22 L98 36 L98 92 L84 106 L44 106 L30 92 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30 64 L98 64" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="47" cy="39" r="6" fill="#FF5064"/>
-<circle cx="81" cy="39" r="6" fill="#FF5064"/>
-<circle cx="47" cy="89" r="6" fill="#FF5064"/>
-<circle cx="81" cy="89" r="6" fill="#FF5064"/>
+<!-- Thin Plating: a paper-thin armor sheet, shot through, one corner curling and one torn off (rbr_thin_plating), 1.11.0. -->
+<g transform="rotate(-5 64 64)">
+<path d="M14 26 Q32 16 50 24 Q68 32 86 20 L110 46 Q104 62 110 78 Q116 96 108 110 Q90 118 72 110 Q62 106 50 112 L46 100 L38 106 L32 92 L22 96 L16 80 Q10 52 14 26 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="50" cy="58" r="8" fill="#FF5064"/>
+<path d="M50 58 L38 48 L28 50" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 58 L66 54 L74 42" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 58 L58 76 L72 82 L78 98" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="98" cy="60" r="4" fill="#FF5064"/>
+<circle cx="100" cy="78" r="4" fill="#FF5064"/>
+<circle cx="98" cy="96" r="4" fill="#FF5064"/>
+<circle cx="24" cy="34" r="4" fill="#FF5064"/>
+<circle cx="40" cy="30" r="4" fill="#FF5064"/>
+<circle cx="58" cy="36" r="4" fill="#FF5064"/>
+<path d="M86 20 L110 46 L84 44 Q78 32 86 20 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="3" stroke-linejoin="round" data-accent="1"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<path d="M12 104 L27 107 L17 120 Z" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round"/>
 </svg>

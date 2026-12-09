@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Skimming Clerks (rbr_skimming_clerks): Income of your colonies decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<rect x="24" y="76" width="20" height="28" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="54" y="58" width="20" height="46" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="84" y="42" width="20" height="62" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14 106 L114 106" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Skimming Clerks: a cracked piggy bank leaking coins (rbr_skimming_clerks), 1.11.0. -->
+<ellipse cx="58" cy="52" rx="44" ry="32" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<rect x="96" y="42" width="20" height="22" rx="7" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
+<path d="M72 26 L82 9 L92 30 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round" />
+<rect x="28" y="76" width="14" height="23" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
+<rect x="76" y="76" width="14" height="23" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
+<path d="M15 46 Q6 42 9 34 Q14 28 18 35" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="84" cy="42" r="4.5" fill="#FF5064"/>
+<path d="M46 30 L68 30" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108 48 L108 58" fill="none" stroke="#FF5064" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M60 86 L52 72 L62 64 L54 52 L60 44" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="58" cy="95" r="8" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="50" cy="110" r="8" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="68" cy="112" r="8" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
 </svg>

@@ -1,17 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Restless Colonists (rbr_restless_colonists): Stability of your colonies decreased by {value}. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M64 26 L64 100 M40 104 L88 104 M24 38 L104 38" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="26" r="7" fill="#FF5064"/>
-<path d="M24 38 L12 72 M24 38 L36 72 M104 38 L92 72 M104 38 L116 72" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10 72 Q24 90 38 72 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90 72 Q104 90 118 72 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Restless Colonists: a raised fist between a pitchfork and a burning torch (rbr_restless_colonists), 1.11.0. -->
+<g transform="translate(66 0) scale(0.86 1) translate(-66 0)">
+<path d="M48 88 L80 88 L84 119 L44 119 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round" />
+<path d="M40 56 Q40 42 50 42 Q52 33 60 35 Q64 29 72 33 Q80 31 82 40 Q92 42 90 56 L88 80 Q86 90 76 90 L52 90 Q42 88 40 78 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round" />
+<path d="M52 44 L52 58 M63 39 L63 58 M74 42 L74 58" fill="none" stroke="#FF5064" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M42 78 L68 78 Q78 78 78 70 Q78 63 68 63 L48 63" fill="none" stroke="#FF5064" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<g transform="rotate(-3 26 120)">
+<path d="M26 117 L26 52" fill="none" stroke="#A9743A" stroke-width="6" stroke-linecap="round" data-accent="1"/>
+<path d="M15 16 L15 42 Q15 52 26 52 Q37 52 37 42 L37 16 M26 52 L26 14" fill="none" stroke="#AEB9C8" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+</g>
+<g transform="rotate(3 104 120)">
+<path d="M104 117 L104 64" fill="none" stroke="#A9743A" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<path d="M95 56 L113 56 L110 68 L98 68 Z" fill="#6E7A8C" data-accent="1"/>
+<path d="M104 9 C115 23 118 34 115 44 C111 56 97 56 93 44 C89 32 97 25 104 9 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M104 29 C109 37 111 42 108 48 C104 52 100 50 100 44 C100 38 102 34 104 29 Z" fill="#FFE95C" data-accent="1"/>
+</g>
 </svg>

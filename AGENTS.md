@@ -98,9 +98,10 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
 - `permanent` = true marks a one-time rule (it gives something once: Peerless, Omega Shard, Super Sol, Tachyon
   Labour, Full of Company, Delayed Potential, Birthday Present). After Confirm it can never be lowered or switched
   off (`RulePickerPanel.keepPermanent`, author, 2026-12-08); random rule effects never pick one.
-- Order (1.8.0): the picker and the README sort each grid by top points, then golden points: the hardest
-  negative rules and the most expensive positive rules first ("sort all the rules again by point cost", author,
-  2026-12-08). The `order` column follows the same order.
+- Order: every grid of the picker is sorted by what LEVEL I costs or gives, the most first, then the next levels,
+  then the name (1.11.0, author, 2026-12-09: "they should be sorted by level 1 rule cost, always"; 1.8.0 sorted by
+  the top level and 1.10.0's new levels scrambled that). The picker sorts from the points at run time, so a balance
+  change can never leave the order stale; the `order` column and the README keep pairs together by the same key.
 - `conflicts` names rules that can never be on with this one although they are not mirrors (Rescue Tugs and
   Ironman, Shadow Fleet and Celebrity; "make exclusions ... so they don't correlate", author, 2026-12-07).
   `RuleCatalog` makes the list symmetric; `RuleManager.excludes` covers mirrors and conflicts.
@@ -148,23 +149,33 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   (`RuleSpec.nameFor`; Low Rates' golden level is Heter Iska, named by the author). Economy holds trade and colony rules,
   Exploration also the fleet, character (experience, story points, levels), reputation, random-rule and
   no-effect rules. Old section names in other mods' rows are mapped by `Balance.legacyCategory`. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
-  Icons (1.3.0) have Unofficial New Game Plus's look: solid shapes, lighter at the top, a 2 px dark scanline every
-  4 px, a glow, gold badges. `art/render_icons.py` makes every PNG (`graphics/rulebook/rules/<name>.png`, 128 px,
-  drawn at 64 px): from an UNGP icon in `art/ungp` when `UNGP_SOURCES` names one, else from
-  `art/rules/<name>.svg`, read by colour: dark-filled shapes are bodies (solid), bright lines inside a body are cut
-  out, bright parts outside stay solid, pale shapes (badge, enemy skull) turn gold. The colour comes from the rule:
-  green / red. A rule with a golden level also gets a gold copy, `graphics/rulebook/rules/golden/<name>.png`
-  (`RuleSpec.goldenIcon`, checked by the build), drawn while the rule is at that level (1.6.0, author,
-  2026-12-07: "they "become" gold once level 4"); the tile's name turns gold too (`RuleTile.color(rule, level)`).
-  Since 1.10.0 gold means a golden level only (author, 2026-12-09: "Don't be afraid of using other colors. Your
-  usage of the same green with gold and red with gold is making it hard to read"): badges, markers and accents
-  are white when they would clash with the rule's colour, and an accent of another colour keeps it
-  (`accent_colour`). `UNGP_SOURCES` names a UNGP or Unofficial Rule Book (`urb/`, art/urb, MIT) picture only when its
-  effect is the same as the rule's ("it's hard to find the effect I'm looking for"); pictures on a filled square
-  (Skeleton King, The Unyielding, Doomslayer, Celebrity) are not used. Master Shipwrights is Picture Perfect (frame
-  corners off, stars marked cyan so they render white) and Clumsy Shipwrights its damaged copy, both hand-edited
-  in art/urb. Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
-  bright detail line inside its body.
+  Icons (1.11.0; the author's rules of 2026-12-09, after he rejected the 1.10 set): `art/render_icons.py` makes every
+  PNG (`graphics/rulebook/rules/<name>.png`, 128 px, drawn at 64 px).
+  - Every rule has its OWN sprite, and the sprite is a picture of a thing that shows the effect ("It needs to
+    resemble the effect"; "all sprites must be unique"). A rule and its mirror are two different pictures (a sad face
+    and a happy face, a plugged engine and a clean flame), never one drawing in two colours.
+  - Banned: up / down arrows (as a badge or as the idea) and skulls ("you're banned from using the down/up arrows as
+    well as skull icons"). There is no enemy marker and no more / less badge any more.
+  - Colour is real colour ("I just told you you can use COLOR. COLOR in general. Not change every gold to silver"):
+    the body is the rule's green or red, and the telling details have the colour the thing has (orange flames, gold
+    coins, cyan energy, steel, wood). Gold is not reserved for anything; never turn accents into one grey or white.
+  - A picture of Unofficial New Game Plus (`art/ungp`) or Unofficial Rule Book (`art/urb`, MIT) is used only for the
+    rule whose effect is the same as that picture's rule, once (`UNGP_SOURCES`; "I am used to those images and it's
+    hard to find the effect I'm looking for"), and shown as it is, in its own colours, at twice its size. Only the
+    purple milestone pictures are turned to the rule's colour (`RECOLOUR`). The ban beats the borrowed art: Guard
+    Fleet (a skull shield) is not used, Hardened Foes is drawn; the arrow marks of Naval Arms Race, Voyager and Low
+    Efficiency Repair are erased from their copies in `art/ungp`. Master Shipwrights is Picture Perfect in green with
+    white stars, Clumsy Shipwrights its damaged copy (both hand-edited in `art/urb`).
+  - Our drawings are `art/rules/<name>.svg`: a dark fill is a body (solid, rule colour), a bright line inside a body
+    is cut out, an element with `data-accent="1"` keeps its own colours and is drawn on top. The drawing guide is
+    `art/drawing-guide.md` (read it before drawing a sprite); his favourites to measure against: Wholesale Shells, Blood Lust,
+    Explosive Sniper, Plated Foes.
+  - Booming Trade is a line chart and Landlordsector's Rising / Falling Prices are bar charts, on his word; keep
+    look-alikes apart like that. `python art/render_icons.py --check` lists sprites that look alike and fails on
+    two with the same shape; the build fails when two rules share an icon file or two files are the same picture.
+  - A rule with a golden level also gets a gold copy, `graphics/rulebook/rules/golden/<name>.png`
+    (`RuleSpec.goldenIcon`, checked by the build), drawn while the rule is at that level (1.6.0); the tile's name
+    turns gold too (`RuleTile.color(rule, level)`). Edit the SVG or the table, never the PNG.
   `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
   modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is
   never shown or applied; on every load `RuleManager.cleanRetired` drops its level and undoes its changes. A

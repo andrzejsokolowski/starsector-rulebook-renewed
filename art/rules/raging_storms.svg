@@ -1,14 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Raging Storms (rbr_raging_storms): Damage from hyperspace storm strikes increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M34 70 C18 70 16 50 30 46 C30 28 52 22 60 34 C68 18 94 22 94 42 C110 42 114 66 98 70 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M66.0 56.0 L46.0 88.0 L60.0 88.0 L52.0 114.0 L80.0 78.0 L66.0 78.0 L76.0 56.0 Z" fill="#FF5064"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+<!-- Raging Storms: a swirling storm cloud throwing lightning at a tiny ship (rbr_raging_storms), 1.11.0. -->
+<path d="M24 62 Q9 60 10 46 Q11 33 25 32 Q27 15 46 14 Q60 8 74 16 Q93 9 103 26 Q118 28 118 45 Q118 62 103 62 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M58 38 a4 4 0 1 1 8 0 a9 9 0 1 1 -18 0 a14 14 0 1 1 28 0 a19 19 0 1 1 -38 0" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round"/>
+<path d="M34 64 L17 92 L29 90 L19 117 L44 84 L32 86 L44 64 Z" fill="#FFE95C" data-accent="1"/>
+<path d="M62 64 L52 84 L62 83 L58 100 L76 78 L66 79 L72 64 Z" fill="#FFE95C" data-accent="1"/>
+<path d="M92 64 L90 88 L100 84 L102 114 L114 76 L104 80 L104 64 Z" fill="#FFE95C" data-accent="1"/>
+<g transform="translate(66 106) rotate(65) scale(0.42)"><path d="M0 -40 L7 -28 L9 -10 L20 0 L26 18 L26 28 L14 26 L14 36 L5 36 L4 30 L-4 30 L-5 36 L-14 36 L-14 26 L-26 28 L-26 18 L-20 0 L-9 -10 L-7 -28 Z" fill="#F2F5FA" data-accent="1"/></g>
 </svg>

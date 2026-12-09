@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Model Tenants (rbr_lls_model_tenants), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="54" cy="40" r="19" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
-<path d="M16 114 Q16 70 54 70 Q92 70 92 114 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="7" stroke-linejoin="round"/>
-<path d="M54 80 L54 96" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
-<circle cx="54" cy="106" r="4" fill="#3CEB8C"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Model Tenants: a tenant with a halo holding the key (rbr_lls_model_tenants), 1.11.0. -->
+<circle cx="50" cy="52" r="24" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<path d="M8 120 Q8 86 50 86 Q92 86 92 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="41" cy="50" r="3.5" fill="#3CEB8C"/>
+<circle cx="59" cy="50" r="3.5" fill="#3CEB8C"/>
+<path d="M38 60 Q50 72 62 60" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="50" cy="14" rx="24" ry="7" fill="none" stroke="#FFD84A" stroke-width="6" data-accent="1"/>
+<circle cx="106" cy="52" r="11" fill="none" stroke="#FFD84A" stroke-width="6" data-accent="1"/>
+<path d="M106 63 L106 110 M106 92 L118 92 M106 106 L116 106" fill="none" stroke="#FFD84A" stroke-width="6" stroke-linecap="round" data-accent="1"/>
 </svg>

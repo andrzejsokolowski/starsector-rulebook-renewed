@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Charter of Governors (rbr_charter): Number of administrators you can employ increased by {value}. -->
-<g>
-<path d="M16 46 L64 18 L112 46 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 56 L32 90 M54 56 L54 90 M74 56 L74 90 M96 56 L96 90" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="18" y="94" width="92" height="12" rx="2" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Charter of Governors: a rubber stamp coming down on a sealed document (rbr_charter), 1.11.0. -->
+<path d="M8 94 L84 82 L122 100 L44 120 Z" fill="#F2F5FA" data-accent="1"/>
+<path d="M58 92 L80 89 M62 100 L96 95" fill="none" stroke="#AEB9C8" stroke-width="3.5" stroke-linecap="round" data-accent="1"/>
+<path d="M34 104 L26 122 L34 118 L40 124 L42 106 Z" fill="#FF5A5A" data-accent="1"/>
+<ellipse cx="38" cy="102" rx="11" ry="8" fill="#FF5A5A" stroke="#B5303A" stroke-width="2.5" data-accent="1"/>
+<g transform="translate(72 84) rotate(18)">
+<rect x="-30" y="-4" width="60" height="7" fill="#6E7A8C" data-accent="1"/>
+<rect x="-32" y="-24" width="64" height="20" rx="5" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<path d="M-8 -50 L8 -50 L12 -22 L-12 -22 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round" />
+<circle cx="0" cy="-62" r="16" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<path d="M-22 -14 L22 -14" fill="none" stroke="#3CEB8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
 </g>
 </svg>

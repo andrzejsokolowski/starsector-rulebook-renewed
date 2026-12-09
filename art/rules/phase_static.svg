@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Phase Static (rbr_phase_static): Time acceleration of enemy ships while phased decreased by {value}%, phase cloak cooldown increased by {value} -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-<circle cx="21" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<g transform="translate(50 74) scale(0.8) translate(-64 -64)">
-<path d="M64 18 L76 46 L76 60 L102 80 L102 94 L76 88 L72 106 L56 106 L52 88 L26 94 L26 80 L52 60 L52 46 Z" fill="#3CEB8C" fill-opacity="0.18" stroke="#3CEB8C" stroke-opacity="0.4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<g transform="translate(72 60) scale(0.8) translate(-64 -64)">
-<path d="M64 18 L76 46 L76 60 L102 80 L102 94 L76 88 L72 106 L56 106 L52 88 L26 94 L26 80 L52 60 L52 46 Z" fill="#175A36" stroke-dasharray="9 8" stroke="#3CEB8C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
-<path d="M8 20 A13 13 0 0 1 34 20 L34 25 Q34 29 29 30 L29 36 L13 36 L13 30 Q8 29 8 25 Z M12 22 A4.2 4.2 0 1 0 20.4 22 A4.2 4.2 0 1 0 12 22 Z M21.6 22 A4.2 4.2 0 1 0 30 22 A4.2 4.2 0 1 0 21.6 22 Z" fill="#B4F7D2" fill-rule="evenodd"/>
+<!-- Phase Static: a phase ship breaking up on a TV full of static (rbr_phase_static), 1.11.0. -->
+<path d="M64 30 L43 11 M64 30 L85 11" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="42" cy="11" r="3.5" fill="#175A36" stroke="#3CEB8C" stroke-width="3"/>
+<circle cx="86" cy="11" r="3.5" fill="#175A36" stroke="#3CEB8C" stroke-width="3"/>
+<rect x="11" y="30" width="106" height="82" rx="12" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<rect x="22" y="112" width="14" height="9" fill="#175A36"/><rect x="92" y="112" width="14" height="9" fill="#175A36"/>
+<path d="M25.8 48.4 L23.6 45.2 L51.0 40.1 L58.6 40.1 L71.6 48.4 Z" fill="#3CEB8C"/>
+<path d="M100.1 59.3 L41.4 59.3 L35.6 51.0 L83.7 51.0 L87.7 53.5 Z" fill="#3CEB8C"/>
+<path d="M90.8 61.9 L99.8 66.0 L90.8 70.1 L28.2 70.1 L31.1 66.0 L28.2 61.9 Z" fill="#3CEB8C"/>
+<path d="M99.1 72.7 L86.7 78.5 L82.7 81.0 L34.6 81.0 L40.4 72.7 Z" fill="#3CEB8C"/>
+<path d="M71.6 83.6 L58.6 91.9 L51.0 91.9 L23.6 86.8 L25.8 83.6 Z" fill="#3CEB8C"/>
+<circle cx="95" cy="104" r="4" fill="#3CEB8C"/>
+<circle cx="107" cy="104" r="4" fill="#3CEB8C"/>
+<path d="M20 104 L52 104" fill="none" stroke="#3CEB8C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M78 46.2 L86 53.2 L94 46.2 L102 53.2 L110 46.2" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" data-accent="1"/>
+<path d="M16 57.1 L24 64.1 L32 57.1 L40 64.1" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" data-accent="1"/>
+<path d="M70 78.8 L78 85.8 L86 78.8 L94 85.8 L102 78.8 L110 85.8" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" data-accent="1"/>
+<rect x="18" y="40" width="16" height="4" fill="#F2F5FA" data-accent="1"/>
+<rect x="20" y="90" width="12" height="4" fill="#F2F5FA" data-accent="1"/>
 </svg>

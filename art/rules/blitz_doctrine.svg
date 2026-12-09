@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Blitz Doctrine (rbr_blitz_doctrine): Deployment cost of your ships, in combat readiness and supplies, decreased by {value}%. -->
-<g>
-<path d="M79.4 19.0 L52.4 67.6 L70.4 67.6 L61.4 109.0 L95.6 55.0 L77.6 55.0 L90.2 19.0 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14 50 L36 50 M20 70 L40 70 M14 90 L30 90" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<!-- Blitz Doctrine: three ships charging in a wedge with a lightning bolt (rbr_blitz_doctrine), 1.11.0. -->
+<path d="M64.0 8.2 L72.4 29.8 L85.6 49.0 L85.6 58.6 L72.4 53.8 L70.0 65.8 L58.0 65.8 L55.6 53.8 L42.4 58.6 L42.4 49.0 L55.6 29.8 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M30.0 55.2 L38.4 76.8 L51.6 96.0 L51.6 105.6 L38.4 100.8 L36.0 112.8 L24.0 112.8 L21.6 100.8 L8.4 105.6 L8.4 96.0 L21.6 76.8 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M98.0 55.2 L106.4 76.8 L119.6 96.0 L119.6 105.6 L106.4 100.8 L104.0 112.8 L92.0 112.8 L89.6 100.8 L76.4 105.6 L76.4 96.0 L89.6 76.8 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="64" cy="39" r="4" fill="#3CEB8C"/>
+<circle cx="30" cy="86" r="4" fill="#3CEB8C"/>
+<circle cx="98" cy="86" r="4" fill="#3CEB8C"/>
+<path d="M72 63 L52 94 L63 94 L54 121 L78 86 L67 86 L76 63 Z" fill="#FFE95C" data-accent="1"/>
 </svg>

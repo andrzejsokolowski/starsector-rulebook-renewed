@@ -1,16 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Paper Soldiers (rbr_paper_soldiers), 1.8.0 raid and marine rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M22 88 Q22 32 62 30 Q100 32 100 88 L100 100 L22 100 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<path d="M34 70 L88 70" fill="none" stroke="#FF5064" stroke-width="7" stroke-linecap="round"/>
-<path d="M50 84 L50 100 M72 84 L72 100" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
-<path d="M48 44 Q62 38 76 44" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
+<!-- Paper Soldiers: a chain of paper-doll soldiers holding hands, a cut line with scissors under them (rbr_paper_soldiers), 1.11.0. -->
+<g transform="translate(27 0)">
+<path d="M-13 23 L-11 18 Q-10 6 0 6 Q10 6 11 18 L13 23 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="0" cy="27" r="7.5" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-7 37 L7 37 L18.5 51 L18.5 57 L7 47 L6 59 L13 90 L6 90 L0 68 L-6 90 L-13 90 L-6 59 L-7 47 L-18.5 57 L-18.5 51 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<g transform="translate(64 0)">
+<path d="M-13 23 L-11 18 Q-10 6 0 6 Q10 6 11 18 L13 23 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="0" cy="27" r="7.5" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-7 37 L7 37 L18.5 51 L18.5 57 L7 47 L6 59 L13 90 L6 90 L0 68 L-6 90 L-13 90 L-6 59 L-7 47 L-18.5 57 L-18.5 51 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(101 0)">
+<path d="M-13 23 L-11 18 Q-10 6 0 6 Q10 6 11 18 L13 23 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="0" cy="27" r="7.5" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-7 37 L7 37 L18.5 51 L18.5 57 L7 47 L6 59 L13 90 L6 90 L0 68 L-6 90 L-13 90 L-6 59 L-7 47 L-18.5 57 L-18.5 51 Z" fill="#661F28" stroke="#FF5064" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M50 108 L120 108" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-dasharray="8 6" data-accent="1"/>
+<g transform="translate(30 108)">
+<path d="M-8 5 L16 -6 M-8 -5 L16 6" fill="none" stroke="#F2F5FA" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<circle cx="-13" cy="6.5" r="5" fill="none" stroke="#F2F5FA" stroke-width="3.5" data-accent="1"/>
+<circle cx="-13" cy="-6.5" r="5" fill="none" stroke="#F2F5FA" stroke-width="3.5" data-accent="1"/>
+</g>
 </svg>

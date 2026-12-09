@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Clogged Engines (rbr_clogged_engines): Top speed of your ships in combat decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M26.0 26.0 L46.0 26.0 L76.0 64.0 L46.0 102.0 L26.0 102.0 L56.0 64.0 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M56.0 26.0 L76.0 26.0 L106.0 64.0 L76.0 102.0 L56.0 102.0 L86.0 64.0 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Clogged Engines: an engine nozzle plugged with sludge (rbr_clogged_engines), 1.11.0. -->
+<rect x="42" y="8" width="44" height="26" rx="5" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<path d="M48 34 L80 34 L100 88 L28 88 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M43 54 L85 54 M37 70 L91 70" fill="none" stroke="#FF5064" stroke-width="5"/>
+<path d="M22 88 Q28 76 40 84 Q50 74 62 84 Q74 74 86 84 Q100 76 106 88 Q112 98 102 104 Q98 122 90 106 Q80 112 72 104 Q64 126 56 106 Q46 112 40 104 Q30 112 26 102 Q16 96 22 88 Z" fill="#A9743A" data-accent="1"/>
+<circle cx="46" cy="92" r="4" fill="#5E3B1A" data-accent="1"/>
+<circle cx="78" cy="94" r="5" fill="#5E3B1A" data-accent="1"/>
+<circle cx="24" cy="118" r="5" fill="#A9743A" data-accent="1"/>
 </svg>

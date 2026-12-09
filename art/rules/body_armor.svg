@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Body Armor (rbr_body_armor), 1.8.0 raid and marine rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M58 14 L96 28 L96 60 Q96 96 58 114 Q20 96 20 60 L20 28 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="7" stroke-linejoin="round"/>
-<path d="M58 40 L58 88 M38 62 L78 62" fill="none" stroke="#3CEB8C" stroke-width="10" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Body Armor: a ballistic vest with a steel plate (rbr_body_armor), 1.11.0. -->
+<path d="M34 10 L52 10 Q54 30 64 30 Q74 30 76 10 L94 10 L100 40 Q98 54 110 58 L114 110 Q64 124 14 110 L18 58 Q30 54 28 40 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M20 70 L34 70 M94 70 L108 70" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 84 L34 84 M94 84 L108 84" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 96 L34 112 M50 98 L50 116 M78 98 L78 116 M94 96 L94 112" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 96 Q64 106 102 96" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 42 L80 42 L88 52 L88 88 L40 88 L40 52 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="3" stroke-linejoin="round" data-accent="1"/>
+<path d="M64 64 L50 58 M64 64 L57 78 M64 64 L74 76 M64 64 L79 60 M64 64 L66 49" fill="none" stroke="#232838" stroke-width="2.5" stroke-linecap="round" data-accent="1"/>
+<circle cx="64" cy="64" r="6" fill="#FFD84A" stroke="#B8801A" stroke-width="2" data-accent="1"/>
 </svg>

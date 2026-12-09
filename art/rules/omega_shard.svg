@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Omega Shard (rbr_omega_shard): Grants {value} Omega core, once per campaign. -->
-<g>
-<path d="M60 14 L88 40 L80 100 L58 114 L40 52 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M40 52 L66 58 L88 40 M66 58 L58 114" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Omega Shard: a jagged crystal shard with a glowing omega inside (rbr_omega_shard), 1.11.0. -->
+<path d="M62 9 L93 34 L101 82 L91 112 L79 97 L65 118 L51 99 L39 111 L27 80 L31 41 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M62 15 L42 45 L39 88" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 15 L88 43 L91 80" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 104 L23 97 L22 117 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M105 100 L117 108 L107 118 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="65" cy="64" r="27" fill="#7FE3FF" fill-opacity="0.25" data-accent="1"/>
+<g transform="translate(65 63)">
+<path d="M-20 22 L-7 22 L-7 15 A17 17 0 1 1 7 15 L7 22 L20 22" fill="none" stroke="#7FE3FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
+<path d="M-20 22 L-7 22 L-7 15 A17 17 0 1 1 7 15 L7 22 L20 22" fill="none" stroke="#F2F5FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
 </g>
 </svg>

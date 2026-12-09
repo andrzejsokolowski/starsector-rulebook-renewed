@@ -1,12 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Premium Seafood (rbr_premium_seafood): Every day your fleet gains {value} Volturnian Lobster while it has cargo space. -->
-<g>
-<path d="M56 56 L36 40 M72 56 L92 40 M58 42 Q52 24 58 12 M70 42 Q76 24 70 12" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30.0 34.0 L36.9 18.5 A17 17 0 1 1 18.2 21.8 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M98.0 34.0 L109.8 21.8 A17 17 0 1 1 91.1 18.5 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 106 L48 114 L52 100 L76 100 L80 114 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="53" y="84" width="22" height="14" rx="6" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="51" y="72" width="26" height="14" rx="6" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="64" cy="56" rx="16" ry="18" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Premium Seafood: a lobster on a plate, the serving dome lifted off it (rbr_premium_seafood), 1.11.0. -->
+<g transform="translate(66 54) rotate(12) scale(0.85)">
+<path d="M-44 0 A44 40 0 0 1 44 0 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round" />
+<rect x="-50" y="0" width="100" height="9" rx="4" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<circle cx="0" cy="-46" r="7" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/>
+<path d="M-30 -12 A32 30 0 0 1 -10 -32" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
 </g>
+<ellipse cx="64" cy="108" rx="56" ry="11" fill="#F2F5FA" stroke="#AEB9C8" stroke-width="3" data-accent="1"/>
+<path d="M98 92 L114 80 L118 92 L114 104 Z" fill="#FF5A5A" data-accent="1"/>
+<ellipse cx="92" cy="92" rx="7" ry="8" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<ellipse cx="82" cy="92" rx="7" ry="9" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<ellipse cx="72" cy="92" rx="7" ry="10" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<path d="M46 82 L42 73 M54 81 L52 71 M62 82 L62 72 M46 102 L42 111 M54 103 L52 113 M62 102 L62 112" fill="none" stroke="#FF5A5A" stroke-width="3.5" stroke-linecap="round" data-accent="1"/>
+<path d="M42 86 L30 78 M42 98 L30 106" fill="none" stroke="#FF5A5A" stroke-width="6" stroke-linecap="round" data-accent="1"/>
+<ellipse cx="52" cy="92" rx="16" ry="11" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<path d="M32 80 Q26 66 10 68 L19 75 L8 80 Q18 88 32 82 Z" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<path d="M32 104 Q26 118 10 116 L19 109 L8 104 Q18 96 32 102 Z" fill="#FF5A5A" stroke="#B5303A" stroke-width="2" data-accent="1"/>
+<circle cx="40" cy="88" r="2" fill="#232838" data-accent="1"/>
+<circle cx="40" cy="96" r="2" fill="#232838" data-accent="1"/>
 </svg>

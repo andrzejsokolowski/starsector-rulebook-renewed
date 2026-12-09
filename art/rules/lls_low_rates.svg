@@ -1,16 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Low Rates (rbr_lls_low_rates), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="58" cy="68" r="42" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
-<circle cx="44" cy="52" r="9" fill="none" stroke="#3CEB8C" stroke-width="6"/>
-<circle cx="72" cy="84" r="9" fill="none" stroke="#3CEB8C" stroke-width="6"/>
-<path d="M78 42 L38 94" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Low Rates: scissors cutting the percent sign in two (rbr_lls_low_rates), 1.11.0. -->
+<circle cx="38" cy="30" r="18" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<circle cx="38" cy="30" r="6" fill="#3CEB8C"/>
+<circle cx="94" cy="100" r="18" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<circle cx="94" cy="100" r="6" fill="#3CEB8C"/>
+<path d="M96 8 L110 18 L84 54 L70 44 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M54 74 L68 84 L40 122 L26 112 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M24 58 L92 62 L90 70 Z" fill="#AEB9C8" data-accent="1"/>
+<path d="M24 74 L92 62 L92 70 Z" fill="#F2F5FA" data-accent="1"/>
+<circle cx="14" cy="52" r="9" fill="none" stroke="#FF9A3C" stroke-width="6" data-accent="1"/>
+<circle cx="14" cy="80" r="9" fill="none" stroke="#FF9A3C" stroke-width="6" data-accent="1"/>
+<circle cx="40" cy="66" r="3" fill="#232838" data-accent="1"/>
 </svg>

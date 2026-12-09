@@ -1,21 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Green Crews (rbr_green_crews): Maximum combat readiness of your ships decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M18 86 A46 46 0 0 1 110 86 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M30.2 73.7 L37.7 76.4" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M46.0 54.8 L50.0 61.8" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64.0 50.0 L64.0 58.0" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M82.0 54.8 L78.0 61.8" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M97.8 73.7 L90.3 76.4" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 86 L86 56" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="86" r="9" fill="#FF5064"/>
-<path d="M14 100 L114 100" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Green Crews: an army helmet too big for its wearer, eyes peeking out under it, a fresh green sprout on top (rbr_green_crews), 1.11.0. -->
+<g transform="rotate(-6 64 70)">
+<path d="M34 90 Q38 118 62 118 Q86 118 92 90" fill="none" stroke="#DDA964" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<rect x="56" y="112" width="12" height="10" rx="2" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="3" data-accent="1"/>
+<circle cx="52" cy="101" r="6.5" fill="#F2F5FA" data-accent="1"/>
+<circle cx="76" cy="101" r="6.5" fill="#F2F5FA" data-accent="1"/>
+<circle cx="54" cy="102" r="3" fill="#232838" data-accent="1"/>
+<circle cx="78" cy="102" r="3" fill="#232838" data-accent="1"/>
+<path d="M16 86 C16 54 36 38 62 38 C90 38 106 56 108 78 L118 88 L110 93 L22 93 Q14 93 16 86 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M22 80 Q62 88 104 78" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 40 L58 26" fill="none" stroke="#7BE04A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M58 30 Q42 30 37 14 Q55 12 58 30 Z" fill="#7BE04A" data-accent="1"/>
+<path d="M58 27 Q74 27 81 12 Q62 9 58 27 Z" fill="#7BE04A" data-accent="1"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
 </svg>

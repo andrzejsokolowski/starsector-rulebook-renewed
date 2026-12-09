@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Loud Engines (rbr_loud_engines): Range at which your fleet can be detected increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="64" cy="64" r="11" fill="#FF5064"/>
-<path d="M46 44 A28 28 0 0 0 46 84 M82 44 A28 28 0 0 1 82 84" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 30 A48 48 0 0 0 32 98 M96 30 A48 48 0 0 1 96 98" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+<!-- Loud Engines: an engine nozzle blaring like a loudspeaker (rbr_loud_engines), 1.11.0. -->
+<rect x="9" y="44" width="24" height="40" rx="4" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<path d="M33 50 L33 78 L68 106 L68 22 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M43 46 L43 82 M55 36 L55 92" fill="none" stroke="#FF5064" stroke-width="6"/>
+<path d="M12 56 L30 56 M12 72 L30 72" fill="none" stroke="#FF5064" stroke-width="5"/>
+<path d="M72 46 Q92 54 96 64 Q92 74 72 82 Q80 64 72 46 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M75 56 Q86 60 88 64 Q86 68 75 72 Q79 64 75 56 Z" fill="#FFE95C" data-accent="1"/>
+<path d="M93.0 32.0 A52 52 0 0 1 93.0 96.0" fill="none" stroke="#FFE95C" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<path d="M101.0 19.8 A66 66 0 0 1 101.0 108.2" fill="none" stroke="#FFE95C" stroke-width="7" stroke-linecap="round" data-accent="1"/>
 </svg>

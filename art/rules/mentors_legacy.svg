@@ -1,8 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Mentor's Legacy (rbr_mentors_legacy): Maximum level of your officers increased by {value}. -->
-<g>
-<path d="M26 50 L64 26 L102 50 L102 62 L64 38 L26 62 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M26 74 L64 50 L102 74 L102 86 L64 62 L26 86 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M26 98 L64 74 L102 98 L102 110 L64 86 L26 110 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Mentor's Legacy: a rolled testament with a wax seal and ribbon, a quill beside it (rbr_mentors_legacy), 1.11.0. -->
+<g transform="rotate(-14 64 84)">
+<rect x="12" y="66" width="104" height="36" rx="8" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M25 72 Q16 84 25 96" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 72 Q112 84 103 96" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 75 L48 75" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M80 93 L94 93" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="55" y="63" width="18" height="42" fill="#FF5A5A" data-accent="1"/>
+</g>
+<path d="M58 98 L49 120 L55 116 L60 121 L67 100 Z" fill="#FF5A5A" data-accent="1"/>
+<path d="M66 100 L73 121 L78 115 L85 118 L76 96 Z" fill="#E04848" data-accent="1"/>
+<circle cx="64" cy="86" r="15" fill="#E5484D" stroke="#FF8A8A" stroke-width="3" data-accent="1"/>
+<path d="M64.0 78.0 L66.1 83.2 L71.6 83.5 L67.3 87.1 L68.7 92.5 L64.0 89.5 L59.3 92.5 L60.7 87.1 L56.4 83.5 L61.9 83.2 Z" fill="#FFD84A" data-accent="1"/>
+<g transform="translate(10 60) rotate(-34)">
+<path d="M22 0 Q30 -17 58 -16 Q80 -14 90 -2 Q80 13 56 14 Q32 14 22 0 Z" fill="#F2F5FA" data-accent="1"/>
+<path d="M0 0 L86 -1" fill="none" stroke="#6E7A8C" stroke-width="3" stroke-linecap="round" data-accent="1"/>
+<path d="M44 -15 L50 -5 M64 13 L58 4 M72 -14 L76 -6" fill="none" stroke="#6E7A8C" stroke-width="3" stroke-linecap="round" data-accent="1"/>
+<path d="M-4 0 L12 -4 L12 4 Z" fill="#AEB9C8" data-accent="1"/>
 </g>
 </svg>

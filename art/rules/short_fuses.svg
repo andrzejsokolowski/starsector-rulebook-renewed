@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Short Fuses (rbr_short_fuses): Peak performance time of your ships decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M42 24 L42 34 Q42 52 58 64 Q42 76 42 94 L42 104 L86 104 L86 94 Q86 76 70 64 Q86 52 86 34 L86 24 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M50 100 Q52 86 64 80 Q76 86 78 100 Z" fill="#FF5064"/>
-<path d="M54 40 L74 40 Q72 50 64 56 Q56 50 54 40 Z" fill="#FF5064"/>
-<path d="M32 22 L96 22 M32 106 L96 106" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Short Fuses: a round bomb whose fuse has burned down to a stub (rbr_short_fuses), 1.11.0. -->
+<circle cx="56" cy="78" r="38" fill="#661F28" stroke="#FF5064" stroke-width="6"/>
+<g transform="rotate(42 86 46)">
+<rect x="76" y="36" width="20" height="16" rx="2" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round" />
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<path d="M30 70 Q33 54 48 46" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 38 Q97 33 98 28" fill="none" stroke="#A9743A" stroke-width="6" stroke-linecap="round" data-accent="1"/>
+<path d="M100.0 6.0 L102.7 16.5 L112.0 11.0 L106.5 20.3 L117.0 23.0 L106.5 25.7 L112.0 35.0 L102.7 29.5 L100.0 40.0 L97.3 29.5 L88.0 35.0 L93.5 25.7 L83.0 23.0 L93.5 20.3 L88.0 11.0 L97.3 16.5 Z" fill="#FF9A3C" data-accent="1"/>
+<path d="M103.4 14.7 L102.8 20.2 L108.3 19.6 L104.0 23.0 L108.3 26.4 L102.8 25.8 L103.4 31.3 L100.0 27.0 L96.6 31.3 L97.2 25.8 L91.7 26.4 L96.0 23.0 L91.7 19.6 L97.2 20.2 L96.6 14.7 L100.0 19.0 Z" fill="#FFE95C" data-accent="1"/>
 </svg>

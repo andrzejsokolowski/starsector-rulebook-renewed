@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Ironman (rbr_ironman): Ships you lose in battle cannot be recovered. -->
-<g>
-<path d="M36 104 L36 52 A28 28 0 0 1 92 52 L92 104 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 48 L64 88 M50 62 L78 62" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M22 106 L106 106" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<!-- Ironman: a tombstone with a ship engraved on it (rbr_ironman), 1.11.0. -->
+<path d="M28 106 L28 46 Q28 10 64 10 Q100 10 100 46 L100 106 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<rect x="14" y="106" width="100" height="12" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
+<path d="M30 104 L98 104" fill="none" stroke="#FF5064" stroke-width="5"/>
+<g transform="translate(64 56) scale(0.86)"><path d="M0 -40 L7 -28 L9 -10 L20 0 L26 18 L26 28 L14 26 L14 36 L5 36 L4 30 L-4 30 L-5 36 L-14 36 L-14 26 L-26 28 L-26 18 L-20 0 L-9 -10 L-7 -28 Z" fill="#FF5064"/></g>
+<path d="M6 122 L10 102 L16 114 L22 96 L28 114 L32 106 L34 122 Z" fill="#7BE04A" data-accent="1"/>
+<path d="M94 122 L98 108 L103 116 L108 98 L114 114 L119 104 L122 122 Z" fill="#7BE04A" data-accent="1"/>
 </svg>

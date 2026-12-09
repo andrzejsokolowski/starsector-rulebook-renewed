@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Iron Quartermaster (rbr_iron_quartermaster): Maintenance supply use of your ships decreased by {value}%, fuel use decreased by {value}%. -->
-<g>
-<rect x="28" y="26" width="72" height="82" rx="8" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="46" y="16" width="36" height="18" rx="5" fill="#3CEB8C" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M42 54 L48 60 L58 48 M66 56 L88 56 M42 80 L48 86 L58 74 M66 82 L88 82" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<!-- Iron Quartermaster: a forklift lifting a stack of crates (rbr_iron_quartermaster), 1.11.0. -->
+<path d="M13 68 L58 68 L64 78 L64 104 L13 104 Q9 104 9 100 L9 72 Q9 68 13 68 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M17 68 L17 32 L50 32 L58 68" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="52" width="10" height="16" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<rect x="67" y="10" width="9" height="98" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M76 78 L120 78 L120 85 L84 85 L84 60 L76 60 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<rect x="86" y="48" width="34" height="30" fill="#A9743A" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<path d="M88 50 L118 76 M118 50 L88 76" fill="none" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<rect x="88" y="24" width="28" height="24" fill="#A9743A" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<path d="M90 26 L114 46 M114 26 L90 46" fill="none" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<rect x="93" y="7" width="20" height="17" fill="#A9743A" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<path d="M95 9 L111 22 M111 9 L95 22" fill="none" stroke="#6B4720" stroke-width="3" data-accent="1"/>
+<circle cx="25" cy="107" r="12" fill="#6E7A8C" stroke="#232838" stroke-width="3" data-accent="1"/>
+<circle cx="25" cy="107" r="4.5" fill="#AEB9C8" data-accent="1"/>
+<circle cx="54" cy="107" r="13" fill="#6E7A8C" stroke="#232838" stroke-width="3" data-accent="1"/>
+<circle cx="54" cy="107" r="5" fill="#AEB9C8" data-accent="1"/>
 </svg>

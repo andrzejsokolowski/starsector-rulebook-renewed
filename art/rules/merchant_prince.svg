@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Merchant Prince (rbr_merchant_prince): Tariffs at markets that are not yours decreased by {value} percentage points. Income of your colonies increase -->
-<g>
-<path d="M29.6 35.2 L47.6 50.0 L64.0 22.1 L80.4 50.0 L98.4 35.2 L90.2 71.3 L37.8 71.3 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="92" r="16" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="92" r="6.72" fill="#3CEB8C"/>
-<circle cx="36" cy="96" r="12" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="36" cy="96" r="5.04" fill="#3CEB8C"/>
-<circle cx="92" cy="96" r="12" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="92" cy="96" r="5.04" fill="#3CEB8C"/>
+<!-- Loan Shark: a shark with a gold coin in its jaws (rbr_merchant_prince), 1.11.0. -->
+<g transform="translate(68 66) rotate(-15) scale(0.88)">
+<path d="M58 -16 Q34 -26 10 -22 L0 -46 L-16 -19 Q-34 -14 -46 -8 L-62 -30 L-54 -2 L-60 16 L-44 6 Q-22 18 -2 18 L-10 36 L14 17 Q30 22 46 27 L24 2 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round" />
+<circle cx="30" cy="-13" r="3.8" fill="#3CEB8C"/>
+<path d="M8 -10 L6 5 M16 -10 L14 5" fill="none" stroke="#3CEB8C" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M28 0 L35 -3 L33 5 Z M36 -4 L43 -7 L41 1 Z M28 7 L34 14 L35 6 Z M34 14 L40 20 L41 12 Z" fill="#F2F5FA" data-accent="1"/>
+<circle cx="49" cy="5" r="11" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="49" cy="5" r="5" fill="none" stroke="#C8901A" stroke-width="2" data-accent="1"/>
 </g>
 </svg>

@@ -1,16 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Wide Command (rbr_wide_command): Number of officers you can command increased by {value}. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M28 106 Q28 74 64 74 Q100 74 100 106 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="48" r="18" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M38 40 L36 26 Q64 12 92 26 L90 40 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M34 42 L94 42" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Wide Command: three officers in peaked caps, shoulder to shoulder (rbr_wide_command), 1.11.0. -->
+<path d="M9 120 L9 90 Q9 76 20 74 L32 74 Q43 76 43 90 L43 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="26" cy="61" rx="11" ry="13" fill="#175A36" stroke="#3CEB8C" stroke-width="3"/>
+<path d="M11 50 Q5 32 26 30 Q47 32 41 50 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M18 78 L26 90 L34 78" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M11 49 L41 49" fill="none" stroke="#FFD84A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="26" cy="39" r="4" fill="#FFD84A" data-accent="1"/>
+<rect x="8" y="82" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<rect x="34" y="82" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<path d="M85 120 L85 90 Q85 76 96 74 L108 74 Q119 76 119 90 L119 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="102" cy="61" rx="11" ry="13" fill="#175A36" stroke="#3CEB8C" stroke-width="3"/>
+<path d="M87 50 Q81 32 102 30 Q123 32 117 50 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M94 78 L102 90 L110 78" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M87 49 L117 49" fill="none" stroke="#FFD84A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="102" cy="39" r="4" fill="#FFD84A" data-accent="1"/>
+<rect x="84" y="82" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<rect x="110" y="82" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<path d="M47 120 L47 72 Q47 58 58 56 L70 56 Q81 58 81 72 L81 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="64" cy="43" rx="11" ry="13" fill="#175A36" stroke="#3CEB8C" stroke-width="3"/>
+<path d="M49 32 Q43 14 64 12 Q85 14 79 32 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="4" stroke-linejoin="round"/>
+<path d="M56 60 L64 72 L72 60" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M49 31 L79 31" fill="none" stroke="#FFD84A" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<circle cx="64" cy="21" r="4" fill="#FFD84A" data-accent="1"/>
+<rect x="46" y="64" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<rect x="72" y="64" width="10" height="6" fill="#FFD84A" data-accent="1"/>
+<path d="M45 74 L45 120 M83 74 L83 120" fill="none" stroke="#3CEB8C" stroke-width="6"/>
 </svg>

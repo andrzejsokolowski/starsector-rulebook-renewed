@@ -1,3 +1,10 @@
+Version 1.11.0 (2026-12-09)
+- Every rule has its own picture now, and the picture shows what the rule does. A rule and its opposite are two different pictures, for example a plugged engine for Clogged Engines and a clean blue flame for Tuned Engines.
+- No more up and down arrows and no skull markers on the pictures.
+- Pictures taken from Unofficial New Game Plus and Unofficial Rule Book are shown in their own colors again, gold included, each on the rule with the same effect.
+- Landlordsector tab: new pictures, among them a sad face for Grumpy Tenants, a happy face for Happy Tenants, and falling and rising bar charts for the prices. Booming Trade is a line chart.
+- Rules in every grid are sorted by what level I costs or gives, the most first.
+
 Version 1.10.1 (2026-12-09)
 - The Landlordsector tab lost its small first levels too: most of its rules have two levels now (for example Hot Market +25/50% rent). Not a Landlord and Real Estate Empire keep their 1/2/3 homes.
 - Saves and presets keep the Landlordsector rules at the matching new level.

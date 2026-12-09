@@ -438,11 +438,13 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         for (RuleSpec rule : RuleCatalog.all()) {
             if (rule.section.equals(cat)) (rule.hard ? negative : positive).add(rule);
         }
-        // The dearest first: the highest cost among positive rules, the most points given among negative ones (top normal
-        // level), then the golden level's points, then the name (1.8.0, author, 2026-12-08: "Hardest rules go first in the
-        // negatives, and the most expensive positives also go first").
+        // Sorted by what level I costs or gives, the most first (1.11.0, author, 2026-12-09: "they should be sorted by
+        // level 1 rule cost, always"; 1.8.0 sorted by the top level, which 1.10.0's reshaped levels scrambled). Ties go
+        // by the next levels, then the name.
         java.util.Comparator<RuleSpec> byCost = java.util.Comparator
-                .comparingInt((RuleSpec r) -> -Math.abs(r.points(r.levels)))
+                .comparingInt((RuleSpec r) -> -Math.abs(r.points(1)))
+                .thenComparingInt(r -> -Math.abs(r.points(Math.min(2, r.topLevel()))))
+                .thenComparingInt(r -> -Math.abs(r.points(Math.min(3, r.topLevel()))))
                 .thenComparingInt(r -> -Math.abs(r.points(r.topLevel())))
                 .thenComparing(r -> r.name);
         positive.sort(byCost);

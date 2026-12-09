@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Phase Hunter (rbr_phase_hunter): Damage taken by enemy phase ships increased by {value}%. -->
-<g>
-<g transform="translate(68 64) scale(0.78) translate(-64 -64)">
-<g transform="translate(50 74) scale(0.8) translate(-64 -64)">
-<path d="M64 18 L76 46 L76 60 L102 80 L102 94 L76 88 L72 106 L56 106 L52 88 L26 94 L26 80 L52 60 L52 46 Z" fill="#3CEB8C" fill-opacity="0.18" stroke="#3CEB8C" stroke-opacity="0.4" stroke-width="12.8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<g transform="translate(72 60) scale(0.8) translate(-64 -64)">
-<path d="M64 18 L76 46 L76 60 L102 80 L102 94 L76 88 L72 106 L56 106 L52 88 L26 94 L26 80 L52 60 L52 46 Z" fill="#175A36" stroke-dasharray="9 8" stroke="#3CEB8C" stroke-width="12.8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-</g>
-<circle cx="64" cy="64" r="42" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 10 L64 34 M64 94 L64 118 M10 64 L34 64 M94 64 L118 64" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Phase Hunter: a harpoon through a ghostly phase ship (rbr_phase_hunter), 1.11.0. -->
+<path d="M66.0 11.6 L79.2 40.2 L94.6 64.4 L88.0 99.6 L66.0 84.2 L44.0 99.6 L37.4 64.4 L52.8 40.2 Z" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 7"/>
+<path d="M66.0 11.6 L79.2 40.2 L94.6 64.4 L88.0 99.6 L66.0 84.2 L44.0 99.6 L37.4 64.4 L52.8 40.2 Z" fill="#B57BFF" fill-opacity="0.3" data-accent="1"/>
+<path d="M9 106 Q4 118 18 119 Q34 120 44 112 Q56 104 66 112 Q76 120 94 116" fill="none" stroke="#F2F5FA" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<g transform="translate(11 104) rotate(-30)">
+<rect x="0" y="-4.5" width="66" height="9" rx="2" fill="#A9743A" data-accent="1"/>
+<path d="M8 -6 L8 6 M15 -6 L15 6" fill="none" stroke="#F2F5FA" stroke-width="3.5" data-accent="1"/>
+<rect x="64" y="-2.5" width="46" height="5" fill="#AEB9C8" data-accent="1"/>
+<path d="M124 0 L104 -7 L104 3 L108 4 L92 20 L116 7 Z" fill="#AEB9C8" data-accent="1"/>
+<path d="M96 -2 L84 -14 L90 -2 Z" fill="#AEB9C8" data-accent="1"/>
 </g>
 </svg>

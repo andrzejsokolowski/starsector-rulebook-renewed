@@ -1,15 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Handy Crews (rbr_lls_handy_crews), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M18 100 L56 62 L68 74 L30 112 Q22 116 16 110 Q12 104 18 100 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
-<path d="M50 54 Q46 30 66 22 L76 32 L70 44 L80 54 L92 48 L102 58 Q94 78 70 74 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
-<path d="M30 102 L54 78" fill="none" stroke="#3CEB8C" stroke-width="4" stroke-linecap="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+<!-- Handy Crews: an open toolbox full of tools (rbr_lls_handy_crews), 1.11.0. -->
+<path d="M42 74 L34 26" fill="none" stroke="#A9743A" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<rect x="16" y="10" width="36" height="16" rx="3" fill="#AEB9C8" transform="rotate(-10 34 18)" data-accent="1"/>
+<path d="M64 74 L64 44" fill="none" stroke="#AEB9C8" stroke-width="6" data-accent="1"/>
+<rect x="57" y="14" width="14" height="32" rx="5" fill="#FF9A3C" data-accent="1"/>
+<path d="M86 74 L94 34" fill="none" stroke="#AEB9C8" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<path d="M84 26 A11 11 0 1 0 106 30" fill="none" stroke="#AEB9C8" stroke-width="8" stroke-linecap="round" data-accent="1"/>
+<path d="M12 70 L116 70 L108 118 L20 118 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M17 86 L111 86" fill="none" stroke="#3CEB8C" stroke-width="5"/>
+<rect x="55" y="80" width="18" height="14" rx="2" fill="#3CEB8C"/>
 </svg>

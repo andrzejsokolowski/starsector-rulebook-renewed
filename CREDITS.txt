@@ -31,12 +31,13 @@ Some rule effects are adapted from Unofficial Rule Book by DemonX3, used under t
 - MSS Garuda (from MSS Garuda)
 - The challenge Junkyard Baron (idea from Junkyard Baron's Curse)
 
-Since 1.10.0 some rule icons are Unofficial Rule Book's icons by DemonX3 (MIT), recoloured: Prosperous Forging
-(Antagonism), Dazing Pilotage, Blight, Thin Insulator (Thin Insulation, Grounded Conduits), Jinxed, Reaper's Tax
-(Festering Damage, Patchwork Pride), Famine, Dementia (Delayed Potential), Wish Upon a Star, Hyperspace Drifter
-(Hyperspace Drifter, Heavy Drives), Weeping Fungus, Metalize (Scarred Veterans), Mirage (Phase Ghosts), Mental
-Warfare (Tireless Foes, Fraying Nerves), Same Old Story, and Picture Perfect (Master Shipwrights; its frame corners
-taken off, and a damaged copy for Clumsy Shipwrights). The source pictures are in art/urb.
+Some rule icons are Unofficial Rule Book's icons by DemonX3 (MIT), each on the rule with the same effect: Antagonism
+(Prosperous Forging), Deathless (Skeleton King), Dazing Pilotage, Blight, Thin Insulation (Thin Insulator), Jinxed,
+Festering Damage (Reaper's Tax), Shattering Hulls (Brittle Framing), Harsh Worlds (Grief of Demeter), Famine,
+Delayed Potential (Dementia), Wish Upon a Star, Hyperspace Drifter, Weeping Fungus, Doomslayer, Last Stand (The
+Unyielding), Scarred Veterans (Metalize), Phase Ghosts (Mirage), Fraying Nerves (Mental Warfare), Same Old Story,
+Celebrity, and Picture Perfect (Master Shipwrights, turned green with white stars; a damaged copy for Clumsy
+Shipwrights). The purple milestone pictures are turned green. The source pictures are in art/urb.
 
 Unofficial Rule Book licence:
 
@@ -69,9 +70,9 @@ The rule picker's look and layout come from Unofficial New Game Plus by Originem
 "Bootleg" by nnnnnnnnmnmnmnmnmnm), used with permission:
 - Code: the picker's layout and flow, UIRect, UIPanelManager and the animated background.
 - Art: the tile frame, the positive and negative marks and the background, by Originem, Light of Shadow
-  and Helai. Since 1.3.0 the rule icons of 65 rules are its rule icons (art/ungp), recoloured and given a
-  new finish by art/render_icons.py; the other rule icons are Rule Book's own art (art/rules, CC0) in the same
-  style.
+  and Helai. The rule icons of 59 rules are its rule icons (art/ungp), each on the rule with the same
+  effect and shown in their own colours (three purple milestone pictures turned green); the other rule icons are
+  Unofficial Rule Book's (listed above) or Rule Book's own art (art/rules, CC0).
 - Sounds: the four tile pick and drop sounds, and the sounds of Stay Calm, Ghost Reinforcements, Headhunting,
   Fraudulent, Bustling Fungus, Still Growing Up and Birthday Present.
 - The Headhunting target ring.

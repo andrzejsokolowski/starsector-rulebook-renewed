@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Slow Hangars (rbr_slow_hangars): Refit time of your fighters increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M24 106 L24 66 A40 40 0 0 1 104 66 L104 106" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M14 106 L114 106" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64.0 55.0 L85.2 98.8 L64.0 90.0 L42.8 98.8 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+<!-- Slow Hangars: a fighter stuck behind a pre-flight checklist (rbr_slow_hangars), 1.11.0. -->
+<g transform="translate(42 54)"><path d="M0 -40 L8 -14 L30 4 L30 14 L10 10 L12 26 L20 34 L20 40 L0 36 L-20 40 L-20 34 L-12 26 L-10 10 L-30 14 L-30 4 L-8 -14 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-10" rx="4" ry="9" fill="#FF5064"/></g>
+<rect x="64" y="46" width="56" height="74" rx="6" fill="#F2F5FA" stroke="#6E7A8C" stroke-width="4" data-accent="1"/>
+<rect x="80" y="38" width="24" height="14" rx="3" fill="#6E7A8C" data-accent="1"/>
+<path d="M72 62 h12 v12 h-12 Z M72 82 h12 v12 h-12 Z M72 101 h12 v12 h-12 Z" fill="none" stroke="#232838" stroke-width="3" data-accent="1"/>
+<path d="M92 68 L112 68 M92 88 L112 88 M92 107 L106 107" fill="none" stroke="#6E7A8C" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<path d="M73 67 L77 72 L85 60" fill="none" stroke="#2FB866" stroke-width="4" stroke-linecap="round" data-accent="1"/>
+<path d="M73 83 L83 93 M83 83 L73 93 M73 102 L83 112 M83 102 L73 112" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round" data-accent="1"/>
 </svg>

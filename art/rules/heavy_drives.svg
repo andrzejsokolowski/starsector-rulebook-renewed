@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Heavy Drives (rbr_heavy_drives): Burn level of your fleet decreased by {value}. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M64 14 C70 34 94 48 94 76 C94 96 80 108 64 108 C48 108 34 96 34 76 C34 62 40 54 46 46 C48 56 52 60 58 62 C56 46 58 30 64 14 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 66 C70 74 78 80 78 90 C78 98 72 102 64 102 C56 102 50 98 50 90 C50 82 58 76 64 66 Z" fill="#FF5064"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Heavy Drives: a ship chained to a heavy iron weight (rbr_heavy_drives), 1.11.0. -->
+<g transform="translate(88 40) rotate(45) scale(1.1)"><path d="M0 -40 L7 -28 L9 -10 L20 0 L26 18 L26 28 L14 26 L14 36 L5 36 L4 30 L-4 30 L-5 36 L-14 36 L-14 26 L-26 28 L-26 18 L-20 0 L-9 -10 L-7 -28 Z" fill="#661F28" stroke="#FF5064" stroke-width="4.5" stroke-linejoin="round"/><ellipse cx="0" cy="-8" rx="4.5" ry="9" fill="#FF5064"/></g>
+<ellipse cx="61" cy="68" rx="7" ry="4.5" fill="none" stroke="#AEB9C8" stroke-width="4" transform="rotate(-32 61 68)" data-accent="1"/>
+<ellipse cx="53" cy="73" rx="7" ry="4.5" fill="none" stroke="#AEB9C8" stroke-width="4" transform="rotate(58 53 73)" data-accent="1"/>
+<ellipse cx="45" cy="78" rx="7" ry="4.5" fill="none" stroke="#AEB9C8" stroke-width="4" transform="rotate(-32 45 78)" data-accent="1"/>
+<circle cx="36" cy="84" r="8" fill="none" stroke="#AEB9C8" stroke-width="6" data-accent="1"/>
+<path d="M20 90 L52 90 L64 120 L8 120 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="4" stroke-linejoin="round" data-accent="1"/>
+<path d="M18 108 L54 108" fill="none" stroke="#6E7A8C" stroke-width="5" data-accent="1"/>
 </svg>

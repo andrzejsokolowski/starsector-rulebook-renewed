@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Greedy Crews (rbr_greedy_crews): Monthly wages of your crew and marines doubled. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M32 82 L32 94 A32 11 0 0 0 96 94 L96 82 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="64" cy="82" rx="32" ry="11" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 62 L32 74 A32 11 0 0 0 96 74 L96 62 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="64" cy="62" rx="32" ry="11" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 42 L32 54 A32 11 0 0 0 96 54 L96 42 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="64" cy="42" rx="32" ry="11" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M34 62 A30 10 0 0 0 94 62 M34 82 A30 10 0 0 0 94 82" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="64" cy="42" rx="18" ry="5" fill="none" stroke="#FF5064" stroke-width="5"/>
+<!-- Greedy Crews: a crew cap on a heap of coins, a hand reaching for more (rbr_greedy_crews), 1.11.0. -->
+<g transform="translate(8 3) scale(0.92)">
+<path d="M17 52 L9 30 Q9 19 26 15 Q42 11 58 15 Q75 19 75 30 L67 52 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round" />
+<rect x="16" y="50" width="52" height="12" rx="3" fill="#661F28" stroke="#FF5064" stroke-width="5"/>
+<path d="M12 60 Q0 66 6 74 Q26 70 50 68 L50 60 Z" fill="#661F28" stroke="#FF5064" stroke-width="4" stroke-linejoin="round" />
+<path d="M20 50 L64 50" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="42" cy="33" r="7" fill="#FFD84A" data-accent="1"/>
 </g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#FFC2C9"/>
+<circle cx="17" cy="110" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="33" cy="110" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="49" cy="110" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="65" cy="110" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="25" cy="97" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="41" cy="97" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="57" cy="97" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="33" cy="84" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<circle cx="49" cy="84" r="9" fill="#FFD84A" stroke="#C8901A" stroke-width="2.5" data-accent="1"/>
+<rect x="73" y="79" width="25" height="9.5" rx="4.7" fill="#661F28"/>
+<rect x="69" y="91" width="29" height="9.5" rx="4.7" fill="#661F28"/>
+<rect x="74" y="103" width="24" height="9.5" rx="4.7" fill="#661F28"/>
+<rect x="94" y="79" width="24" height="33.5" rx="5" fill="#661F28"/>
+<path d="M97 82 L88 70 Q84 64 90 61 Q96 60 99 65 L110 82 Z" fill="#661F28"/>
+<rect x="110" y="75" width="11" height="41" rx="2" fill="#F2F5FA" data-accent="1"/>
 </svg>

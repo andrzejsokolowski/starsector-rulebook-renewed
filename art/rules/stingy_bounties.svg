@@ -1,16 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Stingy Bounties (rbr_stingy_bounties): Payment for bounties posted from now on decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M50 24 L78 24 L70 42 C92 52 106 70 104 88 C102 102 90 108 64 108 C38 108 26 102 24 88 C22 70 36 52 58 42 Z" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M54 42 L74 42" fill="none" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="80" r="14" fill="#661F28" stroke="#FF5064" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="64" cy="80" r="5.88" fill="#FF5064"/>
+<!-- Stingy Bounties: an empty purse turned upside down, a moth flying out (rbr_stingy_bounties), 1.11.0. -->
+<g transform="translate(54 58) rotate(-35) scale(0.72)">
+<path d="M-30 0 C-58 -8 -54 -44 -32 -54 C-16 -64 16 -64 32 -54 C54 -44 58 -8 30 0 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round" />
+<path d="M-17 -12 L-27 -36 M0 -15 L0 -42 M17 -12 L27 -36" fill="none" stroke="#FF5064" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-30 0 Q0 18 30 0 Q0 -10 -30 0 Z" fill="#30090F" data-accent="1"/>
+<path d="M-30 0 Q0 18 30 0" fill="none" stroke="#FFD84A" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<path d="M-30 0 Q0 -10 30 0" fill="none" stroke="#FFD84A" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<circle cx="0" cy="16" r="7" fill="#FFD84A" data-accent="1"/>
+<circle cx="0" cy="-11" r="7" fill="#FFD84A" data-accent="1"/>
 </g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<g transform="translate(90 92) rotate(25) scale(0.82)">
+<path d="M0 0 C-10 -24 -36 -28 -36 -8 C-36 4 -14 6 0 4 Z" fill="#F5E9A8" data-accent="1"/>
+<path d="M0 0 C10 -24 36 -28 36 -8 C36 4 14 6 0 4 Z" fill="#F5E9A8" data-accent="1"/>
+<path d="M0 4 C-12 6 -28 12 -24 22 C-18 30 -4 20 0 12 Z" fill="#D8C98A" data-accent="1"/>
+<path d="M0 4 C12 6 28 12 24 22 C18 30 4 20 0 12 Z" fill="#D8C98A" data-accent="1"/>
+<circle cx="-22" cy="-10" r="4.5" fill="#A9743A" data-accent="1"/>
+<circle cx="22" cy="-10" r="4.5" fill="#A9743A" data-accent="1"/>
+<ellipse cx="0" cy="6" rx="5" ry="14" fill="#A9743A" data-accent="1"/>
+<path d="M-2 -6 L-9 -20 M2 -6 L9 -20" fill="none" stroke="#A9743A" stroke-width="3.5" stroke-linecap="round" data-accent="1"/>
+</g>
 </svg>

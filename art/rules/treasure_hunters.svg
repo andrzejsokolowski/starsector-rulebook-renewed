@@ -1,15 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Treasure Hunters (rbr_treasure_hunters): Rare items found when salvaging derelicts and debris fields increased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M18 60 L36 36 L76 36 L94 60 L56 110 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M18 60 L94 60" fill="none" stroke="#3CEB8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M36 36 L46 60 L56 110 M76 36 L66 60 L56 110 M46 60 L56 36 L66 60" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- Treasure Hunters: a treasure map with a dashed path, an X and a shovel (rbr_treasure_hunters), 1.11.0. -->
+<path d="M10 36 L35 26 L60 36 L86 26 L86 106 L60 116 L35 106 L10 116 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M19 103 Q19 78 35 82 Q54 90 50 70 Q48 58 58 55" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-dasharray="10 6"/>
+<path d="M54 100 L62 86 L68 96 L73 89 L80 100" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 40 L78 58 M78 40 L62 58" fill="none" stroke="#FF5A5A" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<g transform="rotate(6 104 64)">
+<path d="M104 14 L104 82" fill="none" stroke="#A9743A" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<path d="M96 12 L112 12" fill="none" stroke="#A9743A" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<path d="M92 78 L116 78 L116 98 Q116 112 104 120 Q92 112 92 98 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="3" data-accent="1"/>
+<path d="M104 84 L104 102" fill="none" stroke="#6E7A8C" stroke-width="3" stroke-linecap="round" data-accent="1"/>
 </g>
-<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
 </svg>

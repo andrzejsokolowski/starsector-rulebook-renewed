@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Efficient Guns (rbr_efficient_guns): Flux cost of your weapons decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M27.0 106 L27.0 55.0 Q27.0 31.0 42 22 Q57.0 31.0 57.0 55.0 L57.0 106 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M27.0 85.0 L57.0 85.0" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M90.0 34.0 L68.0 72.0 L82.0 72.0 L74.0 106.0 L104.0 62.0 L90.0 62.0 L98.0 34.0 Z" fill="#3CEB8C"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
+<!-- Efficient Guns: a blaster with a leaf growing on it and a full battery (rbr_efficient_guns), 1.11.0. -->
+<path d="M8 46 L102 46 L102 52 L120 52 L120 64 L102 64 L102 70 L8 70 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M16 70 L46 70 L38 118 L8 118 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M46 86 Q66 90 68 70" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 58 L92 58" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 46 Q60 36 64 28" fill="none" stroke="#C6F23C" stroke-width="5" stroke-linecap="round" data-accent="1"/>
+<path d="M64 30 Q62 6 98 8 Q100 36 64 30 Z" fill="#C6F23C" data-accent="1"/>
+<path d="M68 27 L92 12" fill="none" stroke="#2FB866" stroke-width="3" stroke-linecap="round" data-accent="1"/>
+<path d="M62 34 Q42 34 34 16 Q58 14 62 34 Z" fill="#C6F23C" data-accent="1"/>
+<rect x="62" y="86" width="48" height="28" rx="5" fill="#F2F5FA" stroke="#6E7A8C" stroke-width="3" data-accent="1"/>
+<rect x="111" y="94" width="7" height="12" rx="2" fill="#6E7A8C" data-accent="1"/>
+<rect x="67" y="91" width="10" height="18" fill="#2FB866" data-accent="1"/>
+<rect x="81" y="91" width="10" height="18" fill="#2FB866" data-accent="1"/>
+<rect x="95" y="91" width="10" height="18" fill="#2FB866" data-accent="1"/>
 </svg>

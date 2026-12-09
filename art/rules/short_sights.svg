@@ -1,20 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Short Sights (rbr_short_sights): Range of enemy ballistic and energy weapons decreased by {value}%. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-<circle cx="21" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<circle cx="20" cy="72" r="6" fill="#3CEB8C"/>
-<circle cx="38" cy="72" r="6" fill="#3CEB8C"/>
-<circle cx="56" cy="72" r="6" fill="#3CEB8C"/>
-<circle cx="90" cy="72" r="20" fill="#175A36" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="90" cy="72" r="7" fill="#3CEB8C"/>
-<path d="M90 40 L90 46 M90 98 L90 104 M116 72 L110 72" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#B4F7D2"/>
-<path d="M8 20 A13 13 0 0 1 34 20 L34 25 Q34 29 29 30 L29 36 L13 36 L13 30 Q8 29 8 25 Z M12 22 A4.2 4.2 0 1 0 20.4 22 A4.2 4.2 0 1 0 12 22 Z M21.6 22 A4.2 4.2 0 1 0 30 22 A4.2 4.2 0 1 0 21.6 22 Z" fill="#B4F7D2" fill-rule="evenodd"/>
+<!-- Short Sights: thick glasses with one cracked lens (rbr_short_sights), 1.11.0. -->
+<path d="M11 62 L25 26 Q29 16 38 22 M117 62 L103 26 Q99 16 90 22" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="22.5" fill="none" stroke="#3CEB8C" stroke-width="10"/>
+<circle cx="92" cy="76" r="22.5" fill="none" stroke="#3CEB8C" stroke-width="10"/>
+<path d="M58 70 Q64 60 70 70" fill="none" stroke="#3CEB8C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="76" r="18.5" fill="#7FE3FF" fill-opacity="0.45" data-accent="1"/>
+<circle cx="92" cy="76" r="18.5" fill="#7FE3FF" fill-opacity="0.45" data-accent="1"/>
+<path d="M34.1 75.3 L34.1 74.9 L34.2 74.4 L34.4 74.0 L34.8 73.6 L35.2 73.2 L35.7 72.9 L36.3 72.7 L37.0 72.7 L37.7 72.8 L38.4 73.0 L39.0 73.4 L39.6 73.9 L40.1 74.5 L40.5 75.3 L40.7 76.2 L40.8 77.1 L40.7 78.0 L40.4 79.0 L39.9 79.9 L39.2 80.7 L38.3 81.4 L37.3 81.9 L36.2 82.2 L35.0 82.3 L33.7 82.2 L32.5 81.8 L31.4 81.2 L30.3 80.4 L29.5 79.3 L28.8 78.1 L28.3 76.7 L28.2 75.2 L28.3 73.7 L28.7 72.2 L29.4 70.8 L30.3 69.5 L31.6 68.4 L33.0 67.6 L34.6 67.0 L36.3 66.7 L38.1 66.7 L39.9 67.1 L41.6 67.8 L43.1 68.9 L44.5 70.3 L45.6 71.9 L46.4 73.7 L46.8 75.7 L46.8 77.8 L46.5 79.8 L45.7 81.8 L44.6 83.7 L43.1 85.3 L41.4 86.6 L39.3 87.6 L37.1 88.2 L34.8 88.4 L32.4 88.1 L30.1 87.4 L28.0 86.2" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-linecap="round" data-accent="1"/>
+<path d="M97 68 L109 58 M97 68 L83 60 M97 68 L77 80 M97 68 L95 93 M97 68 L110 82 M89 64 L95 78 L104 75" fill="none" stroke="#F2F5FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
 </svg>

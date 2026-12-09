@@ -343,6 +343,23 @@ tasks.register('checkReleaseFiles') {
                 else if (!unlock.startsWith('achievement:') && !unlock.startsWith('challenge:')) problems << "rules.csv ${id}: goldenUnlock options must be achievement:<id> or challenge:<id>"
             }
         }
+        // Every rule has its own sprite (1.11.0, author, 2026-12-09: "all sprites must be unique"): no two live rules
+        // name the same icon file, and no two icon files are the same picture. art/render_icons.py --check also lists
+        // the ones that only look alike.
+        def iconOwner = [:], iconHash = [:]
+        lines.drop(1).findAll { it.trim() && !it.startsWith('#') }.each { line ->
+            def cells = parseCsv(line)
+            if (cells.size() != header.size()) return
+            def row = [header, cells].transpose().collectEntries { it }
+            if (row.retired == 'true' || !row.icon) return
+            if (iconOwner.containsKey(row.icon)) problems << "rules.csv ${row.id}: shares its icon with ${iconOwner[row.icon]}"
+            iconOwner[row.icon] = row.id
+            def f = file(row.icon)
+            if (!f.isFile()) return
+            def hash = java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString()
+            if (iconHash.containsKey(hash)) problems << "rules.csv ${row.id}: its icon is the same picture as ${iconHash[hash]}'s"
+            iconHash[hash] = row.id
+        }
         // No two golden levels share their first unlock option, and none uses a rule's own unlock (1.8.0, author,
         // 2026-12-08: "I really don't want repeat unlocks"); the fallbacks after the first may repeat.
         def firstOptions = [:]

@@ -1,17 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-<!-- Rent Control (rbr_lls_rent_control), 1.9.0 Landlordsector rules. -->
-<defs>
-<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
-<rect width="128" height="128" fill="#fff"/>
-<circle cx="107" cy="21" r="21" fill="#000"/>
-</mask>
-</defs>
-<g mask="url(#cut)">
-<path d="M12 64 L58 24 L104 64 L94 64 L94 114 L22 114 L22 64 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
-<ellipse cx="58" cy="104" rx="18" ry="5" fill="none" stroke="#FF5064" stroke-width="4"/>
-<ellipse cx="58" cy="93" rx="18" ry="5" fill="none" stroke="#FF5064" stroke-width="4"/>
-<ellipse cx="58" cy="82" rx="18" ry="5" fill="none" stroke="#FF5064" stroke-width="4"/>
-<path d="M40 82 L40 104 M76 82 L76 104" fill="none" stroke="#FF5064" stroke-width="4"/>
-</g>
-<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+<!-- Rent Control: the rent coin squeezed in a clamp (rbr_lls_rent_control), 1.11.0. -->
+<path d="M98 16 L26 16 L26 112 L98 112 L98 94 L44 94 L44 34 L98 34 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<rect x="75" y="72" width="10" height="50" fill="#AEB9C8" data-accent="1"/>
+<rect x="66" y="66" width="28" height="9" rx="3" fill="#AEB9C8" data-accent="1"/>
+<path d="M64 122 L96 122" fill="none" stroke="#AEB9C8" stroke-width="7" stroke-linecap="round" data-accent="1"/>
+<circle cx="80" cy="50" r="15" fill="#FFD84A" stroke="#8A6A10" stroke-width="3" data-accent="1"/>
+<path d="M71 53 L80 43 L89 53 L86 53 L86 59 L74 59 L74 53 Z" fill="#8A6A10" data-accent="1"/>
 </svg>
