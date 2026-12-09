@@ -126,6 +126,15 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   shift1100 / trim1100 / trim1101) moves old saves once per pass (`RuleManager.reshapeLevels`, keys
   `rbr_reshaped<pass>`; a shifted rule a running challenge needs stays at full level) and the presets file
   (`reshaped<pass>` in it; `RuleSpec.reshapedLevel`, `RESHAPE_PASSES`). A later reshape adds a new pass.
+- 2.0.0 (author, 2026-12-09: "the third level of combat rules should be whole numbers. You don't have to be
+  mathematically exactly 1.5"): combat levels are whole numbers, 12.5/25/37.5 -> 15/30/45, 7.5/15/22.5 -> 10/20/30,
+  2.5/5/7.5 -> 3/6/9, 37.5/75/112.5 -> 40/80/120, 1.25/2.5/3.75 -> 1/2/4. He suggested 15/30/50, but 50% is the golden
+  level of most of those rules, so level III stops at 45. Dull Blades is 10/20/30 (2/7/12 points): its golden level is
+  -40% and stays the smallest of the damage-taken chain. Points were kept (only Dull Blades changed).
+- The Combat tab holds only rules that act in battle ("in general I want combat rules to have only combat-layer
+  stuff", 2026-12-09). Rules working on the campaign map belong in Exploration or Economy: Pristine Foes / Junker
+  Foes (fleet quality) and Blood Lust (days without a battle) in Exploration, Arms Limitation Treaty in Economy (his
+  choice).
 
 ## Build
 

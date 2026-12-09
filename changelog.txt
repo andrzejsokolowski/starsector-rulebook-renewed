@@ -1,3 +1,8 @@
+Version 2.0.0 (2026-12-09)
+- Combat rules have whole numbers at every level: for example Sharp Gunnery is 15/30/45% instead of 12.5/25/37.5%, Veteran Crews 10/20/30%. Dull Blades is 10/20/30% and costs 2/7/12.
+- The Combat tab only holds rules that act in battle: Pristine Foes, Junker Foes and Blood Lust moved to Exploration, Arms Limitation Treaty to Economy.
+- Flagship's picture no longer has the PHOENIX lettering on it.
+
 Version 1.11.0 (2026-12-09)
 - Every rule has its own picture now, and the picture shows what the rule does. A rule and its opposite are two different pictures, for example a plugged engine for Clogged Engines and a clean blue flame for Tuned Engines.
 - No more up and down arrows and no skull markers on the pictures.
