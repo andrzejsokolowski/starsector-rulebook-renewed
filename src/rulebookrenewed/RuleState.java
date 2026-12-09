@@ -38,6 +38,13 @@ public final class RuleState {
         return Math.min(level, rule.topLevel());
     }
 
+    /** The level as stored, not capped by the rule's levels (1.10.0: for moving old saves to reshaped rules). */
+    static int storedLevel(RuleSpec rule) {
+        if (Global.getSector() == null) return 0;
+        Integer level = levels().get(rule.id);
+        return level == null ? 0 : level;
+    }
+
     public static void setLevel(RuleSpec rule, int level) {
         if (level <= 0) levels().remove(rule.id);
         else levels().put(rule.id, Math.min(level, rule.topLevel()));

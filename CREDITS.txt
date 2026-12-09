@@ -31,6 +31,13 @@ Some rule effects are adapted from Unofficial Rule Book by DemonX3, used under t
 - MSS Garuda (from MSS Garuda)
 - The challenge Junkyard Baron (idea from Junkyard Baron's Curse)
 
+Since 1.10.0 some rule icons are Unofficial Rule Book's icons by DemonX3 (MIT), recoloured: Prosperous Forging
+(Antagonism), Dazing Pilotage, Blight, Thin Insulator (Thin Insulation, Grounded Conduits), Jinxed, Reaper's Tax
+(Festering Damage, Patchwork Pride), Famine, Dementia (Delayed Potential), Wish Upon a Star, Hyperspace Drifter
+(Hyperspace Drifter, Heavy Drives), Weeping Fungus, Metalize (Scarred Veterans), Mirage (Phase Ghosts), Mental
+Warfare (Tireless Foes, Fraying Nerves), Same Old Story, and Picture Perfect (Master Shipwrights; its frame corners
+taken off, and a damaged copy for Clumsy Shipwrights). The source pictures are in art/urb.
+
 Unofficial Rule Book licence:
 
 MIT License

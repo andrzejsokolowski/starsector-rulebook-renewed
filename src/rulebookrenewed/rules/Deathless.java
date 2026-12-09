@@ -35,8 +35,8 @@ public final class Deathless implements RuleEffect {
         // Golden level (1.7.0): every enemy ship, capitals at full recovery too.
         boolean golden = rule.isGolden(level);
         if (!golden && !midSize && !flagship) return;
-        float share = Math.min(1f, value / 100f);
-        if (ship.isCapital() && !golden) share *= 0.5f;
+        // Capitals get half the value: 25% at level I (50), 50% at II (100), 75% at III (150; 1.10.0).
+        float share = ship.isCapital() && !golden ? Math.min(1f, value / 200f) : Math.min(1f, value / 100f);
         ship.addListener(new Recovery(ship, share, RuleEffect.modId(rule), rule.name));
     }
 

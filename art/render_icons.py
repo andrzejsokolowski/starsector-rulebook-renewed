@@ -39,27 +39,61 @@ SIZE = 128
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 
-# Our icon name -> UNGP icon file (art/ungp/<file>.png).
+# Our icon name -> UNGP icon file (art/ungp/<file>.png), or "urb/<file>" for an Unofficial Rule Book icon
+# (art/urb/<file>.png, MIT). 1.10.0 (author, 2026-12-09: "use UNGP's images where the effect is the same [...] I am
+# used to those images and it's hard to find the effect I'm looking for"): only where the effect is the same; a rule
+# whose picture showed another effect (Technology Blockade on the S-mod rules) went back to its own drawing.
 UNGP_SOURCES = {n: n for n in [
     "besieged", "black_in_black", "blood_lust", "bustling_fungus", "century_war", "collector", "critical_hit",
     "cruising_hunting", "dangerous_sector", "deep_space_fear", "endurance", "experimental_shunt",
     "explosive_sniper", "fragment_graveyard", "fraudulent", "full_of_company", "glados", "gravity_disruptor",
     "headhunting", "industrial_zone", "infighting_book", "inflation", "make_an_exception", "monotonous_teller",
     "more_logistics", "naval_treaty", "order66", "phasing_ghost", "sneaker", "spy", "stay_calm", "tach_labour",
-    "take_highland", "tech_revolution", "thermodynamics", "wholesale_shells", "work_hard"]}
+    "take_highland", "tech_revolution", "thermodynamics", "wholesale_shells", "work_hard",
+    "birthday_present", "entropius_mind", "still_growing_up"]}
 UNGP_SOURCES.update({
-    "slow_learners": "amnesia", "quick_learners": "amnesia", "idle_cores": "glados",
-    "deadly_foes": "edamage_increase", "dull_blades": "edamage_decrease",
-    "efficient_drives": "efficient_fuel", "leaky_tanks": "efficient_fuel", "same_old_story": "galatia_underachiever",
-    "lone_legend": "john_wick", "reinforced_plating": "layered_armor", "thin_plating": "layered_armor",
-    "low_compatibility": "low_interchangeability", "slow_repairs": "low_repairtech", "quick_repairs": "low_repairtech",
-    "free_trade": "mercantilism", "price_gouging": "mercantilism", "ironman": "no_way_back",
-    "long_guns": "oppressive_distance", "short_sights": "oppressive_distance", "raging_storms": "rain_pour",
-    "rich_wrecks": "salvaging", "picked_clean": "salvaging", "omega_shard": "son_of_core",
-    "calm_currents": "storm_rider", "clumsy_shipwrights": "techlock", "master_shipwrights": "techlock",
-    "costly_deployments": "twice_the_effort", "cheap_deployments": "twice_the_effort",
+    "idle_cores": "glados",
+    "deadly_foes": "edamage_increase", "dull_blades": "edamage_increase",          # Naval Arms Race: enemy damage
+    "hardened_foes": "edamage_decrease", "brittle_foes": "edamage_decrease",      # Guard Fleet: enemy damage taken
+    "plated_foes": "layered_armor", "rusted_foes": "layered_armor",               # Layered Armor: enemy armor
+    "efficient_drives": "efficient_fuel", "leaky_tanks": "efficient_fuel",
+    "garbled_orders": "galatia_underachiever", "crisp_orders": "galatia_underachiever",  # command points
+    "swift_pursuers": "john_wick", "lumbering_hunters": "john_wick",              # burn of fleets after you
+    "low_compatibility": "low_interchangeability",
+    "slow_repairs": "low_repairtech", "quick_repairs": "low_repairtech",
+    "busy_lanes": "mercantilism", "remote_colonies": "mercantilism",              # accessibility
+    "long_guns": "oppressive_distance", "short_sights": "oppressive_distance",
+    "rich_wrecks": "salvaging", "picked_clean": "salvaging",
+    "calm_currents": "storm_rider", "raging_storms": "storm_rider",
+    "cramped_hulls": "techlock",                                                  # Technology Blockade: OP
+    "airforce_rebuild": "twice_the_effort",                                       # Emergent Airforce Rebuild
     "keen_sensors": "wide_radar", "blind_spots": "wide_radar",
+    "swarming_wings": "striker_school", "grounded_wings": "striker_school",        # enemy fighter replacement
+    "hungry_fleet": "disarmament_agreement", "lean_logistics": "disarmament_agreement",  # supplies a month
+    "flagship": "hss_phoenix",
+    # Not taken: Deathless (Skeleton King), Last Stand (The Unyielding), Doomslayer and Celebrity, whose pictures sit
+    # on a filled square that turns into a solid block in the rule's colour.
+    "antagonism": "urb/prosperous_forging", "dazing_pilotage": "urb/dazing_pilotage",
+    "blight": "urb/blight", "thin_insulation": "urb/thin_insulator", "grounded_conduits": "urb/thin_insulator",
+    "jinxed": "urb/jinxed", "festering_damage": "urb/reapers_tax",
+    "patchwork_pride": "urb/reapers_tax", "famine": "urb/famine", "delayed_potential": "urb/dementia",
+    "wish_upon_a_star": "urb/wish_upon_a_star", "drifter": "urb/hyperspatial_drifter",
+    "heavy_drives": "urb/hyperspatial_drifter", "weeping_fungus": "urb/weeping_fungus",
+    "scarred_veterans": "urb/metalize", "phase_ghosts": "urb/mirage",
+    "tireless_foes": "urb/mental_warfare", "fraying_nerves": "urb/mental_warfare", "same_old_story": "urb/spxpdebuff",
+    # Picture Perfect (author: "make the increased max S-mods perk that icon, as well as the opposite - But for the
+    # negative perk, add damage to the ship instead of stars"): its frame corners taken off, the damaged copy made
+    # from it by hand (stars filled with the hull, cracks and holes cut).
+    "master_shipwrights": "urb/picture_perfect", "clumsy_shipwrights": "urb/picture_perfect_damaged",
 })
+
+
+def source_png(name):
+    src = UNGP_SOURCES[name]
+    if src.startswith("urb/"):
+        return os.path.join(ROOT, "art", "urb", src[4:] + ".png")
+    return os.path.join(UNGP, src + ".png")
+
 
 RAMP = {  # dark, base, light
     "positive": ((14, 70, 40), (60, 235, 140), (190, 255, 220)),
@@ -67,6 +101,26 @@ RAMP = {  # dark, base, light
     "golden": ((90, 60, 8), (255, 200, 80), (255, 240, 190)),
 }
 GOLD = (255, 216, 74)
+# 1.10.0 (author, 2026-12-09: "Don't be afraid of using other colors. Your usage of the same green with gold and red
+# with gold is making it hard to read [...] picture perfect can be green with white stars"): gold is for golden levels
+# only. The body takes the rule's green or red; badges, markers and accents that would clash with it (gold, or a hue
+# near the rule's own) are white; an accent of another colour keeps it.
+WHITE = (238, 243, 248)
+RULE_HUE = {"positive": 0.41, "negative": 0.98}
+
+
+def accent_colour(rgb, kind):
+    if kind == "golden":
+        return GOLD
+    r, g, b = rgb
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    if s < 0.25 or v == 0:
+        return WHITE
+    d = min(abs(h - RULE_HUE[kind]), 1 - abs(h - RULE_HUE[kind]))
+    if d < 0.2 or 0.07 <= h <= 0.2:
+        return WHITE
+    scale = 235 / max(r, g, b)
+    return tuple(min(255, int(c * scale)) for c in rgb)
 BODY_LUM = 0.84          # a solid body takes the base colour
 SHAPES = {"path", "circle", "rect", "ellipse", "polygon", "polyline", "line"}
 
@@ -162,7 +216,14 @@ def from_svg(path):
     alpha = ImageChops.subtract(solid, cuts)
     accent = _layer(path, lambda i, k: k == "accent")
     lum = Image.new("L", (SIZE, SIZE), int(255 * BODY_LUM))
-    return {"lum": lum, "alpha": ImageChops.lighter(alpha, accent)}, accent
+    return {"lum": lum, "alpha": ImageChops.lighter(alpha, accent)}, _white(accent)
+
+
+def _white(mask):
+    """An accent layer: white where the mask is set."""
+    out = Image.new("RGBA", (SIZE, SIZE), (255, 255, 255, 0))
+    out.putalpha(mask)
+    return out
 
 
 def from_ungp(png_path, svg_path):
@@ -176,31 +237,33 @@ def from_ungp(png_path, svg_path):
             y2 = y - 2 if (y % 4) >= 2 else min(SIZE - 1, y + 2)
             r2, g2, b2, _ = src.getpixel((x, y2))
             v = max(r, g, b, r2, g2, b2)
+            rgb = (r, g, b) if max(r, g, b) >= max(r2, g2, b2) else (r2, g2, b2)
             h, s, _ = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-            vals[(x, y)] = (v, a, h, s)
+            vals[(x, y)] = (v, a, h, s, rgb)
             if a > 40 and s > 0.35:
                 hues.append(h)
     main = sorted(hues)[len(hues) // 2] if hues else 0
-    lit = sorted(v for v, a, _, _ in vals.values() if a > 40)
+    lit = sorted(v for v, a, _, _, _ in vals.values() if a > 40)
     top = (lit[int(len(lit) * 0.92)] if lit else 255) or 255
-    lum, alpha, accent = (Image.new("L", (SIZE, SIZE), 0) for _ in range(3))
-    for (x, y), (v, a, h, s) in vals.items():
+    lum, alpha = (Image.new("L", (SIZE, SIZE), 0) for _ in range(2))
+    accent = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    for (x, y), (v, a, h, s, rgb) in vals.items():
         if a < 20:
             continue
         alpha.putpixel((x, y), a)
         d = min(abs(h - main), 1 - abs(h - main))
-        if s > 0.45 and d > 0.12 and v > 150 and 0.08 <= h <= 0.2:   # a gold highlight
-            accent.putpixel((x, y), 255)
+        if s > 0.4 and d > 0.12 and v > 110:   # an accent in another colour than the main one (1.10.0: any colour)
+            accent.putpixel((x, y), rgb + (255,))
         else:
             lum.putpixel((x, y), int(255 * min(1.0, BODY_LUM * v / top)))
     if os.path.isfile(svg_path):
         cut = _mask_of(svg_path)
         if cut is not None:
             alpha = ImageChops.multiply(alpha, cut)
-            accent = ImageChops.multiply(accent, cut)
+            accent.putalpha(ImageChops.multiply(accent.getchannel("A"), cut))
         marks = _layer(svg_path, lambda i, k: k == "accent")
         alpha = ImageChops.lighter(alpha, marks)
-        accent = ImageChops.lighter(accent, marks)
+        accent = Image.alpha_composite(accent, _white(marks))
     return {"lum": lum, "alpha": alpha}, accent
 
 
@@ -233,8 +296,9 @@ def finish(shade, kind, accent):
             a = alpha.getpixel((x, y))
             if a == 0:
                 continue
-            if accent.getpixel((x, y)) > 127:
-                c = GOLD
+            ac = accent.getpixel((x, y))
+            if ac[3] > 127:
+                c = accent_colour(ac[:3], kind)
             else:
                 l = lum.getpixel((x, y)) / 255.0
                 c = _lerp(dark, base, min(1.0, l * 1.1)) if l < 0.9 else _lerp(base, light, (l - 0.9) * 4)
@@ -264,7 +328,7 @@ def rule_kinds():
 def render(name, kind, golden=False):
     svg = os.path.join(SRC, name + ".svg")
     if name in UNGP_SOURCES:
-        shade, accent = from_ungp(os.path.join(UNGP, UNGP_SOURCES[name] + ".png"), svg)
+        shade, accent = from_ungp(source_png(name), svg)
     else:
         shade, accent = from_svg(svg)
     # A plain 8-bit RGBA PNG: no colour profile, gamma or dpi chunks.

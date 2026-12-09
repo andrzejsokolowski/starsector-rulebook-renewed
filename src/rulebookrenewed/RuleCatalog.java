@@ -118,6 +118,7 @@ public final class RuleCatalog {
         for (String other : str(row, "conflicts").split("[|]")) if (!other.trim().isEmpty()) spec.conflicts.add(other.trim());
         spec.permanent = str(row, "permanent").equalsIgnoreCase("true");
         spec.goldenName = str(row, "goldenName");
+        spec.reshape = str(row, "reshape");
         return spec;
     }
 

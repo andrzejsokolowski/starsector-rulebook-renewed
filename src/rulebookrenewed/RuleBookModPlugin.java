@@ -42,6 +42,7 @@ public final class RuleBookModPlugin extends BaseModPlugin {
         // Applies this save's rules and undoes the last save's (Ludd's Song changes a game-wide value).
         Unlocks.migrate();
         RuleManager.cleanRetired();
+        RuleManager.reshapeLevels();
         RuleManager.refreshAll();
         achievementsrenewed.api.Achievements.check();
         Challenges.check();

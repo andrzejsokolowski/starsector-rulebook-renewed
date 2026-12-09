@@ -109,6 +109,20 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   challenge reward does something no other rule does. A rule too small or too rare to notice is removed.
   Single-level rules may pair a mechanic with its price (Loyal Hands, Industrial Zone).
 - A text per level is written with `||` in the description (Clumsy Shipwrights level 3).
+- Levels since 1.10.0 (author, 2026-12-09: "a 5% change isn't that big. If someone picks a rule at all, it should
+  come with a movement in balance"): Combat rules keep three levels but start higher: level I is the old level II, II
+  the old III, III the old III plus the II->III step (12.5/25/37.5, 25/50/75; counts 2/3/4, which only have to rise by
+  one, the build's count exception). Points by the 1.4.0 formula with the new top rated T x 1.5^1.5, so the old
+  values cost what they did and the new III costs more (up to 22 for Deathless and Dazing Pilotage: above the old
+  "10 per level" line, because the level is half again as strong). A golden level the new III would reach was raised
+  (Doomslayer 90%, Century War 90%, Phase Hunter 100%, Grounded Conduits a fifth); a negative golden level gives more
+  than the new top. Economy and Exploration rules lost the small level I ("remove most levels of rules where it's a
+  very small number, for example 10% in thin patrols (not for combat rules, however)"): two levels, the old II and
+  III, points 0.35 x top and top. Kept as they were: count rules (+1/+2/+3), rules with a text per level,
+  Technological Revolution (the author's 4/8/12) and the Landlordsector tab (graded on 2026-12-09). Busy Lanes is
+  20/50 (golden 100). The `reshape` column (shift / trim) moves old saves once (`RuleManager.reshapeLevels`, key
+  `rbr_reshaped1100`; a shifted rule a running challenge needs stays at full level) and the presets file
+  (`reshaped1100` in it; `RuleSpec.reshapedLevel`).
 
 ## Build
 
@@ -139,7 +153,15 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   out, bright parts outside stay solid, pale shapes (badge, enemy skull) turn gold. The colour comes from the rule:
   green / red. A rule with a golden level also gets a gold copy, `graphics/rulebook/rules/golden/<name>.png`
   (`RuleSpec.goldenIcon`, checked by the build), drawn while the rule is at that level (1.6.0, author,
-  2026-12-07: "they "become" gold once level 4"); the tile's name turns gold too (`RuleTile.color(rule, level)`). Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
+  2026-12-07: "they "become" gold once level 4"); the tile's name turns gold too (`RuleTile.color(rule, level)`).
+  Since 1.10.0 gold means a golden level only (author, 2026-12-09: "Don't be afraid of using other colors. Your
+  usage of the same green with gold and red with gold is making it hard to read"): badges, markers and accents
+  are white when they would clash with the rule's colour, and an accent of another colour keeps it
+  (`accent_colour`). `UNGP_SOURCES` names a UNGP or Unofficial Rule Book (`urb/`, art/urb, MIT) picture only when its
+  effect is the same as the rule's ("it's hard to find the effect I'm looking for"); pictures on a filled square
+  (Skeleton King, The Unyielding, Doomslayer, Celebrity) are not used. Master Shipwrights is Picture Perfect (frame
+  corners off, stars marked cyan so they render white) and Clumsy Shipwrights its damaged copy, both hand-edited
+  in art/urb. Edit the SVG or the table, never the PNG; a shape that renders as a blob needs a
   bright detail line inside its body.
   `retired` = true marks a rule taken out of the book whose changes stay in saves (market, fleet or character
   modifiers: Roomy Hulls, Fox's Patience, Loyal Colonists, Criminal Imperium, Trade Embargo, EW Smog). It is

@@ -21,16 +21,35 @@ public final class Presets {
 
     private Presets() {}
 
+    /** Written once the presets hold 1.10.0's levels (RuleSpec.reshapedLevel). */
+    private static final String RESHAPED = "reshaped1100";
+
     private static JSONObject root() {
         try {
             if (Global.getSettings().fileExistsInCommon(FILE)) {
                 String text = Global.getSettings().readTextFileFromCommon(FILE);
-                if (text != null && !text.trim().isEmpty()) return new JSONObject(text);
+                if (text != null && !text.trim().isEmpty()) return reshaped(new JSONObject(text));
             }
         } catch (Exception e) {
             LOG.error("Rule Book: could not read " + FILE, e);
         }
         return new JSONObject();
+    }
+
+    /** Presets saved before 1.10.0 get the reshaped rules' new levels, once; the file is written back. */
+    private static JSONObject reshaped(JSONObject root) throws Exception {
+        if (root.optBoolean(RESHAPED, false)) return root;
+        for (int slot = 1; slot <= SLOTS; slot++) {
+            JSONObject preset = root.optJSONObject("preset" + slot);
+            if (preset == null) continue;
+            for (RuleSpec rule : RuleCatalog.all()) {
+                if (!preset.has(rule.id)) continue;
+                preset.put(rule.id, rule.reshapedLevel(preset.optInt(rule.id, 0), false));
+            }
+        }
+        root.put(RESHAPED, true);
+        Global.getSettings().writeTextFileToCommon(FILE, root.toString(2));
+        return root;
     }
 
     public static boolean exists(int slot) {
@@ -55,6 +74,7 @@ public final class Presets {
     public static void save(int slot, Map<String, Integer> levels) {
         try {
             JSONObject root = root();
+            root.put(RESHAPED, true);
             JSONObject preset = new JSONObject();
             for (Map.Entry<String, Integer> e : levels.entrySet()) preset.put(e.getKey(), e.getValue());
             root.put("preset" + slot, preset);

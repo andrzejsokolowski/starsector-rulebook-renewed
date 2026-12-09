@@ -68,6 +68,24 @@ public final class RuleSpec {
         return goldenName;
     }
 
+    /**
+     * How 1.10.0 reshaped the levels (the author's balance notes, 2026-12-09), for moving old saves and presets:
+     * "shift" (Combat: level I is the old II, II the old III, III new) or "trim" (the old level I is gone), else empty.
+     * Set by RuleCatalog from the reshape column.
+     */
+    String reshape = "";
+
+    /**
+     * The level a save or preset from before 1.10.0 means now. Every reshaped rule had three normal levels. The old
+     * golden level stays golden. keepTop: a shifted rule that a running challenge needs at full level stays there.
+     */
+    public int reshapedLevel(int old, boolean keepTop) {
+        if (old <= 0 || reshape.isEmpty()) return old;
+        if (old > 3) return topLevel();
+        if (old == 3 && keepTop) return levels;
+        return Math.max(1, old - 1);
+    }
+
     /** Rules that can never be on together with this one (both ways; filled in by RuleCatalog). */
     final Set<String> conflicts = new LinkedHashSet<>();
     public final RuleEffect effect;

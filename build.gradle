@@ -189,7 +189,7 @@ tasks.register('checkReleaseFiles') {
         def rulesFile = file('data/config/rulebook/rules.csv')
         def lines = rulesFile.readLines('UTF-8')
         def header = lines[0].split(',', -1) as List
-        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'permanent', 'retired', 'goldenName'].each {
+        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'permanent', 'retired', 'goldenName', 'reshape'].each {
             if (!header.contains(it)) problems << "rules.csv has no ${it} column"
         }
         def parseCsv = { String line ->
@@ -241,6 +241,7 @@ tasks.register('checkReleaseFiles') {
             // A mod's own category (1.9.0) exists only with that mod: its rules must require it.
             if (row.section == 'Landlordsector' && row.requiredMod != 'landlordsector') problems << "rules.csv ${row.id}: the Landlordsector tab is for rules that require landlordsector"
             if (row.goldenName && !golden) problems << "rules.csv ${row.id}: goldenName needs a golden level"
+            if (row.reshape && !(row.reshape in ['shift', 'trim'])) problems << "rules.csv ${row.id}: reshape is shift, trim or empty"
             // Points grow by steps that never shrink (4|9|15, not 6|9|15). The golden level is outside the
             // steps: a positive one costs what the top level costs, a negative one gives at least as much.
             def allPts = row.points.tokenize('|').collect { it.trim() as int }
@@ -260,7 +261,10 @@ tasks.register('checkReleaseFiles') {
             if (vals.size() > 1) {
                 if ((1..<vals.size()).every { vals[it] < vals[it - 1] }) vals = vals.collect { 1d / it }
                 def vSteps = [vals[0]] + (1..<vals.size()).collect { vals[it] - vals[it - 1] }
-                if ((1..<vSteps.size()).any { vSteps[it] < vSteps[it - 1] - 1e-9 }) problems << "rules.csv ${row.id}: values ${row.values} have a smaller step after a bigger one (count from 0)"
+                // Count rules (whole numbers: officers, skills, hullmods) only have to rise by one each level: since
+                // 1.10.0 combat counts go 2/3/4 ("start off with a level 2 number as the level 1", author, 2026-12-09).
+                boolean count = vals.every { Math.abs(it - Math.rint(it)) < 1e-9 } && (1..<vals.size()).every { vals[it] - vals[it - 1] >= 1 - 1e-9 }
+                if (!count && (1..<vSteps.size()).any { vSteps[it] < vSteps[it - 1] - 1e-9 }) problems << "rules.csv ${row.id}: values ${row.values} have a smaller step after a bigger one (count from 0)"
             }
             // A rule with several levels names its number, unless it has a text per level (||).
             if (!row.description.contains('{value}') && (row.levels as int) > 1 && !row.description.contains('||')) problems << "rules.csv ${row.id}: description has no {value}"

@@ -1,3 +1,16 @@
+Version 1.10.0 (2026-12-09)
+- Combat rules start stronger: level I is the old level II, level II the old level III, and a new level III goes past it (for example Sharp Gunnery 12.5/25/37.5%). The new level III costs or gives more points.
+- On the Economy and Exploration tabs most rules lost their small first level and have two levels (for example Thin Patrols 25/50%). Rules that count something (+1/+2/+3 burn level, officers, stability) keep three levels.
+- Busy Lanes: accessibility +20/50%, golden level +100% and never below 100%.
+- Calm Currents costs 1/2 points.
+- Garbled Orders' golden level gives 6 points.
+- Full of Company's golden level: the independents and the pirates are never hostile to you.
+- Golden levels raised where the new level III reached them: Doomslayer (maneuverability -90%), Century War (enemy stations take 90% less damage), Phase Hunter (+100% damage to phase ships), Grounded Conduits (vents in a fifth of the overload time).
+- Deathless' new level III also brings capital ships back to 75%.
+- Saves and presets from older versions keep their rules at the matching new level.
+- Rules use the Unofficial New Game Plus or Unofficial Rule Book picture wherever the effect is the same (for example Guard Fleet on Hardened Foes and Brittle Foes, Technology Blockade on Cramped Hulls). Pictures that showed a different effect are replaced.
+- Icons use more colours: gold marks a golden level only, badges and markers are white. Master Shipwrights shows Picture Perfect's ship with white stars, Clumsy Shipwrights the same ship damaged.
+
 Version 1.9.0 (2026-12-09)
 - New Landlordsector tab with its own points, shown with Landlordsector 1.17.0 or newer: 22 rules about your homes in 11 pairs. Rent Control / Hot Market (rent), Shoddy Builds / Solid Foundations (wear), Price Gougers / Handy Crews (repair prices), Pricey Contractors / Flat-Pack Furniture (renovation prices), Bad Omens / Good Neighbors (bad events), Problem Tenants / Model Tenants (bad tenant traits), Empty Halls / Waiting List (applicants), Grumpy Tenants / Happy Tenants (tenant happiness), Falling Prices / Rising Prices (home values), Modern Day Reality / Low Rates (mortgage interest), Not a Landlord / Real Estate Empire (how many homes you can own).
 - Every Landlordsector rule has a golden level, opened by its own Landlordsector achievement.
