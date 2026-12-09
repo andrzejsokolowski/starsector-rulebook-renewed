@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Good Neighbors (rbr_lls_good_neighbors), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<path d="M24 66 Q12 66 12 54 Q12 42 26 40 Q30 22 50 22 Q66 22 72 34 Q86 32 90 46 Q100 48 100 58 Q100 68 88 68 L30 68 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="7" stroke-linejoin="round"/>
+<path d="M58 72 L38 100 L54 100 L44 122 L80 88 L63 88 L74 72 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M30 52 Q40 44 50 50" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+</svg>

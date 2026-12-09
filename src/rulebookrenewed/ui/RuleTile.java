@@ -90,7 +90,9 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         name.setAlignment(Alignment.MID);
         panel.addUIElement(nameElement).inTL(4f, 0f);
         float lineHeight = name.computeTextHeight("Ag");
-        int lines = Math.max(2, lines(name, rule.name, WIDTH - 8f));
+        // The golden level's own name (Heter Iska) may be longer than the rule's.
+        String longest = rule.goldenName().length() > rule.name.length() ? rule.goldenName() : rule.name;
+        int lines = Math.max(2, lines(name, longest, WIDTH - 8f));
         nameBottom = NAME_TOP + lines * lineHeight + 2f;
 
         TooltipMakerAPI costElement = panel.createUIElement(WIDTH, 22f, false);
@@ -132,7 +134,7 @@ public final class RuleTile extends BaseCustomUIPanelPlugin {
         button.setChecked(level > 0);
         button.setEnabled(!locked && !blocked);
         Color color = locked || blocked ? Misc.getGrayColor() : color(rule, level);
-        name.setText(locked ? "[ ? ]" : rule.name);
+        name.setText(locked ? "[ ? ]" : rule.nameFor(level));
         name.setColor(color);
         cost.setText(locked ? "" : costText(rule, level));
         cost.setColor(locked || blocked ? Misc.getGrayColor()

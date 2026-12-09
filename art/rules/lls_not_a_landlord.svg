@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Not a Landlord (rbr_lls_not_a_landlord), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<path d="M6 86 L21 71 L36 86 L36 116 L6 116 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M44 76 L62 54 L80 76 L80 116 L44 116 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M88 86 L103 71 L118 86 L118 116 L88 116 Z" fill="#661F28" stroke="#FF5064" stroke-width="5" stroke-linejoin="round"/>
+<path d="M62 94 L62 116 M21 100 L21 116 M103 100 L103 116" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+</svg>

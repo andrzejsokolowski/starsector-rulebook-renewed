@@ -27,6 +27,29 @@ public final class Balance {
     public static final List<String> CATEGORIES = Collections.unmodifiableList(
             Arrays.asList("Combat", "Economy", "Exploration"));
 
+    /**
+     * Every category a rule may name: the three above, then categories of other mods that have a tab only while
+     * their rules are loaded (1.9.0, Landlordsector; author, 2026-12-08: "a separate category that exists only if
+     * the mod is installed alongside rulebook renewed").
+     */
+    public static final List<String> ALL_CATEGORIES = Collections.unmodifiableList(
+            Arrays.asList("Combat", "Economy", "Exploration", "Landlordsector"));
+
+    /** The picker's tabs: the three main categories always, a mod's category only when it has rules. */
+    public static List<String> categories() {
+        List<String> out = new java.util.ArrayList<>(CATEGORIES);
+        for (String cat : ALL_CATEGORIES) {
+            if (out.contains(cat)) continue;
+            for (RuleSpec rule : RuleCatalog.all()) {
+                if (cat.equals(rule.section)) {
+                    out.add(cat);
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
     /** Where a rule row from before 1.5.0 (another mod's) belongs now. */
     public static String legacyCategory(String section) {
         if ("Colonies".equals(section)) return "Economy";

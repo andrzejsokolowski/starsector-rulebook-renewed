@@ -127,7 +127,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private ChallengeSpec tracked;
     private RuleSpec hovered;
     private int hoveredLevel = -1, tab = TAB_RULES;
-    private String category = Balance.CATEGORIES.get(0);
+    private String category = Balance.categories().get(0);
     private boolean wasRightDown, closed;
 
     // Cheat mode, as it will be saved on Confirm.
@@ -245,7 +245,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         plainButton(panel, temp[7], "Save", "preset_save");
         presetLoad.setEnabled(Presets.exists(presetSlot));
 
-        for (String cat : Balance.CATEGORIES) buildRulesPage(cat);
+        for (String cat : Balance.categories()) buildRulesPage(cat);
         buildChallengesPage();
 
         // Right: detail, picked rules and challenges, totals, confirm.
@@ -320,12 +320,13 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         // The tabs and the budget line hide with the Challenges tab.
         rulesHead = panel.createCustomPanel(headRect.getWidth(), headRect.getHeight(), new PagePlugin());
         panel.addComponent(rulesHead).inTL(headRect.getX(), headRect.getY());
-        float[] weights = new float[Balance.CATEGORIES.size()];
+        List<String> tabs = Balance.categories();
+        float[] weights = new float[tabs.size()];
         java.util.Arrays.fill(weights, 1f);
         UIRect localTabs = new UIRect(0f, 0f, tabsRect.getWidth(), tabsRect.getHeight());
         UIRect[] cells = localTabs.splitHorizontally(weights);
         for (int i = 0; i < cells.length; i++) {
-            String cat = Balance.CATEGORIES.get(i);
+            String cat = tabs.get(i);
             categoryTabs.put(cat, tabButton(rulesHead, cells[i], cat, "cat_" + cat));
         }
         // The points left are in the tabs and the Summary box; this row holds only the cheat controls.
@@ -556,7 +557,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             for (ChallengeSpec.Requirement r : row.spec.requirements) unlocked &= usable(r.rule);
             row.sync(levels, unlocked);
         }
-        for (String cat : Balance.CATEGORIES) {
+        for (String cat : Balance.categories()) {
             int positive = 0, negative = 0;
             for (Map.Entry<RuleSpec, Integer> e : working.entrySet()) {
                 if (!e.getKey().section.equals(cat)) continue;
@@ -595,7 +596,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         reasonRect.removeLatestSubPanel();
         CustomPanelAPI reasonPanel = reasonRect.createSubPanel(panel, null).getPanel();
         TooltipMakerAPI reasons = reasonPanel.createUIElement(reasonRect.getWidth(), reasonRect.getHeight(), true);
-        for (String cat : Balance.CATEGORIES) {
+        for (String cat : Balance.categories()) {
             int over = -left(cat);
             if (over <= 0) continue;
             ok = false;
@@ -625,7 +626,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             int level = level(rule);
             if (level <= 0 || rule.hard != hard) continue;
             TooltipMakerAPI image = tip.beginImageWithText(rule.iconFor(level), 32f);
-            image.addPara(rule.name + (rule.topLevel() > 1 ? " " + rule.levelName(level) : ""), RuleTile.color(rule, level), 0f);
+            image.addPara(rule.nameFor(level) + (rule.topLevel() > 1 ? " " + rule.levelName(level) : ""), RuleTile.color(rule, level), 0f);
             image.addPara(rule.describe(level), Misc.getGrayColor(), 0f);
             tip.addImageWithText(2f);
         }
@@ -700,7 +701,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         Color color = RuleTile.color(rule, shown);
         TooltipMakerAPI image = tip.beginImageWithText(rule.iconFor(shown), 64f);
         image.setParaOrbitronLarge();
-        image.addPara(rule.name, color, 0f);
+        image.addPara(rule.nameFor(shown), color, 0f);
         image.setParaFontDefault();
         String state = picked <= 0 ? "Off" : rule.isGolden(picked) ? "Golden level"
                 : rule.levels > 1 ? "Level " + RuleSpec.roman(picked) + " / " + RuleSpec.roman(rule.levels) : "On";
@@ -727,7 +728,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             // The golden level: shown once it is open, otherwise only what opens it.
             if (goldenOpen(rule) && !rule.isGolden(shown)) {
                 int golden = rule.topLevel(), goldenCost = -rule.points(golden);
-                tip.addPara("Golden level (" + (goldenCost < 0 ? "costs " : "gives ") + Math.abs(goldenCost) + "): " + rule.describe(golden), GOLD, 10f);
+                tip.addPara("Golden level" + (rule.goldenName().isEmpty() ? "" : ", " + rule.goldenName()) + " (" + (goldenCost < 0 ? "costs " : "gives ")
+                        + Math.abs(goldenCost) + "): " + rule.describe(golden), GOLD, 10f);
             } else if (!goldenOpen(rule)) {
                 String goldenSource = Unlocks.goldenSource(rule);
                 tip.addPara("Golden level: [ ? ]" + (goldenSource == null ? "" : "  Unlocked by: " + goldenSource), Misc.getGrayColor(), 10f);

@@ -52,6 +52,22 @@ public final class RuleSpec {
         return permanent;
     }
 
+    /**
+     * The golden level's own name, or empty (1.9.0, author, 2026-12-09: Low Rates' golden level is "Heter Iska"). Set
+     * by RuleCatalog from the goldenName column.
+     */
+    String goldenName = "";
+
+    /** The name to show at a level: the golden level's own name when it has one. */
+    public String nameFor(int level) {
+        return isGolden(level) && !goldenName.isEmpty() ? goldenName : name;
+    }
+
+    /** The golden level's own name, or empty. */
+    public String goldenName() {
+        return goldenName;
+    }
+
     /** Rules that can never be on together with this one (both ways; filled in by RuleCatalog). */
     final Set<String> conflicts = new LinkedHashSet<>();
     public final RuleEffect effect;

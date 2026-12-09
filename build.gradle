@@ -189,7 +189,7 @@ tasks.register('checkReleaseFiles') {
         def rulesFile = file('data/config/rulebook/rules.csv')
         def lines = rulesFile.readLines('UTF-8')
         def header = lines[0].split(',', -1) as List
-        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'permanent', 'retired'].each {
+        ['id', 'name', 'type', 'levels', 'points', 'values', 'requiredMod', 'unlock', 'effect', 'icon', 'description', 'order', 'pair', 'section', 'goldenUnlock', 'goldenText', 'conflicts', 'permanent', 'retired', 'goldenName'].each {
             if (!header.contains(it)) problems << "rules.csv has no ${it} column"
         }
         def parseCsv = { String line ->
@@ -237,7 +237,10 @@ tasks.register('checkReleaseFiles') {
             if (row.retired == 'true') { retiredIds << row.id; if (golden) problems << "rules.csv ${row.id}: a retired rule has no golden level" }
             else if (row.retired) problems << "rules.csv ${row.id}: retired is true or empty"
             // The picker's category tabs (Balance.CATEGORIES); each category keeps its own point budget.
-            if (!(row.section in ['Combat', 'Economy', 'Exploration'])) problems << "rules.csv ${row.id}: section must be Combat, Economy or Exploration"
+            if (!(row.section in ['Combat', 'Economy', 'Exploration', 'Landlordsector'])) problems << "rules.csv ${row.id}: section must be Combat, Economy, Exploration or Landlordsector"
+            // A mod's own category (1.9.0) exists only with that mod: its rules must require it.
+            if (row.section == 'Landlordsector' && row.requiredMod != 'landlordsector') problems << "rules.csv ${row.id}: the Landlordsector tab is for rules that require landlordsector"
+            if (row.goldenName && !golden) problems << "rules.csv ${row.id}: goldenName needs a golden level"
             // Points grow by steps that never shrink (4|9|15, not 6|9|15). The golden level is outside the
             // steps: a positive one costs what the top level costs, a negative one gives at least as much.
             def allPts = row.points.tokenize('|').collect { it.trim() as int }
@@ -292,6 +295,12 @@ tasks.register('checkReleaseFiles') {
         def baseAchievementIds = [] as Set
         if (baseCsv == null || !baseCsv.isFile()) problems << "Achievements - Renewed's achievements.csv not found (next door or in the mods folder)"
         else baseCsv.readLines('UTF-8').drop(1).each { line -> if (line.trim()) baseAchievementIds << parseCsv(line)[0] }
+        // Other mods add their own rows that Achievements - Renewed merges in (1.9.0: Landlordsector's lls_*):
+        // read every mod folder next door.
+        file('..').listFiles().findAll { it.isDirectory() && it.name != projectDir.name }.each { dir ->
+            def other = new File(dir, 'data/config/achievements_renewed/achievements.csv')
+            if (other.isFile() && other.canonicalPath != baseCsv?.canonicalPath) other.readLines('UTF-8').drop(1).each { line -> if (line.trim() && !line.startsWith('#')) baseAchievementIds << parseCsv(line)[0] }
+        }
         def challengeLines = file('data/config/rulebook/challenges.csv').readLines('UTF-8')
         def challengeHeader = challengeLines[0].split(',', -1) as List
         ['id', 'name', 'rules', 'goal', 'helpfulLimit', 'order', 'requiredMod'].each {
@@ -329,6 +338,15 @@ tasks.register('checkReleaseFiles') {
                 else if (unlock.startsWith('achievement:') && !(unlock.substring(12) in baseAchievementIds)) problems << "rules.csv ${id}: Achievements - Renewed has no ${unlock.substring(12)} (golden level)"
                 else if (!unlock.startsWith('achievement:') && !unlock.startsWith('challenge:')) problems << "rules.csv ${id}: goldenUnlock options must be achievement:<id> or challenge:<id>"
             }
+        }
+        // No two golden levels share their first unlock option, and none uses a rule's own unlock (1.8.0, author,
+        // 2026-12-08: "I really don't want repeat unlocks"); the fallbacks after the first may repeat.
+        def firstOptions = [:]
+        ruleGoldenUnlocks.each { id, options ->
+            def first = options.split(/\|/)[0]
+            if (firstOptions.containsKey(first)) problems << "rules.csv ${id}: golden unlock ${first} is already ${firstOptions[first]}'s"
+            else firstOptions[first] = id
+            if (ruleUnlocks.values().contains(first)) problems << "rules.csv ${id}: golden unlock ${first} already unlocks a rule"
         }
         // conflicts: rules that cannot be on together although they are not mirrors (Rescue Tugs and Ironman).
         ruleConflicts.each { id, others ->

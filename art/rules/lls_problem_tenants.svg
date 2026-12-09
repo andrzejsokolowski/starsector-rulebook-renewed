@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Problem Tenants (rbr_lls_problem_tenants), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<circle cx="54" cy="40" r="19" fill="#661F28" stroke="#FF5064" stroke-width="7"/>
+<path d="M16 114 Q16 70 54 70 Q92 70 92 114 Z" fill="#661F28" stroke="#FF5064" stroke-width="7" stroke-linejoin="round"/>
+<path d="M54 80 L54 96" fill="none" stroke="#FF5064" stroke-width="7" stroke-linecap="round"/>
+<circle cx="54" cy="106" r="4" fill="#FF5064"/>
+</g>
+<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+</svg>

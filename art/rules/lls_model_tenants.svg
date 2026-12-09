@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Model Tenants (rbr_lls_model_tenants), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<circle cx="54" cy="40" r="19" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
+<path d="M16 114 Q16 70 54 70 Q92 70 92 114 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="7" stroke-linejoin="round"/>
+<path d="M54 80 L54 96" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round"/>
+<circle cx="54" cy="106" r="4" fill="#3CEB8C"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+</svg>

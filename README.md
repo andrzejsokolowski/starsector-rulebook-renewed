@@ -18,7 +18,8 @@ it easier and cost points. Every rule has its own level.
 - **One-time rules**: rules that give something once (Omega Shard, Super Sol, Peerless, Tachyon Labour and
   others) cannot be lowered or switched off after you confirm them. Their tooltip says so.
 - **Order**: in each grid the hardest negative rules and the most expensive positive rules come first.
-- **Categories**: the rules are split into Combat, Economy and Exploration, one tab each.
+- **Categories**: the rules are split into Combat, Economy and Exploration, one tab each. With Landlordsector
+  1.17.0 or newer, a fourth tab, Landlordsector, holds rules about your homes, with its own points.
 - **Points**: every category has its own budget. Its negative rules give the points its positive rules
   cost, so negative Economy rules cannot pay for positive Combat rules. You cannot confirm a set in which a
   category costs more than it gives.
@@ -255,6 +256,33 @@ The numbers are the values of level I up to the highest level.
 | Bustling Fungus | positive | While your fleet has not moved for a day, the repair rate of your ships is increased by 50%. | costs 1 |  |  |
 | Entropius Mind | positive | Every 7 days, all your other rules are replaced by 1 to 12 random rules at random levels. | free |  | Every 7 days, all your other rules are replaced by 6 to 18 random rules at their top levels. Enjoy the chaos. (costs 0; Achievement: Finish the Secrets of the Frontier mission Legacy of Hypnos; without that mod: Finish the mission Abyssal Space Oddity) |
 | Fireworks | positive | Destroyed ships explode with fireworks. No other effect. | free |  | Destroyed ships explode in a blinding white flash and fireworks three times bigger. No other effect. (costs 0; Achievement: Give a planetkiller to a Persean League official; without that mod: Win a battle) |
+
+### Landlordsector
+
+| Rule | Type | Effect per level | Points | Unlocked by | Golden level |
+| --- | --- | --- | --- | --- | --- |
+| Rent Control | negative | Rent from your homes decreased by 10/25/50%. | gives 1/2/7 | Landlordsector installed | Rent from your homes decreased by 90%. (gives 14; Achievement: Earn 100,000 credits in rent in one campaign) |
+| Hot Market | positive | Rent from your homes increased by 10/25/50%. | costs 1/2/7 | Landlordsector installed | Rent from your homes doubled. (costs 7; Achievement: Earn 1,000,000 credits in rent in one campaign) |
+| Shoddy Builds | negative | Your homes wear out 20/50/100% faster. | gives 1/2/5 | Landlordsector installed | Your homes wear out three times as fast. (gives 10; Achievement: One of your homes is condemned) |
+| Solid Foundations | positive | Your homes wear out 25/50% slower. | costs 2/5 | Landlordsector installed | Your homes never wear out. (costs 5; Achievement: Own an estate) |
+| Price Gougers | negative | Repairs cost 20/50/100% more. | gives 1/2/3 | Landlordsector installed | Repairs cost three times as much. (gives 6; Achievement: Have your first child) |
+| Handy Crews | positive | Repairs cost 10/25/50% less. | costs 1/2/3 | Landlordsector installed | Repairs are free. (costs 3; Achievement: Keep the same tenant for 5 years (60 months)) |
+| Pricey Contractors | negative | Renovations cost 20/50/100% more. | gives 1/2/3 | Landlordsector installed | Renovations cost three times as much. (gives 6; Achievement: A child of yours grows up and starts their own life) |
+| Flat-Pack Furniture | positive | Renovations cost 10/25/50% less. | costs 1/2/3 | Landlordsector installed | Renovations cost 90% less. (costs 3; Achievement: Put 8 pieces of furniture in one home (an estate has room for 8)) |
+| Bad Omens | negative | Bad events at your homes are 50/100% more likely. | gives 2/5 | Landlordsector installed | Bad events at your homes are three times as likely. (gives 10; Achievement: The police raid one of your tenants) |
+| Good Neighbors | positive | Bad events at your homes are 25/50% less likely. | costs 2/5 | Landlordsector installed | No bad events happen at your homes. (costs 5; Achievement: Keep the same tenant for 2 years (24 months)) |
+| Problem Tenants | negative | Bad tenant traits are 20/50/100% more common. | gives 1/2/5 | Landlordsector installed | Every tenant trait is a bad one. (gives 10; Achievement: A tenant hides a crate of contraband in the walls of your home) |
+| Model Tenants | positive | Bad tenant traits are 10/25/50% less common. | costs 1/2/5 | Landlordsector installed | Tenants never have bad traits. (costs 5; Achievement: Get tenants from all 11 headhunters) |
+| Empty Halls | negative | New applicants come 10/25/50% less often. | gives 1/2/3 | Landlordsector installed | No applicants come on their own. Only headhunters bring tenants. (gives 6; Achievement: Get divorced) |
+| Waiting List | positive | New applicants come 20/50/100% more often. | costs 1/2/3 | Landlordsector installed | An empty home gets a new applicant every day. (costs 3; Achievement: Own 5 homes at once) |
+| Grumpy Tenants | negative | Tenant happiness decreased by 4/10/20. | gives 1/2/7 | Landlordsector installed | Tenant happiness never goes above 30. (gives 14; Achievement: The one you propose to says they are cheating on you) |
+| Happy Tenants | positive | Tenant happiness increased by 4/10/20. | costs 1/2/7 | Landlordsector installed | Tenant happiness never falls below 80. (costs 7; Achievement: A tenant reaches 100 happiness at the end of a month) |
+| Falling Prices | negative | Your homes lose 1/2.5/5% of their value a month. | gives 1/2/5 | Landlordsector installed | Your homes lose 10% of their value a month, down to half their base value. (gives 10; Achievement: Your child dies when the Kite explodes) |
+| Rising Prices | positive | Your homes gain 1/2.5/5% value a month. | costs 2/4/8 | Landlordsector installed | Your homes gain 10% value a month, up to twice their base value. (costs 8; Achievement: Buy a worn home, repair it fully and sell it for more than you paid) |
+| Modern Day Reality | negative | Mortgage interest increased by 20/50/100%. | gives 1/2/3 | Landlordsector installed | Mortgage interest tripled. (gives 6; Achievement: Get married) |
+| Low Rates | positive | Mortgage interest decreased by 10/25/50%. | costs 1/2/3 | Landlordsector installed | Heter Iska: Mortgages have no interest. (costs 3; Achievement: Buy your first home) |
+| Not a Landlord | negative | You can own 1 fewer home. / You can own 2 fewer homes. / You can own 3 fewer homes. | gives 1/3/5 | Landlordsector installed | You can own only one home. (gives 10; Achievement: Marry Sophia Anderson) |
+| Real Estate Empire | positive | You can own 1 more home. / You can own 2 more homes. / You can own 3 more homes. | costs 1/3/5 | Landlordsector installed | No limit on how many homes you own. (costs 5; Achievement: Own homes on 5 different worlds at once) |
 
 Armor and hull rules are a percent of each ship's own armor and hull. Combat rules apply only in campaign
 battles, not in missions or the simulator. Bounty rules change bounties posted after you pick them. Enemy

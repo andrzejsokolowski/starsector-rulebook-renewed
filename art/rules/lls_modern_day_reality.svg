@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Modern Day Reality (rbr_lls_modern_day_reality), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<circle cx="58" cy="68" r="42" fill="#661F28" stroke="#FF5064" stroke-width="7"/>
+<circle cx="44" cy="52" r="9" fill="none" stroke="#FF5064" stroke-width="6"/>
+<circle cx="72" cy="84" r="9" fill="none" stroke="#FF5064" stroke-width="6"/>
+<path d="M78 42 L38 94" fill="none" stroke="#FF5064" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="M107.0 37.0 L122.0 20.0 L112.5 20.0 L112.5 6.0 L101.5 6.0 L101.5 20.0 L92.0 20.0 Z" fill="#FFC2C9"/>
+</svg>

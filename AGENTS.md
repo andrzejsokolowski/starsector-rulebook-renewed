@@ -126,7 +126,10 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   (`achievement:<id>` of Achievements - Renewed, or `challenge:<id>`), effect class, icon, description with
   `{value}`, order, pair, section.
   `section` is the rule's category, one tab of the picker: Combat, Economy or Exploration
-  (`Balance.CATEGORIES`, three since 1.5.0, author, 2026-12-07): Economy holds trade and colony rules,
+  (`Balance.CATEGORIES`, three since 1.5.0, author, 2026-12-07), or a mod's own category that is a tab only while
+  its rules are loaded (`Balance.ALL_CATEGORIES` / `categories()`, 1.9.0: Landlordsector; the build allows it only
+  on rows that require that mod). `goldenName` (1.9.0) gives a golden level its own name, shown at that level
+  (`RuleSpec.nameFor`; Low Rates' golden level is Heter Iska, named by the author). Economy holds trade and colony rules,
   Exploration also the fleet, character (experience, story points, levels), reputation, random-rule and
   no-effect rules. Old section names in other mods' rows are mapped by `Balance.legacyCategory`. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
   Icons (1.3.0) have Unofficial New Game Plus's look: solid shapes, lighter at the top, a 2 px dark scanline every
@@ -194,6 +197,15 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   (`PLANETARY_OPERATIONS_CASUALTIES_MULT`), `RaidLoot` (scales the commodities and credits of a raid in
   `ColonyPlayerHostileActListener.reportRaidForValuablesFinishedBeforeCargoShown`, before the loot screen),
   `MarineXp` (`PlayerFleetPersonnelTracker.XP_PER_RAID_MULT`), `MarinePay` (the `marineSalary` setting).
+  Landlordsector tab (1.9.0, RBR-37, the author's grades of 2026-12-09 on the review page
+  https://claude.ai/artifact/Hwc49rsf14hpBfKCB3o1QE): 22 rules in 11 pairs, section `Landlordsector`, requiredMod
+  `landlordsector`, all with the effect class `LandlordRules`, which picks what to change by `pair` (lls_rent,
+  lls_wear, lls_repair, lls_renovation, lls_events, lls_traits, lls_applicants, lls_happiness, lls_value,
+  lls_interest, lls_homes). It writes sector memory keys `$lls_rb_*` that Landlordsector 1.17.0 reads
+  (`landlordsector.RuleHooks`): the keys are the whole contract, no code link either way, so a key name never
+  changes. The pair's owner key `$lls_rb_owner_<pair>` keeps the mirror that is off from clearing them.
+  `RuleCatalog.recentEnough` hides the tab with a Landlordsector older than 1.17.0. Every golden level opens with
+  its own Landlordsector achievement (rows in Landlordsector's achievements.csv, which the build reads next door).
   `Scale.by` does the percent push: a rise is a percent bonus, a cut is a multiplier with a 0.05 floor.
   More hooks: `advanceCombat` (every unpaused frame of a campaign battle: Doomslayer, Last Stand),
   `processCombatInput` (the same frame's input events), `advanceCampaign` (every unpaused campaign frame),

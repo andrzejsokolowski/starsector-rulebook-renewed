@@ -114,9 +114,10 @@ public final class RuleCatalog {
         RuleSpec spec = new RuleSpec(id, str(row, "name"), hard, levels, points, valueTexts, requiredMod, str(row, "unlock"), icon,
                 str(row, "description"), goldenUnlock, str(row, "goldenText"), order, pair.isEmpty() ? id : pair,
                 // A rule from another mod with a category the picker has no tab for goes to Exploration.
-                Balance.CATEGORIES.contains(section) ? section : Balance.legacyCategory(section), (RuleEffect) effect);
+                Balance.ALL_CATEGORIES.contains(section) ? section : Balance.legacyCategory(section), (RuleEffect) effect);
         for (String other : str(row, "conflicts").split("[|]")) if (!other.trim().isEmpty()) spec.conflicts.add(other.trim());
         spec.permanent = str(row, "permanent").equalsIgnoreCase("true");
+        spec.goldenName = str(row, "goldenName");
         return spec;
     }
 
@@ -125,9 +126,23 @@ public final class RuleCatalog {
     public static boolean anyModEnabled(String mods) {
         if (mods == null || mods.trim().isEmpty()) return true;
         for (String mod : mods.split("[|]")) {
-            if (!mod.trim().isEmpty() && Global.getSettings().getModManager().isModEnabled(mod.trim())) return true;
+            if (!mod.trim().isEmpty() && Global.getSettings().getModManager().isModEnabled(mod.trim()) && recentEnough(mod.trim())) return true;
         }
         return false;
+    }
+
+    /**
+     * Mods whose rules need a version that reads them (1.9.0): Landlordsector 1.17.0 is the first that reads the
+     * Landlordsector tab's rules, so with an older one the tab stays hidden instead of offering rules that do nothing.
+     */
+    private static boolean recentEnough(String mod) {
+        if (!"landlordsector".equals(mod)) return true;
+        try {
+            com.fs.starfarer.api.ModSpecAPI spec = Global.getSettings().getModManager().getModSpec(mod);
+            return spec == null || AchievementsVersion.atLeast(spec.getVersion(), 1, 17);
+        } catch (Throwable t) {
+            return true;
+        }
     }
 
     /** The bundled org.json returns the string "null" for a JSON null, so check isNull first. */

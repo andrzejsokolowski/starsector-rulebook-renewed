@@ -1,3 +1,8 @@
+Version 1.9.0 (2026-12-09)
+- New Landlordsector tab with its own points, shown with Landlordsector 1.17.0 or newer: 22 rules about your homes in 11 pairs. Rent Control / Hot Market (rent), Shoddy Builds / Solid Foundations (wear), Price Gougers / Handy Crews (repair prices), Pricey Contractors / Flat-Pack Furniture (renovation prices), Bad Omens / Good Neighbors (bad events), Problem Tenants / Model Tenants (bad tenant traits), Empty Halls / Waiting List (applicants), Grumpy Tenants / Happy Tenants (tenant happiness), Falling Prices / Rising Prices (home values), Modern Day Reality / Low Rates (mortgage interest), Not a Landlord / Real Estate Empire (how many homes you can own).
+- Every Landlordsector rule has a golden level, opened by its own Landlordsector achievement.
+- A golden level can have its own name: Low Rates' golden level is Heter Iska (mortgages have no interest).
+
 Version 1.8.0 (2026-12-08)
 - Each category now takes two golden levels instead of one. Cheat mode's No golden limit still lifts the limit.
 - Rules are sorted by points: the hardest negative rules and the most expensive positive rules come first in every grid.

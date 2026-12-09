@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Flat-Pack Furniture (rbr_lls_flat_pack_furniture), 1.9.0 Landlordsector rules. -->
+<defs>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+<rect width="128" height="128" fill="#fff"/>
+<circle cx="107" cy="21" r="21" fill="#000"/>
+</mask>
+</defs>
+<g mask="url(#cut)">
+<rect x="12" y="28" width="66" height="28" rx="7" fill="#175A36" stroke="#3CEB8C" stroke-width="7"/>
+<path d="M78 42 L88 42 L88 68 L52 76 L52 88" fill="none" stroke="#3CEB8C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="43" y="88" width="18" height="28" rx="5" fill="#175A36" stroke="#3CEB8C" stroke-width="6"/>
+<path d="M24 42 L66 42" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path d="M107.0 5.0 L122.0 22.0 L112.5 22.0 L112.5 36.0 L101.5 36.0 L101.5 22.0 L92.0 22.0 Z" fill="#B4F7D2"/>
+</svg>
