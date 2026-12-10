@@ -35,6 +35,7 @@ import rulebookrenewed.ChallengeSpec;
 import rulebookrenewed.Challenges;
 import rulebookrenewed.Presets;
 import rulebookrenewed.RuleCatalog;
+import rulebookrenewed.RuleLock;
 import rulebookrenewed.RuleManager;
 import rulebookrenewed.RuleSpec;
 import rulebookrenewed.RuleState;
@@ -605,7 +606,14 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             reasons.addPara("%s: over budget by %s. Add negative " + cat + " rules or drop positive ones.", 3f,
                     Misc.getNegativeHighlightColor(), Misc.getHighlightColor(), cat, String.valueOf(over));
         }
-        if (ok) reasons.addPara("None", Misc.getPositiveHighlightColor(), 3f);
+        // No Way Back (2.1.0): while the rules are locked, Confirm cannot change any of them.
+        String lock = RuleLock.reason(cheatOn);
+        if (lock != null) {
+            if (anyChange()) ok = false;
+            reasons.addPara(lock, Misc.getNegativeHighlightColor(), 3f);
+        } else if (ok) {
+            reasons.addPara("None", Misc.getPositiveHighlightColor(), 3f);
+        }
         reasonPanel.addUIElement(reasons);
         confirmBtn.setEnabled(ok);
 
@@ -943,7 +951,16 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         }
     }
 
+    /** True when the working levels differ from the save's. */
+    private boolean anyChange() {
+        for (RuleSpec rule : RuleCatalog.all()) {
+            if (level(rule) != RuleState.level(rule)) return true;
+        }
+        return false;
+    }
+
     private void apply() {
+        boolean changed = anyChange();
         // Cheat mode first: RuleManager refuses to switch on a locked rule, and "Unlock all rules" opens them.
         RuleState.setCheatMode(cheatOn);
         RuleState.setCheatUnlockAll(cheatUnlockAll);
@@ -962,6 +979,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         } finally {
             Challenges.endBatch();
         }
+        if (changed) RuleLock.changed();
     }
 
     private void exit() {

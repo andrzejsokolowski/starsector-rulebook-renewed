@@ -80,6 +80,7 @@ UNGP_SOURCES.update({
     "swarming_wings": "striker_school",           # enemy fighters replaced faster
     "hungry_fleet": "disarmament_agreement",      # The Detente: more supplies a month
     "flagship": "hss_phoenix",
+    "no_way_back": "no_way_back",                 # No Way Back (2.1.0, author: "reuse the sprite from UNGP")
     "veteran_crews": "elite_reserves",            # crews raise combat readiness
     "antagonism": "urb/prosperous_forging", "deathless": "urb/skeleton_king",
     "dazing_pilotage": "urb/dazing_pilotage", "blight": "urb/blight", "thin_insulation": "urb/thin_insulator",

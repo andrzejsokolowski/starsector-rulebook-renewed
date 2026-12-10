@@ -135,6 +135,16 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   stuff", 2026-12-09). Rules working on the campaign map belong in Exploration or Economy: Pristine Foes / Junker
   Foes (fleet quality) and Blood Lust (days without a battle) in Exploration, Arms Limitation Treaty in Economy (his
   choice).
+- Pay (2.1.0, author, 2026-12-10: "They both have crew /marine payment rules that conflict with one another. Please
+  put all of the crew pay stuff in economy [...] and please reduce redundancy"): every pay rule is in Economy and each
+  wage has one pair. Greedy Crews / Loyal Hands change crew wages only (`CrewPay`, the crewSalary setting and each
+  ship's crew salary), Hazard Pay / Volunteer Corps marine wages only (`MarinePay`). Work Harder! moved to Economy too:
+  its golden level pays crew like marines (his text from the golden review, kept).
+- Can't Hold It In is 10/20/30%, golden 50% ("the gold level is pretty much equal to level 3 [...] nerf the numbers").
+- No Way Back (2.1.0, Economy, negative, 1 point / golden 3, his rule; picture UNGP's No Way Back; golden opened by
+  Pathfinder): `RuleLock` stores the time of the last Confirm that changed a rule (`rbr_rulesChangedAt`). Level I: the
+  picker refuses to Confirm a change until a cycle (365 days) has passed; golden: never again. The reason shows in the
+  picker's problems box; cheat mode is not locked; random rule effects never pick it.
 
 ## Build
 

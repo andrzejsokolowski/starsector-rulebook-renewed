@@ -18,7 +18,9 @@ final class RandomRules {
             "rbr_still_growing_up", "rbr_birthday_present", "rbr_entropius_mind", "rbr_tach_labour",
             "rbr_full_of_company", "rbr_peerless", "rbr_omega_shard", "rbr_super_sol",
             // Gives levels without their points and pays them only if still on at the maximum level.
-            "rbr_delayed_potential"));
+            "rbr_delayed_potential",
+            // Locks the player's own rules; a random pick must never do that (2.1.0).
+            "rbr_no_way_back"));
 
     private RandomRules() {}
 

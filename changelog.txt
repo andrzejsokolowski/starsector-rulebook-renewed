@@ -1,3 +1,8 @@
+Version 2.1.0 (2026-12-10)
+- All crew and marine pay rules are in Economy and no longer overlap: Greedy Crews and Loyal Hands change crew wages only, Hazard Pay and Volunteer Corps marine wages only. Work Harder! moved to Economy too.
+- New Economy rule No Way Back (gives 1): you can change your rules only once a cycle. Golden level (gives 3): you can never change your rules again. Opened by entering half of the Sector's star systems.
+- Can't Hold It In: flux capacity -10/20/30%, golden level halved.
+
 Version 2.0.0 (2026-12-09)
 - Combat rules have whole numbers at every level: for example Sharp Gunnery is 15/30/45% instead of 12.5/25/37.5%, Veteran Crews 10/20/30%. Dull Blades is 10/20/30% and costs 2/7/12.
 - The Combat tab only holds rules that act in battle: Pristine Foes, Junker Foes and Blood Lust moved to Exploration, Arms Limitation Treaty to Economy.

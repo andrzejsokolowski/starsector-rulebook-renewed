@@ -6,8 +6,8 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import rulebookrenewed.RuleSpec;
 
 /**
- * Helpful: crew and marine wages halved (level I), or none at all with 10% less maximum combat readiness
- * (level II). Golden level (1.5.0): no wages, and every ship's maximum combat readiness is 100%.
+ * Helpful: crew wages halved (level I), or none at all with 10% less maximum combat readiness (level II). Golden
+ * level (1.5.0): no wages, and every ship's maximum combat readiness is 100%. Crew only since 2.1.0 (CrewPay).
  */
 public final class LoyalHands extends CrewPay {
 
