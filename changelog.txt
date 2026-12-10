@@ -1,3 +1,6 @@
+Version 2.1.1 (2026-12-10)
+- Now lists Starsector 0.98.5a-RC10 as its game version.
+
 Version 2.1.0 (2026-12-10)
 - All crew and marine pay rules are in Economy and no longer overlap: Greedy Crews and Loyal Hands change crew wages only, Hazard Pay and Volunteer Corps marine wages only. Work Harder! moved to Economy too.
 - New Economy rule No Way Back (gives 1): you can change your rules only once a cycle. Golden level (gives 3): you can never change your rules again. Opened by entering half of the Sector's star systems.
