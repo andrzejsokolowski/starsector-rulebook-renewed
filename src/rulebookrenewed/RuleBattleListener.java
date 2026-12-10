@@ -41,7 +41,7 @@ public final class RuleBattleListener extends BaseCampaignEventListener {
         }
         if (battle == null || !battle.isPlayerInvolved()) return;
         for (RuleSpec rule : RuleCatalog.all()) {
-            int level = RuleState.level(rule);
+            int level = BattleRules.level(rule);
             if (level <= 0) continue;
             try {
                 rule.effect.onPlayerBattleFinished(rule, battle, level, rule.value(level));
@@ -49,6 +49,8 @@ public final class RuleBattleListener extends BaseCampaignEventListener {
                 Global.getLogger(RuleBattleListener.class).error("Rule Book: rule " + rule.id + " failed after a battle", t);
             }
         }
+        // A battle-only rule list (2.2.0) changed the player's ships: the campaign's levels come back.
+        BattleRules.restorePlayer();
         // The battle's experience can reach the maximum level a challenge waits for.
         Challenges.check();
     }

@@ -33,7 +33,7 @@ public final class BattlePrep {
         List<RuleSpec> out = new ArrayList<>();
         if (Global.getSector() == null) return out;
         for (RuleSpec rule : RuleCatalog.all()) {
-            if (rule.effect.usesEnemyMemberBuff() && RuleState.level(rule) > 0) out.add(rule);
+            if (rule.effect.usesEnemyMemberBuff() && BattleRules.level(rule) > 0) out.add(rule);
         }
         return out;
     }
@@ -56,7 +56,7 @@ public final class BattlePrep {
         }
         if (enemies.isEmpty()) return;
         for (RuleSpec rule : RuleCatalog.all()) {
-            int level = RuleState.level(rule);
+            int level = BattleRules.level(rule);
             if (level <= 0) continue;
             for (CampaignFleetAPI fleet : enemies) {
                 if (fleet == null || fleet.isPlayerFleet()) continue;
@@ -95,7 +95,7 @@ public final class BattlePrep {
                 }
             }
             for (RuleSpec rule : rules) {
-                int level = RuleState.level(rule);
+                int level = BattleRules.level(rule);
                 float value = rule.value(level);
                 String id = RuleEffect.modId(rule);
                 BuffManagerAPI.Buff existing = buffs.getBuff(id);

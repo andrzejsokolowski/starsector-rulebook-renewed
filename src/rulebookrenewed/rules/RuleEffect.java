@@ -64,6 +64,18 @@ public interface RuleEffect {
     /** Called by the buff BattlePrep puts on every enemy ship before a battle. */
     default void applyToEnemyMember(RuleSpec rule, FleetMemberAPI member, int level, float value) {}
 
+    /** True when the rule changes the player's ships through a buff on their fleet members (2.2.0, BattleRules). */
+    default boolean changesPlayerMembers() {
+        return false;
+    }
+
+    /**
+     * Puts this rule at {@code level} (0 = off) on the given player ships for one battle: the player's fleet, or
+     * ships made for the battle only (2.2.0, BattleRules). The campaign's own levels come back afterwards
+     * through applyCampaign / unapplyCampaign.
+     */
+    default void applyToMembersForBattle(RuleSpec rule, List<FleetMemberAPI> members, int level, float value) {}
+
     static String modId(RuleSpec rule) {
         return "rbr_" + rule.id;
     }

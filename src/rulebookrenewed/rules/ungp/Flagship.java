@@ -31,7 +31,7 @@ public final class Flagship extends ConditionalMemberRule {
         stats.getFluxDissipation().modifyPercent(id, strength);
         stats.getMaxSpeed().modifyPercent(id, MANEUVER_PERCENT);
         // Golden level (1.7.0, the author's text): top speed 20 higher on top of the 30%.
-        if (rule.isGolden(rulebookrenewed.RuleState.level(rule))) stats.getMaxSpeed().modifyFlat(id, GOLDEN_SPEED);
+        if (rule.isGolden(rulebookrenewed.BattleRules.level(rule))) stats.getMaxSpeed().modifyFlat(id, GOLDEN_SPEED);
         else stats.getMaxSpeed().unmodifyFlat(id);
         stats.getAcceleration().modifyPercent(id, MANEUVER_PERCENT);
         stats.getDeceleration().modifyPercent(id, MANEUVER_PERCENT);

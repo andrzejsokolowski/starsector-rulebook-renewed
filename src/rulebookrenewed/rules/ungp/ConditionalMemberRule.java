@@ -77,6 +77,30 @@ public abstract class ConditionalMemberRule implements RuleEffect {
     }
 
     @Override
+    public boolean changesPlayerMembers() {
+        return true;
+    }
+
+    @Override
+    public void applyToMembersForBattle(RuleSpec rule, java.util.List<FleetMemberAPI> members, int level, float value) {
+        CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
+        String id = RuleEffect.modId(rule);
+        float factor = level <= 0 || fleet == null ? 0f : fleetFactor(rule, fleet, level, value);
+        for (FleetMemberAPI member : members) {
+            float strength = factor == 0f ? 0f : strength(rule, member, factor);
+            BuffManagerAPI buffs = member.getBuffManager();
+            BuffManagerAPI.Buff existing = buffs.getBuff(id);
+            if (strength == 0f) {
+                if (existing != null) buffs.removeBuff(id);
+                continue;
+            }
+            if (existing instanceof ConditionalMemberBuff && ((ConditionalMemberBuff) existing).strength == strength) continue;
+            if (existing != null) buffs.removeBuff(id);
+            buffs.addBuff(new ConditionalMemberBuff(rule.id, id, strength));
+        }
+    }
+
+    @Override
     public void unapplyCampaign(RuleSpec rule) {
         CampaignFleetAPI fleet = Global.getSector().getPlayerFleet();
         if (fleet == null) return;

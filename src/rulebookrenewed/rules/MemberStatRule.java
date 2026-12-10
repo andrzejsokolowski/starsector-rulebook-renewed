@@ -62,6 +62,28 @@ public abstract class MemberStatRule implements RuleEffect {
         modify(member.getStats(), RuleEffect.modId(rule), value, RuleEffect.playerSign(rule), rule.name);
     }
 
+    @Override
+    public boolean changesPlayerMembers() {
+        return true;
+    }
+
+    @Override
+    public void applyToMembersForBattle(RuleSpec rule, java.util.List<FleetMemberAPI> members, int level, float value) {
+        String id = RuleEffect.modId(rule);
+        for (FleetMemberAPI member : members) {
+            BuffManagerAPI buffs = member.getBuffManager();
+            BuffManagerAPI.Buff existing = buffs.getBuff(id);
+            if (level <= 0) {
+                if (existing != null) buffs.removeBuff(id);
+                continue;
+            }
+            if (existing instanceof RuleMemberBuff && ((RuleMemberBuff) existing).level == level
+                    && ((RuleMemberBuff) existing).value == value) continue;
+            if (existing != null) buffs.removeBuff(id);
+            buffs.addBuff(new RuleMemberBuff(rule.id, id, level, value));
+        }
+    }
+
     private static void sync(CampaignFleetAPI fleet) {
         fleet.getFleetData().setSyncNeeded();
         fleet.getFleetData().syncIfNeeded();

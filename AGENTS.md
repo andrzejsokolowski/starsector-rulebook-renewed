@@ -267,6 +267,23 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   fleet when an encounter opens: enemy officer skills, marked per officer).
   A hard rule and its mirror are never on together: `RuleManager.setLevel` switches the other side off.
 - `RuleCombatPlugin` (registered in `data/config/settings.json`) stands down outside campaign battles.
+- `BattleRules` (2.2.0, the author's request for Gladiator Society - Renewed's arena, 2026-12-10: challenge fights
+  with "a couple modifiers switched on only for that battle", "ensure the campaign's rules are not overwritten",
+  "ignore everything outside of combat"): another mod sets sector memory `$rbr_battleRules` =
+  `"<mode>;<rule id>=<level>;..."` before a battle. `replace`: every Combat rule the campaign has on is off for
+  the battle and only the listed ones count (levels up to the golden one, unlocked or not); `add`: listed levels add
+  to the campaign's up to the top normal level (never into a golden level the campaign does not already have), and
+  a listed rule switches its mirror or conflicting rules off. Only the Combat section. Besieged and Blitz Doctrine
+  (`CharacterStatRule`, the character's stats before a battle) keep the campaign's level: no list reaches them.
+  `BattleRules.level(rule)` is the battle's level, used by `RuleCombatPlugin`, `BattlePrep`, `RuleBattleListener`
+  and Flagship's golden check; everything about the campaign (`RuleState.level`: Challenges, Balance and the New
+  Game Plus multiplier, the picker, RuleManager) keeps the stored picks, which are never written. The list counts
+  only while the player is in a battle (`player.getBattle()` or combat), so a key left behind does nothing
+  (Gladiator also sets it with a one-day expiry). Player ships: rules with `changesPlayerMembers` (MemberStatRule,
+  ConditionalMemberRule) are re-buffed at the battle's levels for every ship in the player's reserve
+  (`applyToMembersForBattle`, ships made for the battle too), and `restorePlayer` puts the campaign's levels back
+  when the battle ends. Enemy fleets of the battle are prepared again at combat start (later waves wait outside the
+  reserve). Never rename the key or change the format.
 - `RuleState` - chosen levels per save (sector persistent data). `Unlocks` - a thin layer over
   Achievements - Renewed (a required mod, `achievementsrenewed.api.Achievements`; 0.3.0 or newer, checked
   by `AchievementsVersion` at start since mod_info.json cannot name a 0.x version). Since its 0.3.0 that mod

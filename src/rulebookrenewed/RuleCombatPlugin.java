@@ -42,7 +42,9 @@ public final class RuleCombatPlugin extends BaseEveryFrameCombatPlugin {
     private final List<Active> active = new ArrayList<>();
     private final Set<ShipAPI> seen = new HashSet<>();
     private final Set<FleetMemberAPI> preparedMembers = new HashSet<>();
+    private final Set<FleetMemberAPI> preparedPlayer = new HashSet<>();
     private boolean prepareReserves;
+    private boolean battleList;
     private CombatEngineAPI engine;
     private boolean started;
 
@@ -52,7 +54,9 @@ public final class RuleCombatPlugin extends BaseEveryFrameCombatPlugin {
         active.clear();
         seen.clear();
         preparedMembers.clear();
+        preparedPlayer.clear();
         prepareReserves = false;
+        battleList = false;
         started = false;
         start();
     }
@@ -67,13 +71,40 @@ public final class RuleCombatPlugin extends BaseEveryFrameCombatPlugin {
         if (Global.getCurrentState() != GameState.COMBAT) return; // title screen battle, or not yet
         started = true;
         if (engine == null || !engine.isInCampaign() || engine.isInCampaignSim() || Global.getSector() == null) return;
+        battleList = BattleRules.active();
         for (RuleSpec rule : RuleCatalog.all()) {
-            int level = RuleState.level(rule);
+            int level = BattleRules.level(rule);
             if (level <= 0) continue;
             active.add(new Active(rule, level));
             if (rule.effect.usesEnemyMemberBuff()) prepareReserves = true;
         }
+        // Every enemy fleet of the battle gets its rules again (2.2.0): ships that join later from outside the
+        // reserve (arena waves) were never prepared when the encounter opened, and a battle-only list changes
+        // the levels. Ships already prepared are left as they are.
+        try {
+            BattlePrep.prepareBattle(Global.getSector().getPlayerFleet().getBattle());
+        } catch (Throwable t) {
+            LOG.error("Rule Book: could not prepare the enemy fleets at the start of a battle", t);
+        }
+        preparePlayerReserves();
         prepareEnemyReserves();
+    }
+
+    /** Player ships not yet on the field get the battle's levels of the player-ship rules (battle-only list). */
+    private void preparePlayerReserves() {
+        if (!battleList || engine == null) return;
+        try {
+            CombatFleetManagerAPI player = engine.getFleetManager(FleetSide.PLAYER);
+            if (player == null) return;
+            List<FleetMemberAPI> fresh = new ArrayList<>();
+            for (FleetMemberAPI member : player.getReservesCopy()) {
+                if (preparedPlayer.add(member)) fresh.add(member);
+            }
+            if (!fresh.isEmpty()) BattleRules.preparePlayer(fresh);
+        } catch (Throwable t) {
+            battleList = false;
+            LOG.error("Rule Book: could not prepare the player's ships for a battle rule list", t);
+        }
     }
 
     /**
@@ -100,6 +131,7 @@ public final class RuleCombatPlugin extends BaseEveryFrameCombatPlugin {
     @Override
     public void advance(float amount, List<InputEventAPI> events) {
         if (!started) start();
+        preparePlayerReserves();
         if (active.isEmpty() || engine == null) return;
         prepareEnemyReserves();
         if (!engine.isPaused()) {
