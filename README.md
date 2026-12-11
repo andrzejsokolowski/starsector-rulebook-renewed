@@ -20,7 +20,8 @@ it easier and cost points. Every rule has its own level.
   others) cannot be lowered or switched off after you confirm them. Their tooltip says so.
 - **Order**: in each grid the hardest negative rules and the most expensive positive rules come first.
 - **Categories**: the rules are split into Combat, Economy and Exploration, one tab each. With Landlordsector
-  1.17.0 or newer, a fourth tab, Landlordsector, holds rules about your homes, with its own points.
+  1.17.0 or newer, a fourth tab, Landlordsector, holds rules about your homes, with its own points. Its rules
+  about homes you build (cost, time of work, bad house traits) need Landlordsector 2.0.0 or newer.
 - **Points**: every category has its own budget. Its negative rules give the points its positive rules
   cost, so negative Economy rules cannot pay for positive Combat rules. You cannot confirm a set in which a
   category costs more than it gives.
@@ -275,6 +276,10 @@ The numbers are the values of level I up to the highest level.
 | Model Tenants | positive | Bad tenant traits are 25/50% less common. | costs 2/5 | Landlordsector installed | Tenants never have bad traits. (costs 5; Achievement: Get tenants from all 11 headhunters) |
 | Shoddy Builds | negative | Your homes wear out 50/100% faster. | gives 2/5 | Landlordsector installed | Your homes wear out three times as fast. (gives 10; Achievement: One of your homes is condemned) |
 | Solid Foundations | positive | Your homes wear out 25/50% slower. | costs 2/5 | Landlordsector installed | Your homes never wear out. (costs 5; Achievement: Own an estate) |
+| Material Shortage | negative | Homes you build cost 50/100% more. | gives 2/5 | Landlordsector 2.0.0 installed | Homes you build cost three times as much. (gives 10; Achievement: Own a colony) |
+| Bulk Materials | positive | Homes you build cost 25/50% less. | costs 2/5 | Landlordsector 2.0.0 installed | Homes you build cost 90% less. (costs 5; Achievement: Enter 25% of the Sector's star systems in one campaign) |
+| Permit Delays | negative | Building a home takes 50/100% longer. | gives 1/4 | Landlordsector 2.0.0 installed | Building a home takes three times as long. (gives 8; Achievement: Finish the mission Princess of Persea) |
+| Prefab Kits | positive | Building a home takes 25/50% less time. | costs 1/4 | Landlordsector 2.0.0 installed | Building a home takes 90% less time. (costs 4; Achievement: Have an automated ship in your fleet) |
 | Empty Halls | negative | New applicants come 25/50% less often. | gives 1/3 | Landlordsector installed | No applicants come on their own. Only headhunters bring tenants. (gives 6; Achievement: Get divorced) |
 | Waiting List | positive | New applicants come 50/100% more often. | costs 1/3 | Landlordsector installed | An empty home gets a new applicant every day. (costs 3; Achievement: Own 5 homes at once) |
 | Pricey Contractors | negative | Renovations cost 50/100% more. | gives 1/3 | Landlordsector installed | Renovations cost three times as much. (gives 6; Achievement: A child of yours grows up and starts their own life) |
@@ -285,6 +290,8 @@ The numbers are the values of level I up to the highest level.
 | Low Rates | positive | Mortgage interest decreased by 25/50%. | costs 1/3 | Landlordsector installed | Heter Iska: Mortgages have no interest. (costs 3; Achievement: Buy your first home) |
 | Not a Landlord | negative | You can own 1 fewer home. / You can own 2 fewer homes. / You can own 3 fewer homes. | gives 1/3/5 | Landlordsector installed | You can own only one home. (gives 10; Achievement: Marry Sophia Anderson) |
 | Real Estate Empire | positive | You can own 1 more home. / You can own 2 more homes. / You can own 3 more homes. | costs 1/3/5 | Landlordsector installed | No limit on how many homes you own. (costs 5; Achievement: Own homes on 5 different worlds at once) |
+| Cut Corners | negative | Bad house traits are 50/100% more common on homes you build. | gives 1/3 | Landlordsector 2.0.0 installed | Bad house traits are three times as common on homes you build. (gives 6; Achievement: Lose a child) |
+| Building Codes | positive | Bad house traits are 25/50% less common on homes you build. | costs 1/3 | Landlordsector 2.0.0 installed | Homes you build never have bad house traits. (costs 3; Achievement: Finish the mission The Kallichore Archive) |
 
 Armor and hull rules are a percent of each ship's own armor and hull. Combat rules apply only in campaign
 battles, not in missions or the simulator. Bounty rules change bounties posted after you pick them. Enemy

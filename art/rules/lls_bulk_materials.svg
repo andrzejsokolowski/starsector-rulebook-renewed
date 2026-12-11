@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Bulk Materials: a tall stack of bricks strapped on a wooden pallet (rbr_lls_bulk_materials), 2.3.0. -->
+<rect x="16" y="14" width="96" height="80" rx="3" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M18 34 L110 34 M18 54 L110 54 M18 74 L110 74" fill="none" stroke="#3CEB8C" stroke-width="4"/>
+<path d="M48 16 L48 34 M80 16 L80 34 M32 34 L32 54 M64 34 L64 54 M96 34 L96 54 M48 54 L48 74 M80 54 L80 74 M32 74 L32 92 M64 74 L64 92 M96 74 L96 92" fill="none" stroke="#3CEB8C" stroke-width="4"/>
+<path d="M40 10 L40 98 M88 10 L88 98" fill="none" stroke="#AEB9C8" stroke-width="6" data-accent="1"/>
+<rect x="8" y="96" width="112" height="9" fill="#A9743A" stroke="#6E4A20" stroke-width="2.5" data-accent="1"/>
+<rect x="12" y="105" width="16" height="13" fill="#A9743A" stroke="#6E4A20" stroke-width="2.5" data-accent="1"/>
+<rect x="56" y="105" width="16" height="13" fill="#A9743A" stroke="#6E4A20" stroke-width="2.5" data-accent="1"/>
+<rect x="100" y="105" width="16" height="13" fill="#A9743A" stroke="#6E4A20" stroke-width="2.5" data-accent="1"/>
+</svg>

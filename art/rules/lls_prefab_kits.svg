@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Prefab Kits: a crane lowering a whole finished house onto its slab (rbr_lls_prefab_kits), 2.3.0. -->
+<path d="M50 56 L82 28 L114 56 L110 56 L110 92 L54 92 L54 56 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round"/>
+<rect x="76" y="68" width="12" height="24" fill="#3CEB8C"/>
+<rect x="62" y="62" width="9" height="9" fill="#3CEB8C"/>
+<rect x="94" y="62" width="9" height="9" fill="#3CEB8C"/>
+<path d="M16 120 L16 12 M8 12 L120 12 M16 36 L40 12 M16 60 L64 12" fill="none" stroke="#FFE95C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
+<path d="M82 12 L82 28" fill="none" stroke="#AEB9C8" stroke-width="4" data-accent="1"/>
+<rect x="50" y="106" width="64" height="12" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="3" data-accent="1"/>
+</svg>

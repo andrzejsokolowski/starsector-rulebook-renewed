@@ -79,6 +79,8 @@ public final class RuleCatalog {
     private static RuleSpec parse(JSONObject row, String id) {
         String requiredMod = str(row, "requiredMod");
         if (!anyModEnabled(requiredMod)) return null;
+        // 2.3.0: the construction rules need Landlordsector 2.0.0, the first one that builds homes and reads their keys.
+        if (str(row, "pair").startsWith("lls_build_") && !modAtLeast("landlordsector", 2, 0)) return null;
 
         String type = str(row, "type").toLowerCase();
         boolean hard;
@@ -138,9 +140,14 @@ public final class RuleCatalog {
      */
     private static boolean recentEnough(String mod) {
         if (!"landlordsector".equals(mod)) return true;
+        return modAtLeast(mod, 1, 17);
+    }
+
+    /** True when the installed mod is at least this version, or when its version cannot be read. */
+    private static boolean modAtLeast(String mod, int major, int minor) {
         try {
             com.fs.starfarer.api.ModSpecAPI spec = Global.getSettings().getModManager().getModSpec(mod);
-            return spec == null || AchievementsVersion.atLeast(spec.getVersion(), 1, 17);
+            return spec == null || AchievementsVersion.atLeast(spec.getVersion(), major, minor);
         } catch (Throwable t) {
             return true;
         }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Cut Corners: a hand saw cutting the corner off a brick wall (rbr_lls_cut_corners), 2.3.0. -->
+<path d="M10 36 L78 36 L112 70 L112 120 L10 120 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<path d="M12 58 L100 58 M12 80 L110 80 M12 102 L110 102" fill="none" stroke="#FF5064" stroke-width="4"/>
+<path d="M44 38 L44 58 M28 58 L28 80 M60 58 L60 80 M92 60 L92 80 M44 80 L44 102 M76 80 L76 102 M28 102 L28 118 M60 102 L60 118 M92 102 L92 118" fill="none" stroke="#FF5064" stroke-width="4"/>
+<path d="M88 26 L122 26 L122 60 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round"/>
+<g transform="rotate(45 76 24)">
+<path d="M84 17 L134 20 L134 27 L130 32 L126 27 L122 32 L118 27 L114 32 L110 27 L106 32 L102 27 L98 32 L94 27 L90 32 L86 27 L84 29 Z" fill="#AEB9C8" stroke="#6E7A8C" stroke-width="2" stroke-linejoin="round" data-accent="1"/>
+<rect x="62" y="14" width="24" height="20" rx="6" fill="#A9743A" stroke="#6E4A20" stroke-width="2.5" data-accent="1"/>
+<ellipse cx="72" cy="24" rx="5" ry="4" fill="#2E1E10" data-accent="1"/>
+</g>
+</svg>

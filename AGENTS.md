@@ -260,6 +260,15 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   changes. The pair's owner key `$lls_rb_owner_<pair>` keeps the mirror that is off from clearing them.
   `RuleCatalog.recentEnough` hides the tab with a Landlordsector older than 1.17.0. Every golden level opens with
   its own Landlordsector achievement (rows in Landlordsector's achievements.csv, which the build reads next door).
+  2.3.0 added three construction pairs for Landlordsector 2.0.0, which builds homes on the player's colonies
+  (author: rules to "improve or detriment built housing time, cost, trait rolls"): lls_build_cost (Material Shortage
+  / Bulk Materials, `$lls_rb_buildCostMult`), lls_build_time (Permit Delays / Prefab Kits, `$lls_rb_buildTimeMult`,
+  Landlordsector floors it at 0.05) and lls_build_flaws (Cut Corners / Building Codes, `$lls_rb_buildFlawMult`, the
+  weight of bad house traits on built homes; 0 = none). `RuleCatalog.parse` drops `lls_build_*` rows with a
+  Landlordsector older than 2.0.0. Landlordsector 2.0.0 has no construction achievements and only one of its own was
+  free, so Cut Corners opens with `lls_child_lost` and the other five with free base achievements (own a colony, 25% of
+  the systems, Princess of Persea, an automated ship, the Kallichore Archive). When Landlordsector adds construction
+  achievements, move these golden unlocks to them.
   `Scale.by` does the percent push: a rise is a percent bonus, a cut is a multiplier with a 0.05 floor.
   More hooks: `advanceCombat` (every unpaused frame of a campaign battle: Doomslayer, Last Stand),
   `processCombatInput` (the same frame's input events), `advanceCampaign` (every unpaused campaign frame),

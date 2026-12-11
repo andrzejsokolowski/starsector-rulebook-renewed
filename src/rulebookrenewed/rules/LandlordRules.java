@@ -14,6 +14,9 @@ import rulebookrenewed.RuleSpec;
  * tab uses this class; its pair says what it changes. It writes sector memory keys that Landlordsector 1.17.0 reads
  * (landlordsector.RuleHooks): the keys are the whole contract, neither mod names the other's code.
  *
+ * 2.3.0 adds the construction pairs (lls_build_*), read by Landlordsector 2.0.0; RuleCatalog hides them with an
+ * older Landlordsector.
+ *
  * A hard rule and its mirror write the same keys. The rule that wrote them is kept beside them, so the mirror that
  * is off never clears what the one that is on has set (refresh unapplies off rules in catalog order).
  */
@@ -64,6 +67,9 @@ public final class LandlordRules implements RuleEffect {
             case "lls_value": return new String[] {"valueDrift", "valueMin", "valueMax"};
             case "lls_interest": return new String[] {"interestMult"};
             case "lls_homes": return new String[] {"homesAdd", "homesCap", "noHomeLimit"};
+            case "lls_build_cost": return new String[] {"buildCostMult"};
+            case "lls_build_time": return new String[] {"buildTimeMult"};
+            case "lls_build_flaws": return new String[] {"buildFlawMult"};
             default: return new String[0];
         }
     }
@@ -118,6 +124,18 @@ public final class LandlordRules implements RuleEffect {
                 if (golden && rule.hard) out.put("homesCap", 1f);
                 else if (golden) out.put("noHomeLimit", Boolean.TRUE);
                 else out.put("homesAdd", rule.hard ? -value : value);
+                break;
+            // 2.3.0, construction (Landlordsector 2.0.0; author: rules to "improve or detriment built housing time,
+            // cost, trait rolls"). The golden levels are the same push: x3 for the hard rules, 90% less for Bulk
+            // Materials and Prefab Kits, 0 for Building Codes (homes you build never get a bad house trait).
+            case "lls_build_cost":
+                out.put("buildCostMult", percent(rule, value, true));
+                break;
+            case "lls_build_time":
+                out.put("buildTimeMult", percent(rule, value, true));
+                break;
+            case "lls_build_flaws":
+                out.put("buildFlawMult", percent(rule, value, true));
                 break;
             default:
                 break;
