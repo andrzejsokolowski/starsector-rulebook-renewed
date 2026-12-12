@@ -1,3 +1,6 @@
+Version 2.4.1 (2026-12-12)
+- Sticky Systems now has one number too: charge rate -25/50/75%. Charge regeneration is as slow as before; cooldowns are 1.33/2/4 times as long (were 1.25/1.5/1.75).
+
 Version 2.4.0 (2026-12-12)
 - Primed Systems now has one number, the charge rate: +50/100/200%, which shortens the cooldown and speeds up charge regeneration by the same amount.
 - Primed Systems golden level: charge rate +400% (80% shorter cooldown) instead of no cooldown, and your ship systems cost no flux to activate and get 2 more charges if they use charges.
