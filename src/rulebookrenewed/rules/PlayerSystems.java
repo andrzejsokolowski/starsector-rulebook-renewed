@@ -8,30 +8,56 @@ import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import rulebookrenewed.RuleSpec;
 
 /**
  * Ship systems in the player's fleet cool down and recharge faster (helpful) or slower (hard).
  *
- * Golden levels (1.7.0): Primed Systems has no cooldown and regains charges instantly (value 100); Sticky
- * Systems (value 0, no stat change) lets your ship systems recharge only while your side holds at least two
- * battle objectives: otherwise every frame puts back the cooldown, charges and reload progress they had.
+ * Primed Systems (2.4.0, author, 2026-12-12: "change the 'cooldown reduction' to 'Charge rate' [...]
+ * Standardization"): one number, the charge rate. A charge rate of +X% makes the cooldown 1 / (1 + X%) as long
+ * and charge regeneration X% faster, the same speed-up for both kinds of system, the way the game's Systems
+ * Expertise pairs -33% cooldown with +50% regeneration. +400% is an 80% shorter cooldown.
+ * Its golden level adds: no flux to activate (the game's system flux cost stat, which scales the activation
+ * cost only, not flux per second while on) and +2 charges (the game's system uses stat; like Systems
+ * Expertise's +1 it changes nothing for a system without charges).
+ *
+ * Sticky Systems keeps its two numbers (cooldown +X%, regeneration -X%). Its golden level (1.7.0, value 0, no
+ * stat change) lets your ship systems recharge only while your side holds at least two battle objectives:
+ * otherwise every frame puts back the cooldown, charges and reload progress they had.
  */
 public final class PlayerSystems extends MemberStatRule {
 
     private static final String KEY = "rbr_sticky_systems";
     private static final int OBJECTIVES = 2;
+    private static final float GOLDEN_CHARGES = 2f;
 
     @Override
-    protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
-        if (sign > 0f && value >= 100f) {
-            stats.getSystemCooldownBonus().unmodify(id);
-            stats.getSystemRegenBonus().unmodify(id);
-            stats.getSystemCooldownBonus().modifyMult(id, 0.01f, source);
-            stats.getSystemRegenBonus().modifyPercent(id, 100000f, source);
+    public void applyToMember(RuleSpec rule, FleetMemberAPI member, int level, float value) {
+        MutableShipStatsAPI stats = member.getStats();
+        String id = RuleEffect.modId(rule);
+        if (rule.hard) {
+            modify(stats, id, value, RuleEffect.playerSign(rule), rule.name);
             return;
         }
+        stats.getSystemCooldownBonus().unmodify(id);
+        stats.getSystemRegenBonus().unmodify(id);
+        stats.getSystemFluxCostBonus().unmodify(id);
+        stats.getSystemUsesBonus().unmodify(id);
+        if (value > 0f) {
+            stats.getSystemCooldownBonus().modifyMult(id, 1f / (1f + value / 100f), rule.name);
+            stats.getSystemRegenBonus().modifyPercent(id, value, rule.name);
+        }
+        if (rule.isGolden(level)) {
+            stats.getSystemFluxCostBonus().modifyMult(id, 0f, rule.name);
+            stats.getSystemUsesBonus().modifyFlat(id, GOLDEN_CHARGES, rule.name);
+        }
+    }
+
+    /** Sticky Systems: cooldown longer and charge regeneration slower by the same percent. */
+    @Override
+    protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
         Scale.by(stats.getSystemCooldownBonus(), id, value, -sign, source);
         Scale.by(stats.getSystemRegenBonus(), id, value, sign, source);
     }

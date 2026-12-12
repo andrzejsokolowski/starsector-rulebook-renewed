@@ -1,3 +1,8 @@
+Version 2.4.0 (2026-12-12)
+- Primed Systems now has one number, the charge rate: +50/100/200%, which shortens the cooldown and speeds up charge regeneration by the same amount.
+- Primed Systems golden level: charge rate +400% (80% shorter cooldown) instead of no cooldown, and your ship systems cost no flux to activate and get 2 more charges if they use charges.
+- Quick Hangars golden level: besides instant rebuilds, the fighter replacement rate of your ships never drops below 90%.
+
 Version 2.3.1 (2026-12-12)
 - Less lag: rules that are off are no longer checked against every market every few hours. They are undone once, when you switch them off.
 - Less lag: colony rules (GLaDOS, Industrial Zone, Idle Cores and the other market rules) now update only the markets they change, instead of going through every market in the sector. Rules on other factions' markets update once a day.

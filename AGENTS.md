@@ -141,6 +141,15 @@ achievement's how-to, the condition, never the walkthrough after it (Unlocks.lab
   ship's crew salary), Hazard Pay / Volunteer Corps marine wages only (`MarinePay`). Work Harder! moved to Economy too:
   its golden level pays crew like marines (his text from the golden review, kept).
 - Can't Hold It In is 10/20/30%, golden 50% ("the gold level is pretty much equal to level 3 [...] nerf the numbers").
+- Primed Systems (2.4.0, author, 2026-12-12: "change the 'cooldown reduction' to 'Charge rate' instead. 80% reduced
+  cooldown = 400% charge rate increase, no? Systems expertise skill (combat) does this too. Standardization"): one
+  number, the charge rate. +X% makes the cooldown 1 / (1 + X%) as long and charge regeneration X% faster (Systems
+  Expertise pairs -33% cooldown with +50% regeneration the same way). Levels 50/100/200%, golden 400% (his 80% shorter
+  cooldown) plus no flux to activate (`getSystemFluxCostBonus`, activation cost only) and +2 charges
+  (`getSystemUsesBonus`, nothing for systems without charges). Level I is Systems Expertise's +50%, each step doubles,
+  the golden level is twice the top like other percent rules. Sticky Systems keeps its two numbers.
+- Quick Hangars golden (2.4.0): instant rebuilds and the fighter replacement rate of your ships never below 90% (his
+  "wing strength"): every launch bay's `getCurrRate` is held at 0.9 or more each combat frame (`PlayerFighters`).
 - No Way Back (2.1.0, Economy, negative, 1 point / golden 3, his rule; picture UNGP's No Way Back; golden opened by
   Pathfinder): `RuleLock` stores the time of the last Confirm that changed a rule (`rbr_rulesChangedAt`). Level I: the
   picker refuses to Confirm a change until a cycle (365 days) has passed; golden: never again. The reason shows in the
