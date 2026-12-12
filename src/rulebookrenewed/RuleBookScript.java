@@ -8,9 +8,9 @@ import com.fs.starfarer.api.campaign.CampaignUIAPI;
 import rulebookrenewed.ui.RuleBookDialog;
 
 /**
- * Campaign upkeep, added as a transient script on every load: re-applies rules every few hours of game
- * time (new ships, new colonies), checks achievements and challenges once a day, and shows the message that
- * offers the picker once on a new game.
+ * Campaign upkeep, added as a transient script on every load: keeps the rules that are on up to date every
+ * few hours of game time (new ships, new colonies; rules that are off are left alone), checks achievements and
+ * challenges once a day, and shows the message that offers the picker once on a new game.
  */
 public final class RuleBookScript implements EveryFrameScript {
 
@@ -52,7 +52,7 @@ public final class RuleBookScript implements EveryFrameScript {
         refreshDays += days;
         if (refreshDays >= REFRESH_DAYS) {
             refreshDays = 0f;
-            RuleManager.refreshAll();
+            RuleManager.upkeep();
         }
         checkDays += days;
         if (checkDays >= CHECK_DAYS) {

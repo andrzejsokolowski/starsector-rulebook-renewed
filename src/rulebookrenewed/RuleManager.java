@@ -11,7 +11,25 @@ public final class RuleManager {
 
     private RuleManager() {}
 
-    /** Brings every rule in line with this save's choices. Cheap enough to run every few hours of game time. */
+    /**
+     * Every few hours of game time (RuleBookScript): the upkeep of the rules that are on. Rules that are off are
+     * not touched: they were undone when they went off, or when the save was loaded (2.3.1; before, every off rule
+     * walked every market's buildings each time, 3% of the game's main thread in a 239-market game).
+     */
+    public static void upkeep() {
+        if (Global.getSector() == null) return;
+        for (RuleSpec rule : RuleCatalog.all()) {
+            int level = RuleState.level(rule);
+            if (level <= 0) continue;
+            try {
+                rule.effect.upkeepCampaign(rule, level, rule.value(level));
+            } catch (Throwable t) {
+                LOG.error("Rule Book: rule " + rule.id + " failed its upkeep", t);
+            }
+        }
+    }
+
+    /** Brings every rule in line with this save's choices: on load only (rule changes go through setLevel). */
     public static void refreshAll() {
         if (Global.getSector() == null) return;
         for (RuleSpec rule : RuleCatalog.all()) refresh(rule);

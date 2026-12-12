@@ -1,3 +1,7 @@
+Version 2.3.1 (2026-12-12)
+- Less lag: rules that are off are no longer checked against every market every few hours. They are undone once, when you switch them off.
+- Less lag: colony rules (GLaDOS, Industrial Zone, Idle Cores and the other market rules) now update only the markets they change, instead of going through every market in the sector. Rules on other factions' markets update once a day.
+
 Version 2.3.0 (2026-12-11)
 - New Landlordsector rules Material Shortage (gives 2/5) and Bulk Materials (costs 2/5): homes you build cost 50/100% more or 25/50% less. Golden levels: three times as much, or 90% less.
 - New Landlordsector rules Permit Delays (gives 1/4) and Prefab Kits (costs 1/4): building a home takes 50/100% longer or 25/50% less time. Golden levels: three times as long, or 90% less time.

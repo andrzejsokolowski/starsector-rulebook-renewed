@@ -19,18 +19,10 @@ public final class MarketFleetSize extends MarketRule {
     }
 
     @Override
-    public void applyCampaign(RuleSpec rule, int level, float value) {
-        if (rule.hard) {
-            super.applyCampaign(rule, level, value);
-            return;
-        }
-        String id = RuleEffect.modId(rule);
+    protected boolean inGroup(MarketAPI market, RuleSpec rule) {
+        if (rule.hard) return super.inGroup(market, rule);
         FactionAPI player = Global.getSector().getPlayerFaction();
-        for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
-            boolean hostile = !market.isPlayerOwned() && market.getFaction() != null && market.getFaction().isHostileTo(player);
-            if (hostile) modify(market, id, value, rule);
-            else clear(market, id);
-        }
+        return !market.isPlayerOwned() && market.getFaction() != null && market.getFaction().isHostileTo(player);
     }
 
     @Override

@@ -222,7 +222,14 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   mod is unlocked by that mod's achievement (Super Sol by `achievement:rbr_sol_quest`). Completion is the achievement
   `rbr_challenge_<id>` (its row here, completed from code with `Achievements.complete`), which opens rules
   whose unlock is `challenge:<id>`.
-- `src/rulebookrenewed/rules` - `RuleEffect` hooks: campaign apply/unapply (every 0.25 days and on change),
+- `src/rulebookrenewed/rules` - `RuleEffect` hooks: campaign apply/unapply (on load and when a rule's level
+  changes: picker, challenges, gifts; never on a timer since 2.3.1, author, 2026-12-12: "only apply rules when they
+  change"), `upkeepCampaign` (every 0.25 days, ONLY for rules that are on; by default applyCampaign, because ship
+  buffs expire a day after their last refresh and rules reach new ships, colonies, admins and monthly reports that
+  way; `MarketRule` overrides it: only its group and the markets that left it, the player's colonies every pass,
+  other markets once a day). A profile of a 239-market game (2026-12-12) put the old 0.25-day refreshAll at 3% of
+  the main thread: every rule that was off walked every market's buildings to remove nothing. Gladiator Society's
+  battle-only levels never went through it (`BattleRules`),
   `onSwitchedOn`, `applyToShip` (combat, first frame each ship is on the field), `applyToMember` (fleet buff),
   `applyToEnemyMember` (enemy ships before they are built). A hard rule and its helpful mirror share one
   effect class; `RuleEffect.enemySign` / `playerSign` turn the rule's type into the direction, values stay

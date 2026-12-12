@@ -21,11 +21,24 @@ import rulebookrenewed.RuleSpec;
  */
 public interface RuleEffect {
 
-    /** Campaign side. Called on load, after every change in the picker, and every few hours of game time. */
+    /** Campaign side. Called on load and whenever the rule's level changes (picker, challenges, gifts). */
     default void applyCampaign(RuleSpec rule, int level, float value) {}
 
-    /** Called in the same places while the rule is off. Must be safe to call when nothing was applied. */
+    /**
+     * Called on load while the rule is off, when it is switched off, and when its level changes. Never on a
+     * timer (2.3.1). Must be safe to call when nothing was applied.
+     */
     default void unapplyCampaign(RuleSpec rule) {}
+
+    /**
+     * Campaign side, while the rule is on: every few hours of game time (RuleBookScript), so the rule reaches
+     * new ships, colonies, admins and fleets, keeps its ship buffs alive and pays its monthly money. By default
+     * the same as applyCampaign. Rules that are off are never called here (2.3.1, author, 2026-12-12: "only
+     * apply rules when they change").
+     */
+    default void upkeepCampaign(RuleSpec rule, int level, float value) {
+        applyCampaign(rule, level, value);
+    }
 
     /** Called once when the player switches the rule on from off. */
     default void onSwitchedOn(RuleSpec rule, int level, float value) {}
