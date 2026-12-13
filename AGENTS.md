@@ -340,7 +340,14 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   click picks then raises the level, right click lowers it (mouse polled in `advance`); the mirror of a
   picked rule is disabled ("Conflict with X"); a locked rule shows as `[ ? ]` with "Unlocked by". Each tab
   is a page panel built once and moved off screen when hidden (never remove a scrolling TooltipMakerAPI
-  with removeComponent). `ChallengeRow` is one challenge with its rule icons and "Enable required rules",
+  with removeComponent). The Challenges tab's header (`challengesHead`, 2.5.0, a Discord request the author passed on:
+  "A 'Golden Rule unlock requirement' overview screen, like the Challenge Unlock' screen [...] Doubles as a 'at a
+  glance' check-list"; his "the challenge screen can just have a button to "show golden rules / show challenges"")
+  counts done challenges or earned golden levels, and "Show golden levels" / "Show challenges" swaps the challenge list
+  for `goldenPage` (`fillGolden`, built again whenever it is shown or refreshed): every golden level by category in the
+  grids' order (`BY_COST`), Earned / Open (cheat mode or already picked) / Locked, its effect only once open (secret
+  as in the detail box), "Unlocked by" from `Unlocks.goldenSource`, and a red line when the rule itself is locked.
+  `ChallengeRow` is one challenge with its rule icons and "Enable required rules",
   which replaces the working rules with exactly the required ones; a later pick that breaks that
   challenge, or one with progress, shows a warning box once. `Presets` keeps four saved rule sets in saves/common
   (`rulebook_renewed_presets.json`); the buttons sit next to the tabs. `RuleBookDialog` hosts the picker;

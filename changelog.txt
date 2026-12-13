@@ -1,3 +1,7 @@
+Version 2.5.0 (2026-12-13)
+- Challenges tab: a "Show golden levels" button switches to a list of every golden level, by category, with what unlocks it and whether you have earned it. A golden level's effect shows once it is open. "Show challenges" switches back.
+- The Challenges tab shows how many challenges you have done, and the golden level list how many golden levels you have earned.
+
 Version 2.4.2 (2026-12-13)
 - Iron Quartermaster now raises your fleet's cargo capacity. Before, only each ship's own number went up and the fleet could not carry more.
 - Efficient Drives and Leaky Tanks now count in the cargo screen's fuel use per light-year and travel range. The fuel your fleet burns already followed these rules.

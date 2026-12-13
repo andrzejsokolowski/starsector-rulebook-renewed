@@ -15,7 +15,8 @@ it easier and cost points. Every rule has its own level.
 - **Golden levels**: many rules have a secret golden level past their last one, shown as **[ ? ]** until a
   challenge or an achievement opens it. Each category takes two golden levels, positive or negative. A
   positive golden level costs what the rule's top level costs; a negative one gives many more points. At its
-  golden level a rule's icon turns gold.
+  golden level a rule's icon turns gold. **Show golden levels** in the Challenges tab lists every golden level
+  with what unlocks it and whether you have earned it.
 - **One-time rules**: rules that give something once (Omega Shard, Super Sol, Peerless, Tachyon Labour and
   others) cannot be lowered or switched off after you confirm them. Their tooltip says so.
 - **Order**: in each grid the hardest negative rules and the most expensive positive rules come first.

@@ -67,6 +67,13 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private static final float HEADING_H = 25f, HIDDEN_X = -30000f, TAB_ROW_H = 34f, BUDGET_ROW_H = 30f;
     private static final int TAB_RULES = 0, TAB_CHALLENGES = 1;
     private static final int[] CHEAT_STEPS = {-5, -1, 1, 5};
+    /** What level I costs or gives, the most first, then the next levels, then the name. */
+    private static final java.util.Comparator<RuleSpec> BY_COST = java.util.Comparator
+            .comparingInt((RuleSpec r) -> -Math.abs(r.points(1)))
+            .thenComparingInt(r -> -Math.abs(r.points(Math.min(2, r.topLevel()))))
+            .thenComparingInt(r -> -Math.abs(r.points(Math.min(3, r.topLevel()))))
+            .thenComparingInt(r -> -Math.abs(r.points(r.topLevel())))
+            .thenComparing(r -> r.name);
 
     /** Forwards button presses from a page to the picker. */
     private final class PagePlugin extends BaseCustomUIPanelPlugin {
@@ -115,13 +122,15 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
     private PositionAPI pos;
     /** One page per category, then the challenge page. */
     private final Map<String, CustomPanelAPI> rulePages = new LinkedHashMap<>();
-    private CustomPanelAPI challengePage, rulesHead, cheatBar;
-    private UIRect pageRect, headRect, cheatBarRect, positiveGrid, negativeGrid, challengeList;
+    private CustomPanelAPI challengePage, goldenPage, rulesHead, challengesHead, cheatBar;
+    private UIRect pageRect, headRect, cheatBarRect, positiveGrid, negativeGrid, challengeList, goldenList;
     private UIRect detailRect, positiveSummary, negativeSummary, challengeSummary, reasonRect, warningRect;
     private final Map<String, LabelAPI> positiveCounts = new HashMap<>(), negativeCounts = new HashMap<>();
     private final Map<String, ButtonAPI> categoryTabs = new HashMap<>();
-    private LabelAPI pointsLabel, countLabel, careerLabel;
-    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn, goldenLimitBtn;
+    private LabelAPI pointsLabel, countLabel, careerLabel, challengesHeadLabel;
+    private ButtonAPI confirmBtn, rulesTab, challengesTab, presetLoad, unlockAllBtn, goldenLimitBtn, goldenToggle;
+    /** The Challenges tab shows the golden level list instead of the challenges. */
+    private boolean showGolden;
     private final ButtonAPI[] presetButtons = new ButtonAPI[Presets.SLOTS];
     private CheatToggle cheatToggle;
     private int presetSlot;
@@ -248,6 +257,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
 
         for (String cat : Balance.categories()) buildRulesPage(cat);
         buildChallengesPage();
+        buildGoldenPage();
+        buildChallengesHead();
 
         // Right: detail, picked rules and challenges, totals, confirm.
         temp = right.splitVertically(0.3f, 0.55f, 0.15f);
@@ -370,6 +381,47 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         cheatToggle.setOn(cheatOn);
     }
 
+    /**
+     * The Challenges tab's header: how many challenges or golden levels are done, and the button that switches
+     * between the two lists (RBR, 2026-12-13: "the challenge screen can just have a button to "show golden rules /
+     * show challenges"").
+     */
+    private void buildChallengesHead() {
+        challengesHead = panel.createCustomPanel(headRect.getWidth(), headRect.getHeight(), new PagePlugin());
+        panel.addComponent(challengesHead).inTL(HIDDEN_X, headRect.getY());
+        UIRect row = new UIRect(0f, 0f, headRect.getWidth() - CheatToggle.SIZE - 8f, TAB_ROW_H);
+        UIRect[] temp = row.splitHorizontallyReverse(230f);
+        UIRect labelRect = temp[0].shrink(6f, 0f);
+        TooltipMakerAPI tip = labelRect.beginTooltip(challengesHead, false);
+        tip.setParaOrbitronLarge();
+        challengesHeadLabel = tip.addPara("", Misc.getBasePlayerColor(), 7f);
+        tip.setParaFontDefault();
+        labelRect.addTooltip();
+        goldenToggle = plainButton(challengesHead, temp[1], "Show golden levels", "toggle_golden");
+    }
+
+    private void syncChallengesHead() {
+        int done = 0, total = 0;
+        if (showGolden) {
+            for (String cat : Balance.categories()) {
+                for (RuleSpec rule : goldenRules(cat)) {
+                    total++;
+                    if (Unlocks.isGoldenEarned(rule)) done++;
+                }
+            }
+        } else {
+            for (ChallengeSpec spec : Challenges.all()) {
+                total++;
+                if (Challenges.isComplete(spec)) done++;
+            }
+        }
+        String count = done + " / " + total;
+        challengesHeadLabel.setText((showGolden ? "Golden levels earned: " : "Challenges done: ") + count);
+        challengesHeadLabel.setHighlight(count);
+        challengesHeadLabel.setHighlightColor(GOLD);
+        goldenToggle.setText(showGolden ? "Show challenges" : "Show golden levels");
+    }
+
     private ButtonAPI tabButton(CustomPanelAPI root, UIRect rect, String text, String id) {
         rect = rect.shrink(4f, 0f);
         TooltipMakerAPI tip = rect.beginTooltip(root, false);
@@ -442,14 +494,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         // Sorted by what level I costs or gives, the most first (1.11.0, author, 2026-12-09: "they should be sorted by
         // level 1 rule cost, always"; 1.8.0 sorted by the top level, which 1.10.0's reshaped levels scrambled). Ties go
         // by the next levels, then the name.
-        java.util.Comparator<RuleSpec> byCost = java.util.Comparator
-                .comparingInt((RuleSpec r) -> -Math.abs(r.points(1)))
-                .thenComparingInt(r -> -Math.abs(r.points(Math.min(2, r.topLevel()))))
-                .thenComparingInt(r -> -Math.abs(r.points(Math.min(3, r.topLevel()))))
-                .thenComparingInt(r -> -Math.abs(r.points(r.topLevel())))
-                .thenComparing(r -> r.name);
-        positive.sort(byCost);
-        negative.sort(byCost);
+        positive.sort(BY_COST);
+        negative.sort(BY_COST);
 
         UIRect[] temp = new UIRect(0, 0, pageRect.getWidth(), pageRect.getHeight()).splitVertically(0.5f, 0.5f);
         UIRect pos = grid(page, temp[0].shrink(5f), cat, "Positive rules", POSITIVE_ICON, POSITIVE, "clear_positive", positive, true);
@@ -522,6 +568,68 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         challengeList.addTooltip();
     }
 
+    private void buildGoldenPage() {
+        goldenPage = newPage();
+        goldenList = new UIRect(0, 0, pageRect.getWidth(), pageRect.getHeight()).shrink(5f);
+    }
+
+    /** The rules of a category that have a golden level, in the order of that category's grids. */
+    private static List<RuleSpec> goldenRules(String cat) {
+        List<RuleSpec> positive = new ArrayList<>(), negative = new ArrayList<>();
+        for (RuleSpec rule : RuleCatalog.all()) {
+            if (rule.hasGolden() && rule.section.equals(cat)) (rule.hard ? negative : positive).add(rule);
+        }
+        positive.sort(BY_COST);
+        negative.sort(BY_COST);
+        positive.addAll(negative);
+        return positive;
+    }
+
+    /**
+     * Every golden level with what opens it and whether it is earned, by category (RBR, 2026-12-13: "a place where
+     * all the requirements are collected [...] Doubles as a 'at a glance' check-list"). The effect of a golden level
+     * stays hidden until it is open, as in the detail box.
+     */
+    private void fillGolden() {
+        goldenList.removeLatestSubPanel();
+        CustomPanelAPI sub = goldenList.createSubPanel(goldenPage, null).getPanel();
+        TooltipMakerAPI tip = sub.createUIElement(goldenList.getWidth(), goldenList.getHeight(), true);
+        float pad = 0f;
+        for (String cat : Balance.categories()) {
+            List<RuleSpec> rules = goldenRules(cat);
+            if (rules.isEmpty()) continue;
+            int earned = 0;
+            for (RuleSpec rule : rules) if (Unlocks.isGoldenEarned(rule)) earned++;
+            tip.addSectionHeading(cat + ": " + earned + " / " + rules.size() + " earned", GOLD, Misc.getDarkPlayerColor(),
+                    Alignment.MID, pad);
+            pad = 14f;
+            for (RuleSpec rule : rules) {
+                int golden = rule.topLevel();
+                boolean done = Unlocks.isGoldenEarned(rule), open = goldenOpen(rule);
+                TooltipMakerAPI image = tip.beginImageWithText(open ? rule.goldenIcon() : rule.icon, 36f);
+                String name = open ? rule.nameFor(golden) : rule.name;
+                String status = done ? "Earned" : open ? "Open" : "Locked";
+                int cost = -rule.points(golden);
+                String points = (cost < 0 ? "costs " : "gives ") + Math.abs(cost);
+                image.addPara("%s   %s   %s", 0f, new Color[]{
+                        open ? GOLD : Misc.getTextColor(),
+                        done ? POSITIVE : open ? GOLD : Misc.getGrayColor(),
+                        cost < 0 ? Misc.getNegativeHighlightColor() : Misc.getPositiveHighlightColor()}, name, status, points);
+                // A locked level keeps its effect secret: two lines, so the list stays short.
+                if (open) image.addPara(rule.describe(golden), Misc.getTextColor(), 2f);
+                String source = Unlocks.goldenSource(rule);
+                if (source != null) image.addPara("Unlocked by: " + source, Misc.getGrayColor(), 2f);
+                String ruleSource = unlockSource(rule);
+                if (!usable(rule) && ruleSource != null) {
+                    image.addPara("The rule is locked. Unlocked by: " + ruleSource, Misc.getNegativeHighlightColor(), 2f);
+                }
+                tip.addImageWithText(6f);
+            }
+        }
+        if (pad == 0f) tip.addPara("No rule has a golden level.", Misc.getGrayColor(), 6f);
+        sub.addUIElement(tip);
+    }
+
     private static void place(CustomPanelAPI component, UIRect where, boolean shown) {
         component.getPosition().inTL(shown ? where.getX() : HIDDEN_X, where.getY());
     }
@@ -531,7 +639,11 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         for (Map.Entry<String, CustomPanelAPI> e : rulePages.entrySet()) {
             place(e.getValue(), pageRect, tab == TAB_RULES && e.getKey().equals(category));
         }
-        place(challengePage, pageRect, tab == TAB_CHALLENGES);
+        place(challengePage, pageRect, tab == TAB_CHALLENGES && !showGolden);
+        place(goldenPage, pageRect, tab == TAB_CHALLENGES && showGolden);
+        place(challengesHead, headRect, tab == TAB_CHALLENGES);
+        if (tab == TAB_CHALLENGES && showGolden) fillGolden();
+        syncChallengesHead();
         place(rulesHead, headRect, tab == TAB_RULES);
         place(cheatBar, cheatBarRect, tab == TAB_RULES && cheatOn);
         rulesTab.setChecked(tab == TAB_RULES);
@@ -594,6 +706,8 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         fillSummary(positiveSummary, false);
         fillSummary(negativeSummary, true);
         fillChallengeSummary();
+        // The golden list follows cheat mode and presets while it is shown; it is built again when it is opened.
+        if (tab == TAB_CHALLENGES && showGolden) fillGolden();
 
         boolean ok = true;
         reasonRect.removeLatestSubPanel();
@@ -922,6 +1036,10 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             case "tab_challenges":
                 showTab(TAB_CHALLENGES);
                 break;
+            case "toggle_golden":
+                showGolden = !showGolden;
+                showTab(TAB_CHALLENGES);
+                break;
             case "clear_positive":
             case "clear_negative": {
                 boolean hard = id.equals("clear_negative");
@@ -1018,7 +1136,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
             }
             if (over != null && rightClick) lower(over);
             setHovered(over == null ? null : over.rule, -1);
-        } else {
+        } else if (!showGolden) {
             ChallengeSpec.Requirement over = null;
             if (inside(challengeList, x, y)) {
                 for (ChallengeRow row : rows) {
