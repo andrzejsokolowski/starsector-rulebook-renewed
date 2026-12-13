@@ -53,6 +53,12 @@ public final class IronQuartermaster extends MemberStatRule {
         }
     }
 
+    /** The fleet's cargo limit is the total of its ships' capacities, added up before buffs (2.4.2). */
+    @Override
+    public boolean changesFleetTotals() {
+        return true;
+    }
+
     private static String flatId(RuleSpec rule) {
         return RuleEffect.modId(rule) + "_flat";
     }

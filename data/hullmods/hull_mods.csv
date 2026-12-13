@@ -1,0 +1,2 @@
+name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
+Rule Book Fleet Totals,rbr_fleet_totals,,,,,,,,TRUE,TRUE,0,0,0,0,rulebookrenewed.rules.FleetTotals,Never installed. Lets Rule Book cargo and fuel rules count in the fleet totals.,"Hidden, never installed.",,

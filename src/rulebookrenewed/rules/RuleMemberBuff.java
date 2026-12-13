@@ -38,6 +38,12 @@ public final class RuleMemberBuff implements BuffManagerAPI.Buff {
         if (rule != null) rule.effect.applyToMember(rule, member, level, value);
     }
 
+    /** See RuleEffect.changesFleetTotals and FleetTotals. */
+    boolean changesFleetTotals() {
+        RuleSpec rule = RuleCatalog.get(ruleId);
+        return rule != null && rule.effect.changesFleetTotals();
+    }
+
     @Override
     public String getId() {
         return buffId;

@@ -246,7 +246,13 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   effect class; `RuleEffect.enemySign` / `playerSign` turn the rule's type into the direction, values stay
   positive in the CSV. The `pair` column groups mirrors in the picker.
   `MemberStatRule` keeps a `RuleMemberBuff` on every player ship (buffs survive stat rebuilds and expire a day
-  after the last refresh). `CombatStatRule` changes one side's live ship stats (damage, speed, range,
+  after the last refresh). A fleet sync (`FleetData.syncIfNeeded`, checked in the 0.98.5a jar) rebuilds every
+  ship's stats without buffs, calls the hull mods' `onFleetSync`, adds up the fleet's cargo, fuel and crew capacity
+  and fuel per light-year, and only then applies buffs: a buff alone never reaches those totals (Iron Quartermaster
+  did nothing to the cargo limit before 2.4.2). Rules whose buff changes such a stat return true from
+  `changesFleetTotals` (Iron Quartermaster, `PlayerFuel`); `FleetTotals`, the hidden hull mod `rbr_fleet_totals`
+  (`data/hullmods/hull_mods.csv`, never installed on a ship), applies their buffs once more in `onFleetSync`, before
+  the sum. The fuel actually burned (`LogisticsModule`) reads each ship live, so it followed the fuel rules anyway. `CombatStatRule` changes one side's live ship stats (damage, speed, range,
   overload). `EnemyMemberStatRule` is for stats fixed at ship creation (armor): `BattlePrep` buffs enemy
   fleet members when the encounter dialog opens (`RuleBattleListener`) and every frame for ships still in the
   enemy reserve (`RuleCombatPlugin`), and removes the buffs when the battle ends. The armor grid's per-cell

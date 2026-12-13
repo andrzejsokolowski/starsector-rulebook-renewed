@@ -11,4 +11,10 @@ public final class PlayerFuel extends MemberStatRule {
     protected void modify(MutableShipStatsAPI stats, String id, float value, float sign, String source) {
         Scale.by(stats.getFuelUseMod(), id, value, -sign, source);
     }
+
+    /** The fuel burned reads each ship live, but the cargo screen's "per ly" and range read the fleet's total. */
+    @Override
+    public boolean changesFleetTotals() {
+        return true;
+    }
 }

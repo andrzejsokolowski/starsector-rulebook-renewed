@@ -83,6 +83,15 @@ public interface RuleEffect {
     }
 
     /**
+     * True when the rule's member buff changes a ship stat the fleet adds up into its totals: cargo, fuel or crew
+     * capacity, or fuel use. The game adds those up before it applies buffs (FleetData.syncIfNeeded), so
+     * FleetTotals applies these buffs once more just before the sum (2.4.2).
+     */
+    default boolean changesFleetTotals() {
+        return false;
+    }
+
+    /**
      * Puts this rule at {@code level} (0 = off) on the given player ships for one battle: the player's fleet, or
      * ships made for the battle only (2.2.0, BattleRules). The campaign's own levels come back afterwards
      * through applyCampaign / unapplyCampaign.

@@ -1,3 +1,7 @@
+Version 2.4.2 (2026-12-13)
+- Iron Quartermaster now raises your fleet's cargo capacity. Before, only each ship's own number went up and the fleet could not carry more.
+- Efficient Drives and Leaky Tanks now count in the cargo screen's fuel use per light-year and travel range. The fuel your fleet burns already followed these rules.
+
 Version 2.4.1 (2026-12-12)
 - Sticky Systems now has one number too: charge rate -25/50/75%. Charge regeneration is as slow as before; cooldowns are 1.33/2/4 times as long (were 1.25/1.5/1.75).
 
