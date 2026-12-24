@@ -316,6 +316,8 @@ The rule picker parts taken from Unofficial New Game Plus by Originem (layout co
 [/spoiler]
 
 [spoiler=Version log]
+[b]2.5.1[/b]
+[list][li]Hyperspace storms push your fleet again while Sneaker is on. Before, Sneaker made storms skip your fleet at low and medium speeds, at its golden level at almost any speed. Storm strikes can hit you at those speeds too. Sneaking speed is unchanged.[/li][/list]
 [b]2.5.0[/b]
 [list][li]Challenges tab: a "Show golden levels" button switches to a list of every golden level, by category, with what unlocks it and whether you have earned it. A golden level's effect shows once it is open. "Show challenges" switches back.[/li][li]The Challenges tab shows how many challenges you have done, and the golden level list how many golden levels you have earned.[/li][/list]
 [b]2.4.2[/b]
