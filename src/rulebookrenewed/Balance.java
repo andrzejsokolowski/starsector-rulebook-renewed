@@ -27,13 +27,17 @@ public final class Balance {
     public static final List<String> CATEGORIES = Collections.unmodifiableList(
             Arrays.asList("Combat", "Economy", "Exploration"));
 
+    /** The tab for the author's own mods; it was called Landlordsector before 2.6.0. */
+    public static final String ODDISZ = "Oddisz's Mods";
+
     /**
      * Every category a rule may name: the three above, then categories of other mods that have a tab only while
      * their rules are loaded (1.9.0, Landlordsector; author, 2026-12-08: "a separate category that exists only if
-     * the mod is installed alongside rulebook renewed").
+     * the mod is installed alongside rulebook renewed"). Since 2.6.0 one tab for the author's own mods, Landlordsector
+     * and From Zero ("rename the category "Oddisz's Mods"", 2026-12-26).
      */
     public static final List<String> ALL_CATEGORIES = Collections.unmodifiableList(
-            Arrays.asList("Combat", "Economy", "Exploration", "Landlordsector"));
+            Arrays.asList("Combat", "Economy", "Exploration", ODDISZ));
 
     /** The picker's tabs: the three main categories always, a mod's category only when it has rules. */
     public static List<String> categories() {
@@ -48,6 +52,11 @@ public final class Balance {
             }
         }
         return out;
+    }
+
+    /** The name a category has now: saves from before 2.6.0 keep cheat points under Landlordsector. */
+    public static String renamed(String category) {
+        return "Landlordsector".equals(category) ? ODDISZ : category;
     }
 
     /** Where a rule row from before 1.5.0 (another mod's) belongs now. */

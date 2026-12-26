@@ -114,7 +114,7 @@ public final class RuleState {
         if (stored instanceof Map) {
             for (Map.Entry<?, ?> e : ((Map<?, ?>) stored).entrySet()) {
                 if (e.getKey() instanceof String && e.getValue() instanceof Number && ((Number) e.getValue()).intValue() != 0) {
-                    out.put((String) e.getKey(), ((Number) e.getValue()).intValue());
+                    out.merge(Balance.renamed((String) e.getKey()), ((Number) e.getValue()).intValue(), Integer::sum);
                 }
             }
         }

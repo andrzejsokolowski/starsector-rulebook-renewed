@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- a crew of three with their arms around each other (rbr_fz_found_family), 2.6.0. -->
+<path d="M4 120 Q4 72 28 70 Q46 64 64 58 Q82 64 100 70 Q124 72 124 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round" /><circle cx="28" cy="50" r="14" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/><circle cx="100" cy="50" r="14" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/><circle cx="64" cy="34" r="16" fill="#175A36" stroke="#3CEB8C" stroke-width="5"/><path d="M40 78 L40 118 M88 78 L88 118" fill="none" stroke="#3CEB8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 108 C30 88 46 66 64 80 C82 66 98 88 64 108 Z" fill="#FF5A5A"  data-accent="1"/>
+</svg>

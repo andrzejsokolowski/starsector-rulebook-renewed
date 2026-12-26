@@ -7,7 +7,7 @@ it easier and cost points. Every rule has its own level.
   setting). Open it at any time from the **Rule Book** entry under Personal on the intel screen, or with the
   **Rule Book** ability: put it on the ability bar from the ability list.
 - **Picking**: left click increases a rule's intensity, right click diminishes it. Combat rules have three
-  levels in whole numbers (for example 15/30/45 percent). On the Economy, Exploration and Landlordsector
+  levels in whole numbers (for example 15/30/45 percent). On the Economy, Exploration and Oddisz's Mods
   tabs most rules have two levels, so even the first one is a real change (for example 25/50 percent); rules that count
   something (+1/+2/+3 burn level, officers, stability) keep three. A negative rule and its positive mirror are never on together: picking one greys out
   the other. Some rules also conflict with a rule that is not their mirror (Rescue Tugs and Ironman).
@@ -21,8 +21,9 @@ it easier and cost points. Every rule has its own level.
   others) cannot be lowered or switched off after you confirm them. Their tooltip says so.
 - **Order**: in each grid the hardest negative rules and the most expensive positive rules come first.
 - **Categories**: the rules are split into Combat, Economy and Exploration, one tab each. With Landlordsector
-  1.17.0 or newer, a fourth tab, Landlordsector, holds rules about your homes, with its own points. Its rules
-  about homes you build (cost, time of work, bad house traits) need Landlordsector 2.0.0 or newer.
+  1.17.0 or From Zero 1.10.0 (or newer), a fourth tab, Oddisz's Mods, holds rules about your homes and your
+  frames, with its own points. Rules about homes you build (cost, time of work, bad house traits) need
+  Landlordsector 2.0.0 or newer.
 - **Points**: every category has its own budget. Its negative rules give the points its positive rules
   cost, so negative Economy rules cannot pay for positive Combat rules. You cannot confirm a set in which a
   category costs more than it gives.
@@ -261,7 +262,9 @@ The numbers are the values of level I up to the highest level.
 | Entropius Mind | positive | Every 7 days, all your other rules are replaced by 1 to 12 random rules at random levels. | free |  | Every 7 days, all your other rules are replaced by 6 to 18 random rules at their top levels. Enjoy the chaos. (costs 0; Achievement: Finish the Secrets of the Frontier mission Legacy of Hypnos; without that mod: Finish the mission Abyssal Space Oddity) |
 | Fireworks | positive | Destroyed ships explode with fireworks. No other effect. | free |  | Destroyed ships explode in a blinding white flash and fireworks three times bigger. No other effect. (costs 0; Achievement: Give a planetkiller to a Persean League official; without that mod: Win a battle) |
 
-### Landlordsector
+### Oddisz's Mods
+
+Rules for Landlordsector:
 
 | Rule | Type | Effect per level | Points | Unlocked by | Golden level |
 | --- | --- | --- | --- | --- | --- |
@@ -293,6 +296,44 @@ The numbers are the values of level I up to the highest level.
 | Real Estate Empire | positive | You can own 1 more home. / You can own 2 more homes. / You can own 3 more homes. | costs 1/3/5 | Landlordsector installed | No limit on how many homes you own. (costs 5; Achievement: Own homes on 5 different worlds at once) |
 | Cut Corners | negative | Bad house traits are 50/100% more common on homes you build. | gives 1/3 | Landlordsector 2.0.0 installed | Bad house traits are three times as common on homes you build. (gives 6; Achievement: Lose a child) |
 | Building Codes | positive | Bad house traits are 25/50% less common on homes you build. | costs 1/3 | Landlordsector 2.0.0 installed | Homes you build never have bad house traits. (costs 3; Achievement: Finish the mission The Kallichore Archive) |
+
+Rules for From Zero:
+
+| Rule | Type | Effect per level | Points | Unlocked by | Golden level |
+| --- | --- | --- | --- | --- | --- |
+| Minimalist | negative | You can have 1 fewer frame. / You can have 2 fewer frames. | gives 4/8 | From Zero 1.10.0 installed | You can only have 2 frames, whatever you research. (gives 16; Achievement: Own a tier III frame) |
+| Hoarder | positive | You can have 1 more frame. / You can have 2 more frames. | costs 3/8 | From Zero 1.10.0 installed | No limit on how many frames you have. (costs 8; Achievement: Own 8 frames at once) |
+| Dealer Markup | negative | Frames and modules cost 50/100% more. | gives 2/5 | From Zero 1.10.0 installed | Frames and modules cost three times as much. (gives 10; Achievement: Buy 10 frames or modules from frame merchants in one campaign) |
+| Family Discount | positive | Frames and modules cost 25/50% less. | costs 2/5 | From Zero 1.10.0 installed | Frames and modules cost 75% less. (costs 5; Achievement: Sell goods worth 1,000,000 credits with your Trading Posts in one campaign) |
+| Smoke Break | negative | Frames and modules take 50/100% longer to build. | gives 1/3 | From Zero 1.10.0 installed | Frames and modules take three times as long to build. (gives 6; Achievement: Build 25 modules in one campaign) |
+| Crunch Time | positive | Frames and modules take 25/50% less time to build. | costs 1/3 | From Zero 1.10.0 installed | Frames and modules are built in 1 day. (costs 3; Achievement: Build 100 modules in one campaign) |
+| Trust Fund | positive | You get a tier I frame. / You get a tier II frame. | costs 2/5 | From Zero 1.10.0 installed | You get a tier III frame. (costs 5; Achievement: Own a tier IV frame) |
+| Writer's Block | negative | Labs earn 25/50% fewer research points. | gives 2/7 | From Zero 1.10.0 installed | Labs earn 75% fewer research points. (gives 14; Achievement: Finish 25 research projects in one campaign) |
+| Eureka! | positive | Labs earn 50/100% more research points. | costs 2/7 | From Zero 1.10.0 installed | Labs earn three times as many research points. (costs 7; Achievement: Make 100 research points a day) |
+| Grant Denied | negative | Research costs 50/100% more goods. | gives 1/4 | From Zero 1.10.0 installed | Research costs three times as many goods. (gives 8; Achievement: Open Remnant research) |
+| Blank Check | positive | Research costs 25/50% fewer goods. | costs 1/4 | From Zero 1.10.0 installed | Research costs no goods. (costs 4; Achievement: Finish every research project) |
+| Early Access | positive | Midline research is open. / Midline and High tech research are open. | costs 3/8 | From Zero 1.10.0 installed | Midline, High tech and Remnant research are open. (costs 8; Achievement: Open Omega research) |
+| Planned Obsolescence | negative | AI cores in labs burn out after 60/30 days. | gives 1/3 | From Zero 1.10.0 installed | Labs can't use AI cores. (gives 6; Achievement: Burn out 5 AI cores in your labs in one campaign) |
+| Extended Warranty | positive | AI cores in labs burn out after 180/360 days. | costs 1/4 | From Zero 1.10.0 installed | AI cores in labs never burn out. (costs 4; Achievement: Burn out 25 AI cores in your labs in one campaign) |
+| Too Many Cooks | negative | Modules need 25/50% more crew. | gives 2/5 | From Zero 1.10.0 installed | Modules need twice as much crew. (gives 10; Achievement: Have 30 embarked crew at once) |
+| Skeleton Crew | positive | Modules need 25/50% less crew. | costs 2/5 | From Zero 1.10.0 installed | Modules need no crew. (costs 5; Achievement: Have 100 embarked crew at once) |
+| Low Yield | negative | Production modules make 25/50% fewer goods. | gives 3/8 | From Zero 1.10.0 installed | Production modules make 75% fewer goods. (gives 16; Achievement: Make 5,000 units of goods in your production modules in one campaign) |
+| Overtime | positive | Production modules make 25/50% more goods. | costs 3/10 | From Zero 1.10.0 installed | Production modules make twice as many goods. (costs 10; Achievement: Make 50,000 units of goods in your production modules in one campaign) |
+| Slag | negative | Mining and suction bring in 25/50% fewer goods. | gives 1/4 | From Zero 1.10.0 installed | Mining and suction bring in 75% fewer goods. (gives 8; Achievement: Gather 5,000 units with mining and suction in one campaign) |
+| Rock and Stone! | positive | Mining and suction bring in 50/100% more goods. | costs 1/4 | From Zero 1.10.0 installed | Mining and suction bring in three times as many goods. (costs 4; Achievement: Gather 50,000 units with mining and suction in one campaign) |
+| Out of Toner | negative | Nanoforges take 50/100% longer. | gives 1/4 | From Zero 1.10.0 installed | Nanoforges take three times as long. (gives 8; Achievement: Build 10 ships in your Nanoforges in one campaign) |
+| 3D Printer Go Brrr | positive | Nanoforges work 50/100% faster. | costs 1/4 | From Zero 1.10.0 installed | Nanoforges work four times as fast. (costs 4; Achievement: Build 50 ships in your Nanoforges in one campaign) |
+| Factory Seconds | negative | Ships from your Nanoforges have 1 d-mod. / Ships from your Nanoforges have 2 d-mods. | gives 2/4 | From Zero 1.10.0 installed | Ships from your Nanoforges have 5 d-mods. (gives 8; Achievement: Build a capital ship in a Nanoforge) |
+| Showroom Finish | positive | Ships from your Nanoforges have 1 extra built-in hull mod. / Ships from your Nanoforges have 2 extra built-in hull mods. | costs 4/9 | From Zero 1.10.0 installed | Ships from your Nanoforges have 3 extra built-in hull mods. (costs 9; Achievement: Have a unique module) |
+| Cabin Fever | negative | Stability on your frames decreased by 1/2. | gives 2/6 | From Zero 1.10.0 installed | Stability on your frames never goes above 3. (gives 12; Achievement: Own a tier VI frame) |
+| Found Family | positive | Stability on your frames increased by 1/2. | costs 2/6 | From Zero 1.10.0 installed | Stability on your frames never falls below 8. (costs 6; Achievement: Reach 10 stability on your frames) |
+| Diploma Mill | negative | New captains have every grade 1/2 lower. | gives 1/4 | From Zero 1.10.0 installed | New captains have F in everything. (gives 8; Achievement: Hire 8 captains in one campaign) |
+| Top of the Class | positive | New captains have every grade 1/2 higher. | costs 1/4 | From Zero 1.10.0 installed | New captains have S in everything. (costs 4; Achievement: Have a captain with an S grade) |
+| Mutiny on the Bounty | negative | Mutinies can happen at stability 1/2 or lower. | gives 1/3 | From Zero 1.10.0 installed | Mutinies can happen at stability 4 or lower. (gives 6; Achievement: Live through a mutiny) |
+| Money Pit | negative | Leader ship upgrades cost 50/100% more. | gives 2/5 | From Zero 1.10.0 installed | Leader ship upgrades cost three times as much. (gives 10; Achievement: Upgrade your leader ship to High tech I) |
+| Pimp My Ride | positive | Leader ship upgrades cost 25/50% less. | costs 2/5 | From Zero 1.10.0 installed | Leader ship upgrades cost no credits or goods. (costs 5; Achievement: Upgrade your leader ship to Omega II) |
+| Flea Market | negative | Cabin furniture is 25/50% weaker. | gives 1/4 | From Zero 1.10.0 installed | Cabin furniture does nothing. (gives 8; Achievement: Have 5 pieces of furniture in your cabin at once) |
+| Feng Shui | positive | Cabin furniture is 50/100% stronger. | costs 2/6 | From Zero 1.10.0 installed | Cabin furniture is three times as strong. (costs 6; Achievement: Have 10 pieces of furniture in your cabin at once) |
 
 Armor and hull rules are a percent of each ship's own armor and hull. Combat rules apply only in campaign
 battles, not in missions or the simulator. Bounty rules change bounties posted after you pick them. Enemy

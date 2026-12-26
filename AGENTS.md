@@ -174,8 +174,8 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   `{value}`, order, pair, section.
   `section` is the rule's category, one tab of the picker: Combat, Economy or Exploration
   (`Balance.CATEGORIES`, three since 1.5.0, author, 2026-12-07), or a mod's own category that is a tab only while
-  its rules are loaded (`Balance.ALL_CATEGORIES` / `categories()`, 1.9.0: Landlordsector; the build allows it only
-  on rows that require that mod). `goldenName` (1.9.0) gives a golden level its own name, shown at that level
+  its rules are loaded (`Balance.ALL_CATEGORIES` / `categories()`, 1.9.0: Landlordsector, since 2.6.0 Oddisz's Mods; the build allows
+  it only on rows that require landlordsector or from_zero). `goldenName` (1.9.0) gives a golden level its own name, shown at that level
   (`RuleSpec.nameFor`; Low Rates' golden level is Heter Iska, named by the author). Economy holds trade and colony rules,
   Exploration also the fleet, character (experience, story points, levels), reputation, random-rule and
   no-effect rules. Old section names in other mods' rows are mapped by `Balance.legacyCategory`. The picker's "Unlocked by" shows the achievement's how-to (its exact condition), never the hint.
@@ -275,7 +275,14 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   (`PLANETARY_OPERATIONS_CASUALTIES_MULT`), `RaidLoot` (scales the commodities and credits of a raid in
   `ColonyPlayerHostileActListener.reportRaidForValuablesFinishedBeforeCargoShown`, before the loot screen),
   `MarineXp` (`PlayerFleetPersonnelTracker.XP_PER_RAID_MULT`), `MarinePay` (the `marineSalary` setting).
-  Landlordsector tab (1.9.0, RBR-37, the author's grades of 2026-12-09 on the review page
+  Oddisz's Mods tab (2.6.0; the author, 2026-12-26: "Put them into the landlordsector category, rename the category
+  "Oddisz's Mods""): the Landlordsector rules below and 33 for From Zero 1.10.0 (his grades on the review page of
+  2026-12-26; he declined Gatekeeping, Some Assembly Required, Conveyor Belts, Gold-Plated Screws, Spare Parts, Personal
+  Space and Team Building: never add those). Effect class `FromZeroRules`, by `pair` (fz_*), writes numbers to sector
+  memory `$fz_rb_*` that `fromzero.RuleHooks` reads; the key names never change. The rules on building cost and time
+  cover frames and modules together. `Balance.renamed` maps the old tab name in saves (cheat points) and other
+  mods' rows. Every golden level opens with its own From Zero achievement (`fz_*`).
+  Landlordsector rules (1.9.0, RBR-37, then a tab of their own; the author's grades of 2026-12-09 on the review page
   https://claude.ai/artifact/Hwc49rsf14hpBfKCB3o1QE): 22 rules in 11 pairs, section `Landlordsector`, requiredMod
   `landlordsector`, all with the effect class `LandlordRules`, which picks what to change by `pair` (lls_rent,
   lls_wear, lls_repair, lls_renovation, lls_events, lls_traits, lls_applicants, lls_happiness, lls_value,

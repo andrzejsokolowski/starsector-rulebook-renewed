@@ -112,7 +112,7 @@ public final class RuleCatalog {
         float order = orderText.isEmpty() ? 1000f : Float.parseFloat(orderText);
 
         String pair = str(row, "pair");
-        String section = str(row, "section");
+        String section = Balance.renamed(str(row, "section"));
         RuleSpec spec = new RuleSpec(id, str(row, "name"), hard, levels, points, valueTexts, requiredMod, str(row, "unlock"), icon,
                 str(row, "description"), goldenUnlock, str(row, "goldenText"), order, pair.isEmpty() ? id : pair,
                 // A rule from another mod with a category the picker has no tab for goes to Exploration.
@@ -136,11 +136,13 @@ public final class RuleCatalog {
 
     /**
      * Mods whose rules need a version that reads them (1.9.0): Landlordsector 1.17.0 is the first that reads the
-     * Landlordsector tab's rules, so with an older one the tab stays hidden instead of offering rules that do nothing.
+     * rules about homes, and From Zero 1.10.0 (2.6.0) the first that reads its own, so with an older one those rules
+     * stay hidden instead of doing nothing.
      */
     private static boolean recentEnough(String mod) {
-        if (!"landlordsector".equals(mod)) return true;
-        return modAtLeast(mod, 1, 17);
+        if ("landlordsector".equals(mod)) return modAtLeast(mod, 1, 17);
+        if ("from_zero".equals(mod)) return modAtLeast(mod, 1, 10);
+        return true;
     }
 
     /** True when the installed mod is at least this version, or when its version cannot be read. */

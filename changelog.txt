@@ -1,3 +1,9 @@
+Version 2.6.0 (2026-12-26)
+- The Landlordsector tab is now called Oddisz's Mods. It shows up with Landlordsector 1.17.0 or From Zero 1.10.0 (or newer), and the rules of both share its points.
+- 33 new rules for From Zero, about frames, research, modules, production, crew, captains and the leader ship. For example Minimalist / Hoarder (fewer or more frames), Writer's Block / Eureka! (research points), Low Yield / Overtime (production) and Factory Seconds / Showroom Finish (ships from your Nanoforges).
+- Trust Fund (a free frame) and Early Access (research tiers that start open) work once per campaign and can't be switched off after you confirm them.
+- Every From Zero rule has a golden level, unlocked by its own From Zero achievement.
+
 Version 2.5.1 (2026-12-24)
 - Hyperspace storms push your fleet again while Sneaker is on. Before, Sneaker made storms skip your fleet at low and medium speeds, at its golden level at almost any speed. Storm strikes can hit you at those speeds too. Sneaking speed is unchanged.
 

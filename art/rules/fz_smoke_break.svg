@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- a hard hat on the floor under a lit cigarette (rbr_fz_smoke_break), 2.6.0. -->
+<path d="M14 104 Q14 60 60 58 Q106 60 106 104 L118 104 L118 116 L4 116 L4 104 Z" fill="#661F28" stroke="#FF5064" stroke-width="6" stroke-linejoin="round" /><path d="M46 62 L46 90 M74 62 L74 90" fill="none" stroke="#FF5064" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 36 L78 36 L78 50 L10 50 Z" fill="#F2F5FA"  data-accent="1"/><path d="M10 36 L34 36 L34 50 L10 50 Z" fill="#FF9A3C"  data-accent="1"/><path d="M78 36 L88 36 L88 50 L78 50 Z" fill="#FF5A2C"  data-accent="1"/><path d="M94 40 Q112 34 102 24 Q92 14 110 6" fill="none" stroke="#AEB9C8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
+</svg>

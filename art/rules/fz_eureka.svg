@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- a light bulb with an atom glowing inside (rbr_fz_eureka), 2.6.0. -->
+<path d="M64 12 A40 40 0 0 1 88 84 L84 98 L44 98 L40 84 A40 40 0 0 1 64 12 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round" /><path d="M46 104 L82 104 L78 120 L50 120 Z" fill="#175A36" stroke="#3CEB8C" stroke-width="6" stroke-linejoin="round" /><ellipse cx="64" cy="52" rx="27" ry="10" fill="none" stroke="#FFE95C" stroke-width="4.5" transform="rotate(30 64 52)" data-accent="1"/><ellipse cx="64" cy="52" rx="27" ry="10" fill="none" stroke="#FFE95C" stroke-width="4.5" transform="rotate(-30 64 52)" data-accent="1"/><circle cx="64" cy="52" r="7" fill="#FF9A3C"  data-accent="1"/><path d="M12 24 L20 30 M6 56 L16 56 M116 24 L108 30 M122 56 L112 56" fill="none" stroke="#FFE95C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-accent="1"/>
+</svg>
