@@ -349,6 +349,8 @@ The rule picker parts taken from Unofficial New Game Plus by Originem (layout co
 [/spoiler]
 
 [spoiler=Version log]
+[b]2.6.1[/b]
+[list][li]Fixed a crash with Wish Upon a Star: in a star corona or a black hole's event horizon, the game crashed when you hovered one of your ships before a battle or deployed it.[/li][li]Technological Revolution's golden level now works in battle: vents and capacitors count twice there too. Before, only the fleet and refit screens showed the bonus.[/li][li]Antagonism now gives enemy ships the full effect of their extra hullmods in battle. Before, most of them (armor, hull, flux and so on) did nothing there.[/li][/list]
 [b]2.6.0[/b]
 [list][li]The Landlordsector tab is now called Oddisz's Mods. It shows up with Landlordsector 1.17.0 or From Zero 1.10.0 (or newer), and the rules of both share its points.[/li][li]33 new rules for From Zero, about frames, research, modules, production, crew, captains and the leader ship. For example Minimalist / Hoarder (fewer or more frames), Writer's Block / Eureka! (research points), Low Yield / Overtime (production) and Factory Seconds / Showroom Finish (ships from your Nanoforges).[/li][li]Trust Fund (a free frame) and Early Access (research tiers that start open) work once per campaign and can't be switched off after you confirm them.[/li][li]Every From Zero rule has a golden level, unlocked by its own From Zero achievement.[/li][/list]
 [b]2.5.1[/b]

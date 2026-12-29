@@ -252,7 +252,13 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   did nothing to the cargo limit before 2.4.2). Rules whose buff changes such a stat return true from
   `changesFleetTotals` (Iron Quartermaster, `PlayerFuel`); `FleetTotals`, the hidden hull mod `rbr_fleet_totals`
   (`data/hullmods/hull_mods.csv`, never installed on a ship), applies their buffs once more in `onFleetSync`, before
-  the sum. The fuel actually burned (`LogisticsModule`) reads each ship live, so it followed the fuel rules anyway. `CombatStatRule` changes one side's live ship stats (damage, speed, range,
+  the sum. The fuel actually burned (`LogisticsModule`) reads each ship live, so it followed the fuel rules anyway.
+  The game also applies a member's buffs whenever it builds the ship
+  itself (its tooltip, its deployment in battle), on a stand-in member where only `getStats()` works: hull, variant,
+  captain and id are null, `isFlagship()` is false. A buff that needs the hull size, the variant or the real member
+  asks `BuffTarget` (2.6.1), never `member.getHullSpec()`: Wish Upon a Star crashed on it, and Technological
+  Revolution's golden level and Antagonism gave up on it and did nothing in battle.
+  `CombatStatRule` changes one side's live ship stats (damage, speed, range,
   overload). `EnemyMemberStatRule` is for stats fixed at ship creation (armor): `BattlePrep` buffs enemy
   fleet members when the encounter dialog opens (`RuleBattleListener`) and every frame for ships still in the
   enemy reserve (`RuleCombatPlugin`), and removes the buffs when the battle ends. The armor grid's per-cell

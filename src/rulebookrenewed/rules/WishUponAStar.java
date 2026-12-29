@@ -53,7 +53,7 @@ public final class WishUponAStar extends ConditionalMemberRule {
     }
 
     private static float speed(FleetMemberAPI member) {
-        switch (member.getHullSpec().getHullSize()) {
+        switch (BuffTarget.hullSize(member)) {
             case FRIGATE: return 60f;
             case DESTROYER: return 50f;
             case CRUISER: return 30f;

@@ -41,8 +41,9 @@ public final class Antagonism implements RuleEffect {
 
     @Override
     public void applyToEnemyMember(RuleSpec rule, FleetMemberAPI member, int level, float value) {
-        for (HullModSpecAPI spec : picks(member, (int) value, rule.id)) {
-            spec.getEffect().applyEffectsBeforeShipCreation(member.getHullSpec().getHullSize(), member.getStats(),
+        // The picks come from the real ship; the stats to change are the ones handed in (BuffTarget, 2.6.1).
+        for (HullModSpecAPI spec : picks(BuffTarget.real(member), (int) value, rule.id)) {
+            spec.getEffect().applyEffectsBeforeShipCreation(BuffTarget.hullSize(member), member.getStats(),
                     modId(rule, spec));
         }
     }

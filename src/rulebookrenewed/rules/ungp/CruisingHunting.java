@@ -6,6 +6,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 
 import rulebookrenewed.RuleSpec;
+import rulebookrenewed.rules.BuffTarget;
 import rulebookrenewed.rules.MemberStatRule;
 import rulebookrenewed.rules.RuleEffect;
 
@@ -20,7 +21,7 @@ public final class CruisingHunting extends MemberStatRule {
 
     @Override
     public void applyToMember(RuleSpec rule, FleetMemberAPI member, int level, float value) {
-        if (member.getHullSpec() == null || member.getHullSpec().getHullSize() != ShipAPI.HullSize.CRUISER) return;
+        if (BuffTarget.hullSize(member) != ShipAPI.HullSize.CRUISER) return;
         MutableShipStatsAPI stats = member.getStats();
         // The base deployment cost is the hull's supplies to recover, as the game itself counts it.
         float base = stats.getSuppliesToRecover().getBaseValue();

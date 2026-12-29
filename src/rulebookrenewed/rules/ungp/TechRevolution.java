@@ -4,11 +4,13 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.skills.BaseSkillEffectDescription;
 
 import rulebookrenewed.RuleSpec;
 import rulebookrenewed.RuleState;
+import rulebookrenewed.rules.BuffTarget;
 import rulebookrenewed.rules.RuleEffect;
 
 /**
@@ -53,9 +55,10 @@ public final class TechRevolution extends ConditionalMemberRule {
 
     @Override
     protected void modify(FleetMemberAPI member, String id, float strength, RuleSpec rule) {
-        if (!rule.isGolden(RuleState.level(rule)) || member.getVariant() == null) return;
+        ShipVariantAPI variant = BuffTarget.variant(member);
+        if (!rule.isGolden(RuleState.level(rule)) || variant == null) return;
         MutableShipStatsAPI stats = member.getStats();
-        stats.getFluxDissipation().modifyFlat(id, member.getVariant().getNumFluxVents() * PER_VENT, rule.name);
-        stats.getFluxCapacity().modifyFlat(id, member.getVariant().getNumFluxCapacitors() * PER_CAPACITOR, rule.name);
+        stats.getFluxDissipation().modifyFlat(id, variant.getNumFluxVents() * PER_VENT, rule.name);
+        stats.getFluxCapacity().modifyFlat(id, variant.getNumFluxCapacitors() * PER_CAPACITOR, rule.name);
     }
 }
