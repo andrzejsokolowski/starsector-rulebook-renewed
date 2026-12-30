@@ -253,6 +253,8 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   `changesFleetTotals` (Iron Quartermaster, `PlayerFuel`); `FleetTotals`, the hidden hull mod `rbr_fleet_totals`
   (`data/hullmods/hull_mods.csv`, never installed on a ship), applies their buffs once more in `onFleetSync`, before
   the sum. The fuel actually burned (`LogisticsModule`) reads each ship live, so it followed the fuel rules anyway.
+  A rule that changed its buffs calls `FleetSync.changed` (2.6.2), never `syncIfNeeded` itself: between `RuleManager.beginBatch`
+  and `endBatch` (Confirm, Entropius Mind, a load) the fleet is then worked out once, at the end.
   The game also applies a member's buffs whenever it builds the ship
   itself (its tooltip, its deployment in battle), on a stand-in member where only `getStats()` works: hull, variant,
   captain and id are null, `isFlagship()` is false. A buff that needs the hull size, the variant or the real member

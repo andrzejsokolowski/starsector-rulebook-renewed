@@ -1,5 +1,6 @@
 package rulebookrenewed.rules;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 
 import com.fs.starfarer.api.Global;
@@ -21,7 +22,8 @@ public final class BattleXp extends SettingRule {
     private static final String GAINED_KEY = "rbr_quickLearnersLevels";
     private static final String SEEN_KEY = "rbr_quickLearnersSeen";
 
-    private ShipAPI lastShip;
+    /** Weak (2.6.2): the rule outlives the battle, and a held ship would keep the whole battle in memory. */
+    private WeakReference<ShipAPI> last = new WeakReference<>(null);
 
     @Override
     protected String[] keys() {
@@ -65,8 +67,11 @@ public final class BattleXp extends SettingRule {
         if (rule.hard || !rule.isGolden(level)) return;
         String id = RuleEffect.modId(rule);
         ShipAPI ship = engine.getPlayerShip();
-        if (lastShip != null && lastShip != ship) lastShip.getMutableStats().getTimeMult().unmodify(id);
-        lastShip = ship;
+        ShipAPI before = last.get();
+        if (before != ship) {
+            if (before != null) before.getMutableStats().getTimeMult().unmodify(id);
+            last = new WeakReference<>(ship);
+        }
         int bonus = gained();
         if (ship == null || !ship.isAlive() || bonus <= 0) {
             engine.getTimeMult().unmodify(id);

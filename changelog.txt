@@ -1,3 +1,7 @@
+Version 2.6.2 (2026-12-30)
+- Confirming rules is faster: your ships' stats are worked out once at the end, not once for each rule. The same goes for loading a game and for Entropius Mind.
+- The research rules for AoTD - Vaults of Knowledge, such as Red Tape, are applied once a day instead of every few hours.
+
 Version 2.6.1 (2026-12-29)
 - Fixed a crash with Wish Upon a Star: in a star corona or a black hole's event horizon, the game crashed when you hovered one of your ships before a battle or deployed it.
 - Technological Revolution's golden level now works in battle: vents and capacitors count twice there too. Before, only the fleet and refit screens showed the bonus.

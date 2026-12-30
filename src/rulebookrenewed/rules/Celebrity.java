@@ -90,8 +90,7 @@ public final class Celebrity implements RuleEffect {
         tagged.retainAll(seen); // ships no longer in the fleet
         if (changed) {
             // The fleet counts its unique-signature ships when its data is synced.
-            fleet.getFleetData().setSyncNeeded();
-            fleet.getFleetData().syncIfNeeded();
+            FleetSync.changed(fleet);
         }
     }
 

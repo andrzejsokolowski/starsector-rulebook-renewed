@@ -54,8 +54,7 @@ public final class PlayerOfficers extends CharacterStatRule {
             changed = true;
         }
         if (changed) {
-            fleet.getFleetData().setSyncNeeded();
-            fleet.getFleetData().syncIfNeeded();
+            FleetSync.changed(fleet);
         }
     }
 }

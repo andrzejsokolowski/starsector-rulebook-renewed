@@ -29,6 +29,17 @@ public final class EntropiusMind implements RuleEffect {
     public void applyCampaign(RuleSpec rule, int level, float value) {
         if (Tools.daysSince(SINCE_KEY) < DAYS) return;
         Tools.restart(SINCE_KEY);
+        // 2.6.2: up to 18 rules change at once. One fleet sync and one challenge check, for the final set.
+        RuleManager.beginBatch();
+        try {
+            reroll(rule, level);
+        } finally {
+            RuleManager.endBatch();
+        }
+        Tools.note(rule.name + ": your rules have changed.", Misc.getHighlightColor());
+    }
+
+    private static void reroll(RuleSpec rule, int level) {
         for (RuleSpec other : RuleCatalog.all()) {
             if (other != rule && !other.isPermanent() && RuleState.level(other) > 0) RuleManager.setLevel(other, 0);
         }
@@ -43,7 +54,6 @@ public final class EntropiusMind implements RuleEffect {
             RuleSpec picked = pool.remove(Tools.RANDOM.nextInt(pool.size()));
             RuleManager.setLevel(picked, golden ? picked.levels : 1 + Tools.RANDOM.nextInt(picked.levels));
         }
-        Tools.note(rule.name + ": your rules have changed.", Misc.getHighlightColor());
     }
 
     @Override

@@ -1085,7 +1085,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
         RuleState.setCheatNoGoldenLimit(cheatNoGoldenLimit);
         RuleState.setCheatPoints(cheatPoints);
         // One challenge check for the final set, so an in-between state cannot fail a running challenge.
-        Challenges.beginBatch();
+        RuleManager.beginBatch();
         try {
             for (RuleSpec rule : RuleCatalog.all()) {
                 if (level(rule) == 0 && RuleState.level(rule) > 0) RuleManager.setLevel(rule, 0);
@@ -1095,7 +1095,7 @@ public final class RulePickerPanel extends BaseCustomUIPanelPlugin
                 if (level > 0 && RuleState.level(rule) != level) RuleManager.setLevel(rule, level);
             }
         } finally {
-            Challenges.endBatch();
+            RuleManager.endBatch();
         }
         if (changed) RuleLock.changed();
     }

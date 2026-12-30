@@ -48,8 +48,7 @@ public final class IronQuartermaster extends MemberStatRule {
             }
         }
         if (changed) {
-            fleet.getFleetData().setSyncNeeded();
-            fleet.getFleetData().syncIfNeeded();
+            FleetSync.changed(fleet);
         }
     }
 

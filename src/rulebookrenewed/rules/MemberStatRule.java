@@ -39,7 +39,7 @@ public abstract class MemberStatRule implements RuleEffect {
             member.updateStats();
             changed = true;
         }
-        if (changed) sync(fleet);
+        if (changed) FleetSync.changed(fleet);
     }
 
     @Override
@@ -54,7 +54,7 @@ public abstract class MemberStatRule implements RuleEffect {
             member.updateStats();
             changed = true;
         }
-        if (changed) sync(fleet);
+        if (changed) FleetSync.changed(fleet);
     }
 
     @Override
@@ -82,10 +82,5 @@ public abstract class MemberStatRule implements RuleEffect {
             if (existing != null) buffs.removeBuff(id);
             buffs.addBuff(new RuleMemberBuff(rule.id, id, level, value));
         }
-    }
-
-    private static void sync(CampaignFleetAPI fleet) {
-        fleet.getFleetData().setSyncNeeded();
-        fleet.getFleetData().syncIfNeeded();
     }
 }

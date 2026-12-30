@@ -4,12 +4,25 @@ import org.apache.log4j.Logger;
 
 import com.fs.starfarer.api.Global;
 
+import rulebookrenewed.rules.FleetSync;
+
 /** Applies the chosen rules to the campaign and switches them when the player changes the book. */
 public final class RuleManager {
 
     private static final Logger LOG = Global.getLogger(RuleManager.class);
 
     private RuleManager() {}
+
+    /** Until {@link #endBatch()}, rule changes share one fleet sync and one challenge check (2.6.2). */
+    public static void beginBatch() {
+        FleetSync.begin();
+        Challenges.beginBatch();
+    }
+
+    public static void endBatch() {
+        FleetSync.end();
+        Challenges.endBatch();
+    }
 
     /**
      * Every few hours of game time (RuleBookScript): the upkeep of the rules that are on. Rules that are off are
@@ -18,21 +31,31 @@ public final class RuleManager {
      */
     public static void upkeep() {
         if (Global.getSector() == null) return;
-        for (RuleSpec rule : RuleCatalog.all()) {
-            int level = RuleState.level(rule);
-            if (level <= 0) continue;
-            try {
-                rule.effect.upkeepCampaign(rule, level, rule.value(level));
-            } catch (Throwable t) {
-                LOG.error("Rule Book: rule " + rule.id + " failed its upkeep", t);
+        FleetSync.begin();
+        try {
+            for (RuleSpec rule : RuleCatalog.all()) {
+                int level = RuleState.level(rule);
+                if (level <= 0) continue;
+                try {
+                    rule.effect.upkeepCampaign(rule, level, rule.value(level));
+                } catch (Throwable t) {
+                    LOG.error("Rule Book: rule " + rule.id + " failed its upkeep", t);
+                }
             }
+        } finally {
+            FleetSync.end();
         }
     }
 
     /** Brings every rule in line with this save's choices: on load only (rule changes go through setLevel). */
     public static void refreshAll() {
         if (Global.getSector() == null) return;
-        for (RuleSpec rule : RuleCatalog.all()) refresh(rule);
+        FleetSync.begin();
+        try {
+            for (RuleSpec rule : RuleCatalog.all()) refresh(rule);
+        } finally {
+            FleetSync.end();
+        }
         Balance.publish();
     }
 
@@ -115,6 +138,16 @@ public final class RuleManager {
      * unless cheat mode's "No golden limit" is on.
      */
     public static void setLevel(RuleSpec rule, int level) {
+        // A level change takes the old buffs off and puts new ones on: one fleet sync for both.
+        FleetSync.begin();
+        try {
+            change(rule, level);
+        } finally {
+            FleetSync.end();
+        }
+    }
+
+    private static void change(RuleSpec rule, int level) {
         int old = RuleState.level(rule);
         if (level > 0 && old == 0 && !Unlocks.isUnlocked(rule)) return;
         // The golden level needs its unlock, unless the rule is already there.

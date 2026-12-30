@@ -6,6 +6,7 @@ import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 import rulebookrenewed.RuleSpec;
+import rulebookrenewed.rules.FleetSync;
 import rulebookrenewed.rules.RuleEffect;
 
 /**
@@ -71,8 +72,7 @@ public abstract class ConditionalMemberRule implements RuleEffect {
             changed = true;
         }
         if (changed) {
-            fleet.getFleetData().setSyncNeeded();
-            fleet.getFleetData().syncIfNeeded();
+            FleetSync.changed(fleet);
         }
     }
 
@@ -113,8 +113,7 @@ public abstract class ConditionalMemberRule implements RuleEffect {
             changed = true;
         }
         if (changed) {
-            fleet.getFleetData().setSyncNeeded();
-            fleet.getFleetData().syncIfNeeded();
+            FleetSync.changed(fleet);
         }
     }
 }

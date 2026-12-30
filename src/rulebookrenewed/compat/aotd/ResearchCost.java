@@ -3,6 +3,8 @@ package rulebookrenewed.compat.aotd;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.fs.starfarer.api.Global;
+
 import data.kaysaar.aotd.vok.scripts.research.AoTDFactionResearchManager;
 import data.kaysaar.aotd.vok.scripts.research.AoTDMainResearchManager;
 import data.kaysaar.aotd.vok.scripts.research.models.ResearchOption;
@@ -31,12 +33,25 @@ public final class ResearchCost implements RuleEffect {
     private static Map<String, Float> baseTime;
     private static Map<String, Map<String, Integer>> baseItems;
     private static String owner;
+    /** Clock time the costs were last set (2.6.2). */
+    private static long setAt;
+
+    /**
+     * 2.6.2: once a day, not every few hours: only a load rebuilds the specs (applyCampaign follows it), so this is for
+     * technologies and factions added meanwhile.
+     */
+    @Override
+    public void upkeepCampaign(RuleSpec rule, int level, float value) {
+        if (rule.id.equals(owner) && Math.abs(Global.getSector().getClock().getElapsedDaysSince(setAt)) < 1f) return;
+        applyCampaign(rule, level, value);
+    }
 
     @Override
     public void applyCampaign(RuleSpec rule, int level, float value) {
         AoTDMainResearchManager manager = AoTDMainResearchManager.getInstance();
         if (manager == null || !loadBase()) return;
         owner = rule.id;
+        setAt = Global.getSector().getClock().getTimestamp();
         // Golden levels (1.7.0): Red Tape three times the time and databanks; Open Archives instant and free (a
         // hundredth of a day rather than none, so nothing divides by zero; no required items at all).
         boolean golden = rule.isGolden(level);
