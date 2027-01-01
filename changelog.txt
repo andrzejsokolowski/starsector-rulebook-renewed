@@ -1,3 +1,6 @@
+Version 2.6.3 (2027-01-01)
+- Diploma Mill and Top of the Class work again. They now make the effects of From Zero's captains weaker or stronger, because captains don't have grades anymore. Both need From Zero 1.15.0.
+
 Version 2.6.2 (2026-12-30)
 - Confirming rules is faster: your ships' stats are worked out once at the end, not once for each rule. The same goes for loading a game and for Entropius Mind.
 - The research rules for AoTD - Vaults of Knowledge, such as Red Tape, are applied once a day instead of every few hours.

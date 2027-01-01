@@ -81,6 +81,8 @@ public final class RuleCatalog {
         if (!anyModEnabled(requiredMod)) return null;
         // 2.3.0: the construction rules need Landlordsector 2.0.0, the first one that builds homes and reads their keys.
         if (str(row, "pair").startsWith("lls_build_") && !modAtLeast("landlordsector", 2, 0)) return null;
+        // 2.6.3: how strong captains' effects are is read by From Zero 1.15.0; before 1.14.0 captains had grades instead.
+        if (str(row, "pair").equals("fz_captains") && !modAtLeast("from_zero", 1, 15)) return null;
 
         String type = str(row, "type").toLowerCase();
         boolean hard;

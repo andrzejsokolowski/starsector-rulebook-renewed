@@ -290,6 +290,10 @@ game folder), runs the checks and writes `RuleBookRenewed.zip` in this folder.
   memory `$fz_rb_*` that `fromzero.RuleHooks` reads; the key names never change. The rules on building cost and time
   cover frames and modules together. `Balance.renamed` maps the old tab name in saves (cheat points) and other
   mods' rows. Every golden level opens with its own From Zero achievement (`fz_*`).
+  2.6.3: captains have no grades since From Zero 1.14.0, so Diploma Mill and Top of the Class (pair `fz_captains`) write
+  `captain_mult`, how strong captains' effects are (the author, 2027-01-01: "make the rule increase/decrease the effets of the
+  captain's effects"). He turned down a rule about what captains cost: never add one. The pair needs From Zero 1.15.0
+  (`RuleCatalog.parse`).
   Landlordsector rules (1.9.0, RBR-37, then a tab of their own; the author's grades of 2026-12-09 on the review page
   https://claude.ai/artifact/Hwc49rsf14hpBfKCB3o1QE): 22 rules in 11 pairs, section `Landlordsector`, requiredMod
   `landlordsector`, all with the effect class `LandlordRules`, which picks what to change by `pair` (lls_rent,

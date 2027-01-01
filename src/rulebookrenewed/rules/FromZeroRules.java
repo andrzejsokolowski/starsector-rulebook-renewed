@@ -66,7 +66,7 @@ public final class FromZeroRules implements RuleEffect {
             case "fz_forge": return new String[] {"forge_mult"};
             case "fz_quality": return new String[] {"ship_dmods", "ship_hullmods"};
             case "fz_stability": return new String[] {"stability_add", "stability_max", "stability_min"};
-            case "fz_captains": return new String[] {"captain_shift", "captain_worst", "captain_best"};
+            case "fz_captains": return new String[] {"captain_mult"};
             case "fz_mutiny": return new String[] {"mutiny_at"};
             case "fz_leader": return new String[] {"upgrade_mult"};
             case "fz_cabin": return new String[] {"furniture_mult"};
@@ -131,8 +131,8 @@ public final class FromZeroRules implements RuleEffect {
                 else out.put("stability_add", rule.hard ? -value : value);
                 break;
             case "fz_captains":
-                if (golden) out.put(rule.hard ? "captain_worst" : "captain_best", 1f);
-                else out.put("captain_shift", rule.hard ? -value : value);
+                // 2.6.3: captains have no grades since From Zero 1.14.0; 1.15.0 reads how strong their effects are.
+                out.put("captain_mult", percent(rule, value, false));
                 break;
             case "fz_mutiny":
                 out.put("mutiny_at", value);
