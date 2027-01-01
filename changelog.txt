@@ -1,3 +1,6 @@
+Version 2.6.4 (2027-01-01)
+- Rule texts say "less" instead of "fewer", for example "Labs earn 25% less research points".
+
 Version 2.6.3 (2027-01-01)
 - Diploma Mill and Top of the Class work again. They now make the effects of From Zero's captains weaker or stronger, because captains don't have grades anymore. Both need From Zero 1.15.0.
 
